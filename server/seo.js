@@ -149,7 +149,12 @@ function restaurantLd(lang) {
       { '@type': 'LocationFeatureSpecification', name: 'Asporto', value: true },
       { '@type': 'LocationFeatureSpecification', name: 'Giardino', value: true },
     ],
-    sameAs: [R.instagram],
+    // gli altri profili ufficiali: aiutano Google e le IA a capire che sono lo stesso ristorante
+    sameAs: [
+      R.instagram,
+      'https://www.facebook.com/pratoroseto/',
+      'https://www.tripadvisor.it/Restaurant_Review-g794660-d4156431-Reviews-Prato_Roseto-Formello_Province_of_Rome_Lazio.html',
+    ],
   };
 }
 
