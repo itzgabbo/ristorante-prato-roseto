@@ -6,11 +6,11 @@
 
   var T = {
     en: {
-      'meta.title': 'Ristorante Prato Roseto · Roman food and wood-fired pizza in Formello',
+      'meta.title': 'Prato Roseto · Restaurant in Formello near Rome, Roman food and wood-fired pizza',
       'nav.menu': 'See the menu', 'nav.book': 'Book', 'nav.food': 'Our food', 'nav.about': 'About us', 'nav.where': 'Find us',
       'nav.open': 'Open the menu', 'nav.close': 'Close the menu', 'nav.lang': 'Language', 'skip': 'Skip to content',
 
-      'hero.tagline': 'Since 1975, a family tradition',
+      'hero.tagline': 'In Formello since 1975, a family tradition',
       'hero.lead': 'The welcome of a real family and the honest flavours of the past: the great classics, meat from the grill and pizza from the wood-fired oven.',
       'hero.menu': 'See the menu', 'hero.book': 'Book a table',
       'hero.f1': 'Open every day', 'hero.f2': 'Pizza and dishes to take away', 'hero.f3': 'Hot food counter too, Monday to Friday',
@@ -67,11 +67,11 @@
     },
 
     fr: {
-      'meta.title': 'Ristorante Prato Roseto · Cuisine romaine et pizza au feu de bois à Formello',
+      'meta.title': 'Prato Roseto · Restaurant à Formello près de Rome, cuisine romaine et pizza au feu de bois',
       'nav.menu': 'Voir la carte', 'nav.book': 'Réserver', 'nav.food': 'La cuisine', 'nav.about': 'Qui sommes-nous', 'nav.where': 'Nous trouver',
       'nav.open': 'Ouvrir le menu', 'nav.close': 'Fermer le menu', 'nav.lang': 'Langue', 'skip': 'Aller au contenu',
 
-      'hero.tagline': 'Depuis 1975, une tradition familiale',
+      'hero.tagline': 'À Formello depuis 1975, une tradition familiale',
       'hero.lead': 'L’accueil d’une vraie famille, les saveurs authentiques d’autrefois : les grands classiques, la viande à la braise et la pizza au feu de bois.',
       'hero.menu': 'Voir la carte', 'hero.book': 'Réserver une table',
       'hero.f1': 'Ouvert tous les jours', 'hero.f2': 'Pizzas et plats à emporter', 'hero.f3': 'Et un comptoir de plats chauds du lundi au vendredi',

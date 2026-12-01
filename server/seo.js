@@ -41,7 +41,7 @@ const R = {
 
 const TEXT = {
   it: {
-    homeTitle: 'Ristorante Prato Roseto · Cucina romana e pizza a legna a Formello',
+    homeTitle: 'Prato Roseto · Ristorante a Formello, cucina romana e pizza a legna',
     homeDesc: 'Ristorante di famiglia a Formello dal 1975: primi romani, carne alla brace, pesce fresco e pizza dal forno a legna. Prenota online o chiamaci.',
     menuTitle: 'Il menu · Ristorante Prato Roseto, Formello',
     menuDesc: 'Il menu di Prato Roseto a Formello: antipasti, primi romani, secondi alla brace, pizze dal forno a legna, dolci e vini, con i prezzi.',
@@ -49,7 +49,7 @@ const TEXT = {
     menuName: 'Menu',
   },
   en: {
-    homeTitle: 'Ristorante Prato Roseto · Roman food and wood-fired pizza in Formello',
+    homeTitle: 'Prato Roseto · Restaurant in Formello near Rome, Roman food and wood-fired pizza',
     homeDesc: 'Family-run restaurant in Formello, near Rome, since 1975: Roman pasta, grilled meat, fresh fish and wood-fired pizza. Book online or call us.',
     menuTitle: 'Menu · Ristorante Prato Roseto, Formello',
     menuDesc: 'The menu of Prato Roseto in Formello, near Rome: starters, Roman pasta, grilled meat, wood-fired pizzas, desserts and wines, with prices.',
@@ -57,7 +57,7 @@ const TEXT = {
     menuName: 'Menu',
   },
   fr: {
-    homeTitle: 'Ristorante Prato Roseto · Cuisine romaine et pizza au feu de bois à Formello',
+    homeTitle: 'Prato Roseto · Restaurant à Formello près de Rome, cuisine romaine et pizza au feu de bois',
     homeDesc: 'Restaurant familial à Formello, près de Rome, depuis 1975 : pâtes romaines, viandes grillées, poisson frais et pizza au feu de bois. Réservez en ligne ou appelez-nous.',
     menuTitle: 'La carte · Ristorante Prato Roseto, Formello',
     menuDesc: 'La carte de Prato Roseto à Formello, près de Rome : entrées, pâtes romaines, grillades, pizzas au feu de bois, desserts et vins, avec les prix.',
