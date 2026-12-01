@@ -21,7 +21,7 @@ const R = {
   name: 'Ristorante Prato Roseto',
   phone: '+39 06 907 5123',
   whatsapp: '+39 06 907 5123',
-  email: 'pratoroseto@libero.it',
+  email: 'ristorantepratoroseto@gmail.com',
   street: 'Via Santa Cornelia 10',
   postalCode: '00060',
   city: 'Formello',
@@ -68,7 +68,7 @@ const TEXT = {
 
 // Orari: lunedi' solo pranzo, martedi'-domenica pranzo e cena
 const HOURS = [
-  { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '12:00', closes: '15:00' },
+  { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '12:00', closes: '15:30' },
   { days: ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '19:00', closes: '23:00' },
 ];
 
@@ -288,7 +288,7 @@ async function llms(req, res) {
     '- WhatsApp: ' + R.whatsapp,
     '- Email: ' + R.email,
     '- Instagram: ' + R.instagram,
-    '- Orari: lunedì 12:00–15:00; da martedì a domenica 12:00–15:00 e 19:00–23:00',
+    '- Orari: lunedì 12:00–15:30; da martedì a domenica 12:00–15:30 e 19:00–23:00',
     '- Prenotazioni: dal sito (' + SITE + '/#prenota), per telefono o su WhatsApp. Per gruppi oltre 8 persone meglio telefonare.',
     '- Servizi: pizza dal forno a legna, carne alla brace, asporto, tavola calda dal lunedì al venerdì, feste ed eventi (compleanni, comunioni, cene aziendali)',
     '- Lingue del sito: italiano, inglese, francese',
