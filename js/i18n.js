@@ -187,6 +187,14 @@
     if (LANGS.indexOf(lang) === -1 || lang === current) return;
     current = lang;
     try { localStorage.setItem('pr-lang', lang); } catch (e) {}
+    // se l'indirizzo dice gia' la lingua (?lang=en), lo si aggiorna: ricaricando resta quella scelta
+    try {
+      var u = new URL(location.href);
+      if (u.searchParams.has('lang')) {
+        if (lang === 'it') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang);
+        history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+      }
+    } catch (e) {}
     apply();
     document.dispatchEvent(new CustomEvent('langchange', { detail: { lang: lang } }));
   }

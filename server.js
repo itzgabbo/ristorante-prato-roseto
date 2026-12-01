@@ -129,6 +129,8 @@ const publicFiles = express.static(path.join(__dirname), {
 // Da internet si possono aprire SOLO i file del sito: queste cartelle e, nella cartella
 // principale, pagine e immagini. Il codice del server (server.js, server/, config/,
 // package.json...) resta privato: chi prova ad aprirlo riceve "pagina non trovata".
+// Home, menu, robots.txt, sitemap.xml e llms.txt passano da server/seo.js (Google e IA)
+require('./server/seo').register(app);
 const PUBLIC_DIRS = ['css', 'js', 'assets', 'data', 'admin'];
 const PUBLIC_ROOT_FILE = /^\/[^/]+\.(html|png|jpe?g|webp|svg|ico|txt|xml|webmanifest)$/i;
 app.use((req, res, next) => {
@@ -183,14 +185,6 @@ function requireTwilioConfig() {
     restaurantWhatsAppNumber,
   };
 }
-
-app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
-});
-
-app.get('/menu.html', (req, res) => {
-  res.sendFile(path.join(__dirname, 'menu.html'));
-});
 
 // Le risposte delle API (elenco piatti, foto...) non restano in memoria nel browser:
 // cosi' quello che cambi nel pannello si vede subito. Le immagini impostano la loro cache.
