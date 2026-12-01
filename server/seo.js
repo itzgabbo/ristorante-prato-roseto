@@ -20,7 +20,7 @@ const LOCALE = { it: 'it_IT', en: 'en_GB', fr: 'fr_FR' };
 const R = {
   name: 'Ristorante Prato Roseto',
   phone: '+39 06 907 5123',
-  whatsapp: '+39 320 729 8643',
+  whatsapp: '+39 06 907 5123',
   email: 'pratoroseto@libero.it',
   street: 'Via Santa Cornelia 10',
   postalCode: '00060',
