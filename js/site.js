@@ -53,127 +53,121 @@
     if (booking) new IntersectionObserver(function (e) { bookingVisible = e[0].isIntersecting; update(); }, { threshold: 0.2 }).observe(booking);
   }
 
-  // ---------- Carosello foto: frecce, dito, e scorrimento automatico gentile ----------
+  // ---------- Carosello foto: scorre da solo in modo continuo, come un nastro ----------
+  // Le foto sono duplicate in coda: quando il primo giro finisce si riparte senza salti.
+  // Si ferma se qualcuno lo usa (dito, frecce, tastiera) e riparte da solo dopo qualche secondo;
+  // il pulsante pausa lo ferma del tutto.
   document.querySelectorAll('[data-carousel]').forEach(function (box) {
     var track = box.querySelector('.carousel__track');
     var section = box.closest('section') || document;
     var btns = section.querySelectorAll('.carousel__btn[data-dir]');
     var playBtn = section.querySelector('.carousel__play');
-    if (!track || !btns.length) return;
-    var slides = track.querySelectorAll('.carousel__slide');
+    if (!track) return;
+    var originals = Array.prototype.slice.call(track.querySelectorAll('.carousel__slide'));
+    if (!originals.length) return;
 
-    function base() { return slides.length ? slides[0].offsetLeft : 0; }
-    function maxLeft() { return track.scrollWidth - track.clientWidth; }
-    function nearest(x) {
-      var best = 0, b = base();
-      slides.forEach(function (sl, i) {
-        if (Math.abs(sl.offsetLeft - b - x) < Math.abs(slides[best].offsetLeft - b - x)) best = i;
-      });
-      return best;
+    // copie per il giro continuo (nascoste ai lettori di schermo)
+    originals.forEach(function (sl) {
+      var c = sl.cloneNode(true);
+      c.classList.add('is-clone');
+      c.setAttribute('aria-hidden', 'true');
+      c.querySelectorAll('img').forEach(function (img) { img.alt = ''; img.removeAttribute('data-i18n-alt'); });
+      track.appendChild(c);
+    });
+    var firstClone = track.querySelector('.is-clone');
+    function loopWidth() { return firstClone.offsetLeft - originals[0].offsetLeft; }
+    function stepWidth() {
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return originals[originals.length > 1 ? 1 : 0].getBoundingClientRect().width + gap;
     }
-    function update() {
-      var max = maxLeft() - 2;
-      btns.forEach(function (b) {
-        var dir = Number(b.getAttribute('data-dir'));
-        b.disabled = dir < 0 ? track.scrollLeft <= 2 : track.scrollLeft >= max;
-      });
-      var cur = nearest(track.scrollLeft);
-      slides.forEach(function (sl, i) { sl.classList.toggle('is-current', i === cur); });
+    function wrap(x) { var L = loopWidth(); return L > 0 ? ((x % L) + L) % L : x; }
+
+    var SPEED = window.matchMedia('(max-width: 719px)').matches ? 62 : 88; // pixel al secondo (circa una foto ogni 4-5 secondi)
+    var pos = 0;              // posizione "vera" (con i decimali, per un movimento fluido)
+    var stoppedByUser = false, focused = false, onScreen = false, touchedAt = 0;
+    var anim = null;          // movimento delle frecce in corso
+    track.style.scrollSnapType = 'none';
+
+    function canRun() {
+      return !stoppedByUser && !focused && onScreen && !document.hidden && !anim && Date.now() - touchedAt > 4000;
     }
 
-    // va alla foto prima/dopo quella visibile per prima (calcolo esatto, niente scorrimenti a meta')
-    var target = null;
-    // scorrimento morbido calcolato da noi: uguale su tutti i browser, con una curva dolce
-    var anim = null;
-    function slideTo(left) {
+    // nastro continuo
+    var last = null;
+    function frame(ts) {
+      if (last !== null && canRun()) {
+        var dt = Math.min(0.05, (ts - last) / 1000);
+        pos = wrap(pos + SPEED * dt);
+        track.scrollLeft = pos;
+      } else if (!anim) {
+        pos = track.scrollLeft; // l'utente puo' aver scorso col dito: si riparte da li'
+      }
+      last = ts;
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    // frecce: una foto avanti o indietro, con una curva morbida
+    function slideBy(dir) {
+      touchedAt = Date.now();
       if (anim) cancelAnimationFrame(anim);
-      var from = track.scrollLeft, dist = left - from, t0 = null, DUR = 900;
-      if (Math.abs(dist) < 1) return;
-      track.style.scrollSnapType = 'none'; // durante il movimento lo "scatto" disturberebbe
-      function step(ts) {
+      var from = track.scrollLeft;
+      var step = stepWidth();
+      var to = Math.round(from / step + dir) * step;
+      if (to < 0) { from += loopWidth(); to += loopWidth(); track.scrollLeft = from; }
+      var dist = to - from, t0 = null, DUR = 650;
+      function stepFn(ts) {
         if (t0 === null) t0 = ts;
         var p = Math.min(1, (ts - t0) / DUR);
-        var e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; // easeInOutCubic
+        var e = 1 - Math.pow(1 - p, 3); // easeOutCubic
         track.scrollLeft = from + dist * e;
-        if (p < 1) anim = requestAnimationFrame(step);
-        else { anim = null; track.style.scrollSnapType = ''; update(); }
+        if (p < 1) anim = requestAnimationFrame(stepFn);
+        else { anim = null; pos = wrap(track.scrollLeft); track.scrollLeft = pos; }
       }
-      anim = requestAnimationFrame(step);
+      anim = requestAnimationFrame(stepFn);
     }
-    function goTo(index) {
-      target = Math.max(0, Math.min(slides.length - 1, index));
-      var left = Math.min(maxLeft(), slides[target].offsetLeft - base());
-      if (left >= maxLeft()) target = nearest(maxLeft());
-      slideTo(left);
-    }
-    function go(dir) {
-      if (!slides.length) return;
-      goTo((target !== null ? target : nearest(track.scrollLeft)) + dir);
-    }
+    btns.forEach(function (b) {
+      b.disabled = false;
+      b.addEventListener('click', function () { slideBy(Number(b.getAttribute('data-dir'))); });
+    });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); slideBy(e.key === 'ArrowRight' ? 1 : -1); }
+    });
 
-    // ---- scorrimento automatico: una foto ogni 4 secondi, poi ricomincia dall'inizio ----
-    var DELAY = 4000;
-    var timer = null;
-    // parte sempre da solo (scelta del titolare); si ferma solo col pulsante pausa o quando qualcuno lo usa
-    var stoppedByUser = false;
-    var focused = false, onScreen = false, touchedAt = 0;
-    function canRun() {
-      return !stoppedByUser && !focused && onScreen && !document.hidden && Date.now() - touchedAt > 6000;
-    }
-    function tick() {
-      if (!canRun()) return;
-      if (track.scrollLeft >= maxLeft() - 2) goTo(0); else go(1);
-    }
-    function start() { if (!timer) timer = setInterval(tick, DELAY); box.classList.add('is-auto'); }
-    function stop() { clearInterval(timer); timer = null; box.classList.remove('is-auto'); }
+    // pausa / play
     function syncPlay() {
       if (!playBtn) return;
       playBtn.setAttribute('aria-pressed', String(stoppedByUser));
       playBtn.setAttribute('aria-label', stoppedByUser ? t('gal.play', 'Fai scorrere le foto da sole') : t('gal.pause', 'Ferma lo scorrimento automatico'));
     }
     if (playBtn) {
-      playBtn.addEventListener('click', function () {
-        stoppedByUser = !stoppedByUser;
-        if (stoppedByUser) stop(); else { start(); tick(); }
-        syncPlay();
-      });
+      playBtn.addEventListener('click', function () { stoppedByUser = !stoppedByUser; syncPlay(); });
       document.addEventListener('langchange', syncPlay);
     }
-    // si ferma se il mouse e' sopra, se si usa la tastiera, o se qualcuno tocca/scorre col dito
-    // si ferma solo se lo si usa con la tastiera (non per un semplice clic o per il mouse sopra)
-    box.addEventListener('focusin', function (e) { focused = e.target.matches(':focus-visible'); });
-    box.addEventListener('focusout', function () { focused = false; });
+
+    // quando qualcuno lo usa, si ferma per qualche secondo
     ['pointerdown', 'touchstart'].forEach(function (ev) {
       track.addEventListener(ev, function () {
         touchedAt = Date.now();
-        if (anim) { cancelAnimationFrame(anim); anim = null; track.style.scrollSnapType = ''; }
+        if (anim) { cancelAnimationFrame(anim); anim = null; }
       }, { passive: true });
     });
-    // la rotellina conta solo se scorre di lato (scorrere la pagina sopra le foto non le ferma)
     track.addEventListener('wheel', function (e) {
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) touchedAt = Date.now();
     }, { passive: true });
-    btns.forEach(function (b) {
-      b.addEventListener('click', function () { touchedAt = Date.now(); go(Number(b.getAttribute('data-dir'))); });
-    });
-    track.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1); }
-    });
+    // se col dito si arriva in fondo alle copie, si torna al primo giro senza che si veda
+    track.addEventListener('scroll', function () {
+      if (anim) return;
+      var L = loopWidth();
+      if (L > 0 && track.scrollLeft >= L + 2) { track.scrollLeft -= L; pos = track.scrollLeft; }
+    }, { passive: true });
+    box.addEventListener('focusin', function (e) { focused = e.target.matches(':focus-visible'); });
+    box.addEventListener('focusout', function () { focused = false; });
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (e) { onScreen = e[0].isIntersecting; }, { threshold: 0.35 }).observe(box);
+      new IntersectionObserver(function (e) { onScreen = e[0].isIntersecting; }, { threshold: 0.2 }).observe(box);
     } else { onScreen = true; }
 
-    // quando l'utente scorre col dito, si riparte dalla posizione reale
-    var settle;
-    track.addEventListener('scroll', function () {
-      clearTimeout(settle);
-      settle = setTimeout(function () { target = null; }, 180);
-      window.requestAnimationFrame(update);
-    }, { passive: true });
-    window.addEventListener('resize', update);
-    update();
     syncPlay();
-    if (!stoppedByUser) start();
   });
 
   // ---------- Animazioni (solo se GSAP e' caricato e l'utente non le ha disattivate) ----------
@@ -182,32 +176,31 @@
   gsap.registerPlugin(ScrollTrigger);
   var ease = 'power3.out';
 
-  // Prima schermata: entra una volta sola al caricamento
-  var heroText = document.querySelectorAll('.hero__text > *');
-  var sign = document.querySelector('.hero__sign img');
-  var tl = gsap.timeline({ defaults: { ease: ease } });
-  if (sign) tl.from(sign, { autoAlpha: 0, y: 24, scale: 0.97, duration: 1.1 }, 0);
-  if (heroText.length) tl.from(heroText, { autoAlpha: 0, y: 16, duration: 0.8, stagger: 0.09 }, 0.15);
-
-  // Blocchi di testo: salgono leggermente quando arrivano sullo schermo (una volta)
-  gsap.set('[data-reveal-up]', { autoAlpha: 0, y: 16 });
-  ScrollTrigger.batch('[data-reveal-up]', {
-    start: 'top 88%',
-    once: true,
-    onEnter: show,
-    onLeave: show,      // se si salta oltre (link interni), il testo deve comunque comparire
-    onEnterBack: show
-  });
+  // La prima schermata entra con un'animazione CSS che parte subito (vedi site.css: hero-in).
+  // Qui solo le parti piu' in basso: compaiono rapide quando ci arrivi. Quello che e' gia'
+  // sullo schermo all'apertura non viene nascosto, cosi' niente "ritardo" su telefono.
+  var below = function (el) { return el.getBoundingClientRect().top > window.innerHeight; };
+  var ups = gsap.utils.toArray('[data-reveal-up]').filter(below);
+  if (ups.length) {
+    gsap.set(ups, { autoAlpha: 0, y: 10 });
+    ScrollTrigger.batch(ups, {
+      start: 'top 96%',
+      once: true,
+      onEnter: show,
+      onLeave: show,      // se si salta oltre (link interni), il testo deve comunque comparire
+      onEnterBack: show
+    });
+  }
   function show(els) {
-    gsap.to(els, { autoAlpha: 1, y: 0, duration: 0.7, ease: ease, stagger: 0.08, overwrite: true });
+    gsap.to(els, { autoAlpha: 1, y: 0, duration: 0.45, ease: ease, stagger: 0.05, overwrite: true });
   }
 
-  // Foto: si "aprono" dal basso quando arrivano sullo schermo (una volta)
-  gsap.utils.toArray('[data-reveal]').forEach(function (el) {
+  // Foto: si "aprono" dal basso quando arrivano sullo schermo (una volta, rapide)
+  gsap.utils.toArray('[data-reveal]').filter(below).forEach(function (el) {
     gsap.fromTo(el,
-      { clipPath: 'inset(14% 0% 0% 0%)', autoAlpha: 0.001 },
-      { clipPath: 'inset(0% 0% 0% 0%)', autoAlpha: 1, duration: 1.1, ease: 'expo.out',
-        scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+      { clipPath: 'inset(10% 0% 0% 0%)', autoAlpha: 0.001 },
+      { clipPath: 'inset(0% 0% 0% 0%)', autoAlpha: 1, duration: 0.7, ease: 'expo.out',
+        scrollTrigger: { trigger: el, start: 'top 96%', once: true } });
   });
 
   // Le immagini e i font cambiano le altezze: ricalcola le posizioni quando sono pronti

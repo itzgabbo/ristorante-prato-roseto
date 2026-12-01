@@ -13,7 +13,7 @@
       'hero.tagline': 'Since 1975, a family tradition',
       'hero.lead': 'The welcome of a real family and the honest flavours of the past: the great classics, meat from the grill and pizza from the wood-fired oven.',
       'hero.menu': 'See the menu', 'hero.book': 'Book a table',
-      'hero.f1': 'Lunch every day', 'hero.f2': 'Dinner Tuesday to Sunday', 'hero.f3': 'Pizza to take away',
+      'hero.f1': 'Open every day', 'hero.f2': 'Pizza and dishes to take away', 'hero.f3': 'Hot food counter too, Monday to Friday',
       'hero.alt': 'The Prato Roseto sign: a white rose on an ochre background',
 
       'book.h2': 'Book a table', 'book.lead': 'Pick a day and a time, and we will call you back to confirm. For groups over 8, please phone us.',
@@ -74,7 +74,7 @@
       'hero.tagline': 'Depuis 1975, une tradition familiale',
       'hero.lead': 'L’accueil d’une vraie famille, les saveurs authentiques d’autrefois : les grands classiques, la viande à la braise et la pizza au feu de bois.',
       'hero.menu': 'Voir la carte', 'hero.book': 'Réserver une table',
-      'hero.f1': 'Déjeuner tous les jours', 'hero.f2': 'Dîner du mardi au dimanche', 'hero.f3': 'Pizza à emporter',
+      'hero.f1': 'Ouvert tous les jours', 'hero.f2': 'Pizzas et plats à emporter', 'hero.f3': 'Et un comptoir de plats chauds du lundi au vendredi',
       'hero.alt': 'L’enseigne de Prato Roseto : une rose blanche sur fond ocre',
 
       'book.h2': 'Réserver une table', 'book.lead': 'Choisissez le jour et l’heure : nous vous rappelons pour confirmer. Au-delà de 8 personnes, appelez-nous.',
