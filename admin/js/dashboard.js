@@ -116,50 +116,36 @@ document.addEventListener('DOMContentLoaded', function() {
     let allMenuItems = [];
     let allCategories = [];
     let allSubheadings = [];
-    let currentImageUrl = null;
+    // foto del piatto: undefined = non toccata, null = da togliere, stringa = nuova foto (base64)
+    let currentImageBase64;
     let currentCategoryId = null;
     let currentSubheadingId = null;
 
     imageUpload.addEventListener('click', () => dishImage.click());
+    // La foto viene ridotta qui nel browser e salvata nel database insieme al piatto (base64)
     dishImage.addEventListener('change', async (e) => {
         const file = e.target.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = (event) => {
-                imagePreview.src = event.target.result;
-                imagePreview.style.display = 'block';
-                removeImageBtn.style.display = 'block';
-            };
-            reader.readAsDataURL(file);
-            try {
-                showLoading(true);
-                const formData = new FormData();
-                formData.append('image', file);
-                const token = localStorage.getItem('adminToken');
-                const response = await fetch('/api/upload-image', {
-                    method: 'POST',
-                    headers: { 'Authorization': `Bearer ${token}` },
-                    body: formData
-                });
-                const data = await response.json();
-                if (data.success) {
-                    currentImageUrl = data.data.imageUrl;
-                    console.log('Immagine caricata:', currentImageUrl);
-                } else {
-                    showNotification('Errore durante l\'upload dell\'immagine: ' + data.error, 'error');
-                }
-            } catch (error) {
-                console.error('Errore upload immagine:', error);
-                showNotification('Errore durante l\'upload dell\'immagine!', 'error');
-            } finally {
-                showLoading(false);
-            }
+        if (!file) return;
+        try {
+            showLoading(true);
+            const r = await PRImage.resize(file, { max: 1000, quality: 0.8 });
+            currentImageBase64 = r.dataUrl;
+            imagePreview.src = r.dataUrl;
+            imagePreview.style.display = 'block';
+            removeImageBtn.style.display = 'block';
+            showNotification(`Foto pronta (${Math.round(r.bytes / 1024)} KB): premi "Salva Piatto" per salvarla`, 'success');
+        } catch (error) {
+            console.error('Errore foto:', error);
+            showNotification('Non riesco a leggere questa foto: prova con un JPG o PNG', 'error');
+        } finally {
+            dishImage.value = '';
+            showLoading(false);
         }
     });
 
     removeImageBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        currentImageUrl = null;
+        currentImageBase64 = null;
         imagePreview.style.display = 'none';
         imagePreview.src = '';
         removeImageBtn.style.display = 'none';
@@ -472,12 +458,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 let imageHtml = '';
                 let detailsClass = 'menu-item-details';
-                if (!item.image) {
+                if (!item.imageUrl) {
                     detailsClass += ' menu-item-details-full';
                 }
                 
-                if (item.image) {
-                    imageHtml = `<div class="menu-item-image" style="background-image: url('${esc(item.image)}')">
+                if (item.imageUrl) {
+                    imageHtml = `<div class="menu-item-image" style="background-image: url('${esc(item.imageUrl)}')">
                         ${!item.isAvailable ? '<span class="menu-item-badge">Non disponibile</span>' : ''}
                     </div>`;
                 }
@@ -554,7 +540,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function addDish() {
         currentDishId = null;
-        currentImageUrl = null;
+        currentImageBase64 = undefined;
         document.getElementById('modalTitle').textContent = 'Aggiungi Nuovo Piatto';
         dishForm.reset();
         document.getElementById('dishIsAvailable').checked = true;
@@ -574,7 +560,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const dish = data.data;
             if (dish) {
                 currentDishId = id;
-                currentImageUrl = dish.image || null;
+                currentImageBase64 = undefined;
                 document.getElementById('modalTitle').textContent = 'Modifica Piatto';
                 document.getElementById('dishName').value = dish.name || '';
                 document.getElementById('dishCategory').value = dish.category || '';
@@ -584,8 +570,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 document.getElementById('dishShowImage').checked = dish.showImage !== false;
                 document.getElementById('dishOrder').value = dish.order || 0;
                 setTranslationFields(dish);
-                if (dish.image) {
-                    imagePreview.src = dish.image;
+                if (dish.imageUrl) {
+                    imagePreview.src = dish.imageUrl;
                     imagePreview.style.display = 'block';
                     removeImageBtn.style.display = 'block';
                 } else {
@@ -831,8 +817,8 @@ document.addEventListener('DOMContentLoaded', function() {
             order: parseInt(document.getElementById('dishOrder').value) || 0,
             translations: readTranslationFields()
         };
-        if (currentImageUrl) dishData.image = currentImageUrl;
-        else dishData.image = '';
+        // la foto si invia solo se e' cambiata (nuova o tolta)
+        if (currentImageBase64 !== undefined) dishData.imageBase64 = currentImageBase64 || '';
         console.log('Salvataggio piatto:', dishData);
         try {
             showLoading(true);

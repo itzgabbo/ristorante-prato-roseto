@@ -38,6 +38,21 @@ const menuItemSchema = new mongoose.Schema({
         type: Number,
         default: 0
     },
+    // Foto del piatto salvata DENTRO il database, come testo base64 con il prefisso
+    // "data:image/jpeg;base64,...". Cosi' la cassa la legge insieme al piatto e non si perde
+    // ai riavvii del server. Non viene inviata negli elenchi (select: false): il sito la
+    // carica a parte da /api/menu/:id/image.
+    imageBase64: {
+        type: String,
+        select: false
+    },
+    hasImage: {
+        type: Boolean,
+        default: false
+    },
+    imageUpdatedAt: {
+        type: Date
+    },
     // Traduzioni per i turisti. Se un campo e' vuoto, il menu pubblico mostra l'italiano.
     translations: {
         en: {

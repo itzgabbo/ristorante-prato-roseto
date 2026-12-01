@@ -1,0 +1,131 @@
+// Pannello: foto della home (carica, descrivi, riordina, elimina). Le foto vanno nel database in base64.
+document.addEventListener('DOMContentLoaded', function () {
+  if (!Auth.isAuthenticated()) { window.location.href = 'login.html'; return; }
+
+  var grid = document.getElementById('photosGrid');
+  var input = document.getElementById('photoInput');
+  var statusEl = document.getElementById('photosStatus');
+  var mobileLogout = document.getElementById('mobileLogout');
+  if (mobileLogout) mobileLogout.addEventListener('click', function () { Auth.logout(); });
+  var photos = [];
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function say(msg, kind) {
+    statusEl.textContent = msg || '';
+    statusEl.className = 'photos-status' + (kind ? ' is-' + kind : '');
+  }
+  async function api(url, options) {
+    options = options || {};
+    var headers = Object.assign({ 'Content-Type': 'application/json' }, options.headers || {});
+    var token = localStorage.getItem('adminToken');
+    if (token) headers.Authorization = 'Bearer ' + token;
+    var res = await fetch(url, Object.assign({}, options, { headers: headers }));
+    var data = {};
+    try { data = await res.json(); } catch (e) { /* risposta vuota */ }
+    if (res.status === 401) { Auth.logout(); throw new Error('Sessione scaduta: accedi di nuovo'); }
+    if (!res.ok || data.success === false) throw new Error(data.message || data.error || ('Errore ' + res.status));
+    return data;
+  }
+
+  function render() {
+    if (!photos.length) {
+      grid.innerHTML = '<li class="photos-empty"><i class="fas fa-images" aria-hidden="true"></i><p>Nessuna foto: la sezione delle foto non compare nella home finche\' non ne aggiungi almeno una.</p></li>';
+      return;
+    }
+    grid.innerHTML = photos.map(function (p, i) {
+      return '<li class="photo-card" data-id="' + esc(p._id) + '">' +
+        '<div class="photo-card__img"><img src="' + esc(p.imageUrl) + '" alt="" loading="lazy"><span class="photo-card__num">' + (i + 1) + '</span></div>' +
+        '<label class="photo-card__label">Descrizione' +
+          '<input type="text" class="form-control photo-alt" maxlength="200" value="' + esc(p.alt) + '" placeholder="Es. Pizza margherita appena sfornata">' +
+        '</label>' +
+        '<div class="photo-card__actions">' +
+          '<button type="button" class="action-btn photo-move" data-dir="-1" ' + (i === 0 ? 'disabled' : '') + ' aria-label="Sposta prima"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>' +
+          '<button type="button" class="action-btn photo-move" data-dir="1" ' + (i === photos.length - 1 ? 'disabled' : '') + ' aria-label="Sposta dopo"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>' +
+          '<button type="button" class="action-btn delete-btn photo-delete" aria-label="Elimina questa foto"><i class="fas fa-trash" aria-hidden="true"></i></button>' +
+        '</div>' +
+      '</li>';
+    }).join('');
+  }
+
+  async function load() {
+    try {
+      say('Carico le foto...');
+      var data = await api('/api/photos');
+      photos = data.data || [];
+      render();
+      say('');
+    } catch (e) { say('Non riesco a caricare le foto: ' + e.message, 'error'); }
+  }
+
+  // Caricamento di una o piu' foto
+  input.addEventListener('change', async function () {
+    var files = Array.prototype.slice.call(input.files || []);
+    input.value = '';
+    if (!files.length) return;
+    var done = 0, failed = 0;
+    for (var i = 0; i < files.length; i++) {
+      say('Preparo e salvo la foto ' + (i + 1) + ' di ' + files.length + '...');
+      try {
+        var r = await PRImage.resize(files[i], { max: 1600, quality: 0.82 });
+        var alt = files[i].name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/^(img|image|dsc|pxl|photo|foto)\s*\d*/i, '').trim();
+        var saved = await api('/api/photos', { method: 'POST', body: JSON.stringify({ imageBase64: r.dataUrl, width: r.width, height: r.height, alt: alt }) });
+        photos.push(saved.data);
+        done++;
+        render();
+      } catch (e) { failed++; console.error(e); }
+    }
+    say(done + (done === 1 ? ' foto aggiunta' : ' foto aggiunte') + (failed ? ', ' + failed + ' non riuscite' : '') + '. Ricordati di scrivere una breve descrizione.', failed ? 'error' : 'success');
+  });
+
+  // Descrizione: si salva quando esci dal campo
+  grid.addEventListener('change', async function (e) {
+    if (!e.target.classList.contains('photo-alt')) return;
+    var card = e.target.closest('.photo-card');
+    try {
+      var saved = await api('/api/photos/' + card.dataset.id, { method: 'PUT', body: JSON.stringify({ alt: e.target.value }) });
+      photos.forEach(function (p, i) { if (p._id === saved.data._id) photos[i] = saved.data; });
+      say('Descrizione salvata', 'success');
+    } catch (err) { say('Descrizione non salvata: ' + err.message, 'error'); }
+  });
+
+  grid.addEventListener('click', async function (e) {
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    var card = btn.closest('.photo-card');
+    var id = card && card.dataset.id;
+    var idx = photos.findIndex(function (p) { return p._id === id; });
+    if (idx < 0) return;
+
+    if (btn.classList.contains('photo-delete')) {
+      if (!confirm('Eliminare questa foto dalla home? Non si potra\' recuperare.')) return;
+      try {
+        await api('/api/photos/' + id, { method: 'DELETE' });
+        photos.splice(idx, 1);
+        render();
+        say('Foto eliminata', 'success');
+      } catch (err) { say('Foto non eliminata: ' + err.message, 'error'); }
+    }
+
+    if (btn.classList.contains('photo-move')) {
+      var to = idx + Number(btn.dataset.dir);
+      if (to < 0 || to >= photos.length) return;
+      var moved = photos.splice(idx, 1)[0];
+      photos.splice(to, 0, moved);
+      render();
+      try {
+        var saved = await api('/api/photos/order', { method: 'PUT', body: JSON.stringify({ ids: photos.map(function (p) { return p._id; }) }) });
+        photos = saved.data;
+        render();
+        var again = grid.querySelector('[data-id="' + id + '"] .photo-move[data-dir="' + btn.dataset.dir + '"]');
+        if (again && !again.disabled) again.focus();
+        say('Ordine salvato', 'success');
+      } catch (err) { say('Ordine non salvato: ' + err.message, 'error'); load(); }
+    }
+  });
+
+  load();
+});

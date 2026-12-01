@@ -121,11 +121,24 @@
         if (!group) group = newGroup(null);
         var it = r.d;
         var row = el('li', 'menu-row');
+        // foto del piatto (dal database), solo se c'e' e se nel pannello e' spuntato "Mostra foto"
+        if (it.imageUrl && it.showImage !== false) {
+          row.classList.add('has-img');
+          var img = el('img', 'menu-row__img');
+          img.src = it.imageUrl;
+          img.alt = '';
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.width = 160; img.height = 160;
+          row.appendChild(img);
+        }
+        var body = el('div', 'menu-row__body');
+        row.appendChild(body);
         var top = el('div', 'menu-row__top');
         top.appendChild(el('span', 'menu-row__name', dishText(it, 'name', 'names')));
         top.appendChild(el('span', 'menu-row__price', typeof it.price === 'number' ? price(it.price) : ''));
-        row.appendChild(top);
-        if (it.description) row.appendChild(el('p', 'menu-row__desc', dishText(it, 'description', 'descriptions')));
+        body.appendChild(top);
+        if (it.description) body.appendChild(el('p', 'menu-row__desc', dishText(it, 'description', 'descriptions')));
         group.appendChild(row);
       });
 

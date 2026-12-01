@@ -57,7 +57,30 @@
   // Le foto sono duplicate in coda: quando il primo giro finisce si riparte senza salti.
   // Si ferma se qualcuno lo usa (dito, frecce, tastiera) e riparte da solo dopo qualche secondo;
   // il pulsante pausa lo ferma del tutto.
+  // Le foto arrivano dal database (pannello admin > Foto della home). Se il server non risponde,
+  // restano quelle scritte nella pagina. Se nel pannello non c'e' nessuna foto, la sezione sparisce.
   document.querySelectorAll('[data-carousel]').forEach(function (box) {
+    var src = box.getAttribute('data-src');
+    if (!src || !window.fetch) { setupCarousel(box); return; }
+    fetch(src, { headers: { Accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) {
+        var list = (data && data.data) || [];
+        var section = box.closest('section');
+        if (!list.length) { if (section) section.hidden = true; return; }
+        var track = box.querySelector('.carousel__track');
+        track.innerHTML = list.map(function (p) {
+          var wide = p.width && p.height && p.width > p.height * 1.2;
+          var alt = String(p.alt || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+          return '<li class="carousel__slide' + (wide ? ' carousel__slide--wide' : '') + '"><img src="' + p.imageUrl + '"' +
+            (p.width ? ' width="' + p.width + '" height="' + p.height + '"' : '') + ' alt="' + alt + '" loading="lazy" decoding="async"></li>';
+        }).join('');
+      })
+      .catch(function () { /* restano le foto scritte nella pagina */ })
+      .then(function () { if (!box.closest('section[hidden]')) setupCarousel(box); });
+  });
+
+  function setupCarousel(box) {
     var track = box.querySelector('.carousel__track');
     var section = box.closest('section') || document;
     var btns = section.querySelectorAll('.carousel__btn[data-dir]');
@@ -168,7 +191,7 @@
     } else { onScreen = true; }
 
     syncPlay();
-  });
+  }
 
   // ---------- Animazioni (solo se GSAP e' caricato e l'utente non le ha disattivate) ----------
   // Se GSAP non arriva, la pagina resta semplicemente ferma e tutto visibile.

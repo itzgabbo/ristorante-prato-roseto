@@ -27,6 +27,7 @@ if (envResult.error && process.env.NODE_ENV !== 'production') {
 const connectDB = require('./server/config/db');
 const createDefaultAdmin = require('./server/utils/seedAdmin');
 const seedMenuAuto = require('./server/utils/seedMenuAuto');
+const seedPhotos = require('./server/utils/seedPhotos');
 const { protect } = require('./server/middleware/auth');
 
 connectDB().then(async () => {
@@ -34,6 +35,7 @@ connectDB().then(async () => {
     await createDefaultAdmin();
   }
   await seedMenuAuto();
+  await seedPhotos();
 });
 
 const app = express();
@@ -44,6 +46,7 @@ const categoryRoutes = require('./server/routes/categories');
 const subheadingRoutes = require('./server/routes/subheadings');
 const tableRoutes = require('./server/routes/tables');
 const orderRoutes = require('./server/routes/orders');
+const photoRoutes = require('./server/routes/photos');
 const { createBackup, restoreBackup, listBackups } = require('./server/utils/backup');
 
 // Configurazione multer per upload immagini
@@ -104,7 +107,8 @@ app.use(mongoSanitize());
 app.use(xss());
 app.use(hpp());
 app.use(compression());
-app.use(express.json());
+// limite alzato: le foto arrivano dal pannello in base64 (gia' ridotte, di solito 100-300 KB)
+app.use(express.json({ limit: '4mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(cors());
@@ -173,6 +177,7 @@ app.use('/api/categories', categoryRoutes);
 app.use('/api/subheadings', subheadingRoutes);
 app.use('/api/tables', tableRoutes);
 app.use('/api/orders', orderRoutes);
+app.use('/api/photos', photoRoutes);
 
 // Rotte per il backup
 app.get('/api/backup/create', protect, async (req, res) => {

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foto della home - Ristorante Prato Roseto</title>
+    <link rel="icon" type="image/png" href="../logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&display=swap">
+    <link rel="stylesheet" href="css/admin-theme.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo-container">
+                <img src="../logo.png" alt="Prato Roseto Logo" class="logo">
+                <h2>Prato Roseto</h2>
+            </div>
+            <nav class="sidebar-nav" aria-label="Sezioni del pannello">
+                <a href="dashboard.html" class="nav-link"><i class="fas fa-utensils" aria-hidden="true"></i><span>Menu</span></a>
+                <a href="foto.html" class="nav-link active" aria-current="page"><i class="fas fa-images" aria-hidden="true"></i><span>Foto della home</span></a>
+                <a href="gestionetavoli.html" class="nav-link"><i class="fas fa-chair" aria-hidden="true"></i><span>Tavoli</span></a>
+                <a href="../index.html#foto" class="nav-link" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i><span>Vedi il sito</span></a>
+            </nav>
+            <div class="user-info">
+                <div class="user-avatar"><i class="fas fa-user"></i></div>
+                <div class="user-details">
+                    <span class="user-name">Admin</span>
+                    <a href="#" id="logout" class="logout-link">Esci</a>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <a href="dashboard.html" class="btn btn-outline photos-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> Menu</a>
+                <button class="mobile-logout-btn" id="mobileLogout"><i class="fas fa-sign-out-alt"></i> Esci</button>
+            </header>
+
+            <div class="content">
+                <div class="page-header">
+                    <h1>Foto della home</h1>
+                    <div>
+                        <label class="btn" for="photoInput"><i class="fas fa-plus" aria-hidden="true"></i> Aggiungi foto</label>
+                        <input type="file" id="photoInput" accept="image/*" multiple hidden>
+                    </div>
+                </div>
+
+                <p class="photos-help">
+                    Sono le foto che scorrono nella home, nella sezione "Dalla cucina e dalla sala", in questo ordine.
+                    Puoi caricarne anche piu' di una insieme: vengono ridotte da sole e salvate nel database.
+                    Con le frecce cambi l'ordine; la descrizione serve a chi non vede le immagini e a Google.
+                </p>
+
+                <div class="photos-status" id="photosStatus" role="status" aria-live="polite"></div>
+                <ul class="photos-grid" id="photosGrid"></ul>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/image-utils.js"></script>
+    <script src="js/foto.js"></script>
+</body>
+</html>

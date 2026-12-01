@@ -23,6 +23,7 @@
 
             <nav class="sidebar-nav" aria-label="Sezioni del pannello">
                 <a href="dashboard.html" class="nav-link active" aria-current="page"><i class="fas fa-utensils" aria-hidden="true"></i><span>Menu</span></a>
+                <a href="foto.html" class="nav-link"><i class="fas fa-images" aria-hidden="true"></i><span>Foto della home</span></a>
                 <a href="gestionetavoli.html" class="nav-link"><i class="fas fa-chair" aria-hidden="true"></i><span>Tavoli</span></a>
                 <a href="../index.html" class="nav-link" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i><span>Vedi il sito</span></a>
             </nav>
@@ -54,6 +55,9 @@
                 <div class="page-header">
                     <h1>Gestione Menu</h1>
                     <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <a href="foto.html" class="btn btn-outline" style="text-decoration: none;">
+                            <i class="fas fa-images"></i> Foto della home
+                        </a>
                         <a href="gestionetavoli.html" class="btn btn-outline btn-tables" style="text-decoration: none;">
                             <i class="fas fa-chair"></i> Gestione Tavoli
                         </a>
@@ -162,7 +166,7 @@
                         <div style="position: relative; display: inline-block;">
                             <div class="image-upload" id="imageUpload" style="border: 2px dashed #ccc; padding: 2rem; text-align: center; cursor: pointer; border-radius: 8px; margin-bottom: 0.5rem;">
                                 <i class="fas fa-cloud-upload-alt fa-2x" style="color: #ccc;"></i>
-                                <p style="margin-top: 0.5rem; color: #666;">Trascina un'immagine qui o clicca per selezionare</p>
+                                <p style="margin-top: 0.5rem; color: #666;">Clicca per scegliere una foto: viene ridotta da sola e salvata nel database</p>
                                 <img id="imagePreview" class="preview-image" style="max-width: 200px; margin-top: 1rem; display: none;" alt="Anteprima immagine">
                                 <input type="file" id="dishImage" accept="image/*" style="display: none;">
                             </div>
@@ -270,6 +274,7 @@
     </div>
 
     <script src="js/auth.js"></script>
+    <script src="js/image-utils.js"></script>
     <script src="js/dashboard.js"></script>
 </body>
 </html>
