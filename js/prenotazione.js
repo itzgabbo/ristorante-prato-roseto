@@ -4,6 +4,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const formStatus = document.getElementById('formStatus');
     const dataInput = document.getElementById('data');
     const oraSelect = document.getElementById('ora');
+    // Testi nella lingua scelta (js/i18n.js); se manca, restano in italiano
+    const T = (key, fallback) => (window.PR_I18N ? window.PR_I18N.t(key, fallback) : fallback);
     
     if (!dataInput || !oraSelect) {
         console.error('Elementi del form non trovati');
@@ -47,7 +49,12 @@ document.addEventListener('DOMContentLoaded', function() {
         const isLunedi = giornoSettimana === 1;
         
         // Svuota il menu a tendina
-        oraSelect.innerHTML = '<option value="">Seleziona orario</option>';
+        const oraPrecedente = oraSelect.value;
+        oraSelect.innerHTML = '';
+        const primaOpzione = document.createElement('option');
+        primaOpzione.value = '';
+        primaOpzione.textContent = T('js.selectTime', 'Seleziona orario');
+        oraSelect.appendChild(primaOpzione);
         
         // Orari di pranzo (12:15 - 14:45 con intervalli di 15 minuti)
         const orariPranzo = [
@@ -130,8 +137,13 @@ document.addEventListener('DOMContentLoaded', function() {
                 oraSelect.appendChild(option);
             });
             oraSelect.disabled = false;
+            if (orariDisponibili.indexOf(oraPrecedente) !== -1) oraSelect.value = oraPrecedente;
         } else {
-            oraSelect.innerHTML = '<option value="">Nessun orario disponibile</option>';
+            oraSelect.innerHTML = '';
+            const nessuno = document.createElement('option');
+            nessuno.value = '';
+            nessuno.textContent = T('js.noTime', 'Nessun orario disponibile');
+            oraSelect.appendChild(nessuno);
             oraSelect.disabled = true;
         }
         
@@ -139,7 +151,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (isLunedi) {
             const infoDiv = document.createElement('div');
             infoDiv.className = 'info-message';
-            infoDiv.textContent = 'Il lunedì siamo aperti solo a pranzo';
+            infoDiv.textContent = T('js.mondayLunch', 'Il lunedì siamo aperti solo a pranzo');
             infoDiv.style.color = '#E1A74A';
             infoDiv.style.marginTop = '10px';
             infoDiv.style.fontStyle = 'italic';
@@ -159,6 +171,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Inizializza gli orari al caricamento
     aggiornaOrari();
+    document.addEventListener('langchange', aggiornaOrari);
     
     // Gestione dell'invio del form
     if (form) {
@@ -172,10 +185,10 @@ document.addEventListener('DOMContentLoaded', function() {
             try {
                 // Mostra lo stato di caricamento
                 submitButton.disabled = true;
-                submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Invio in corso...';
+                submitButton.textContent = T('js.sending', 'Invio in corso…');
                 
                 if (formStatus) {
-                    formStatus.innerHTML = 'Invio in corso...';
+                    formStatus.textContent = T('js.sending', 'Invio in corso…');
                     formStatus.className = 'form-status';
                 }
                 
@@ -194,10 +207,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (response.ok) {
                     // Mostra il messaggio di successo
                     if (formStatus) {
-                        formStatus.innerHTML = '✅ La tua prenotazione è stata inviata con successo! Ti contatteremo al più presto per confermare.';
+                        formStatus.textContent = T('js.success', 'La prenotazione è stata inviata. Ti chiamiamo a breve per confermare.');
                         formStatus.className = 'form-status success';
                     } else {
-                        alert('✅ La tua prenotazione è stata inviata con successo! Ti contatteremo al più presto per confermare.');
+                        alert(T('js.success', 'La prenotazione è stata inviata. Ti chiamiamo a breve per confermare.'));
                     }
                     
                     // Resetta il form
@@ -216,10 +229,10 @@ document.addEventListener('DOMContentLoaded', function() {
             } catch (error) {
                 console.error('Errore:', error);
                 if (formStatus) {
-                    formStatus.innerHTML = '❌ Si è verificato un errore durante l\'invio della prenotazione. Riprova più tardi o contattaci telefonicamente.';
+                    formStatus.textContent = T('js.error', 'Qualcosa è andato storto durante l’invio. Riprova più tardi o chiamaci.');
                     formStatus.className = 'form-status error';
                 } else {
-                    alert('❌ Si è verificato un errore durante l\'invio della prenotazione. Riprova più tardi o contattaci telefonicamente.');
+                    alert(T('js.error', 'Qualcosa è andato storto durante l’invio. Riprova più tardi o chiamaci.'));
                 }
             } finally {
                 // Ripristina il pulsante di invio

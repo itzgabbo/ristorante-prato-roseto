@@ -2,396 +2,80 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menu - Ristorante Prato Roseto</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title data-i18n-doc="menu.doc">Il menu · Ristorante Prato Roseto, Formello</title>
+    <meta name="description" content="Il menu di Prato Roseto a Formello: antipasti, primi romani, secondi alla brace, pizze dal forno a legna, dolci e vini, con i prezzi.">
+    <meta name="theme-color" content="#F7F0E2">
     <link rel="icon" type="image/png" href="logo.png">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/header.css?v=3.0">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Open Sans', sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #faf8f5;
-        }
-
-        .menu-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 120px 2rem 2rem;
-        }
-
-        .menu-header {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        .menu-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 3rem;
-            color: #E1A74A;
-            margin-bottom: 1rem;
-        }
-
-        .menu-subtitle {
-            font-size: 1.2rem;
-            color: #666;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .category-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 1rem;
-            margin-bottom: 3rem;
-            padding: 0 1rem;
-        }
-
-        .category-buttons-bottom {
-            display: none;
-        }
-
-        @media (max-width: 768px) {
-            .category-buttons-bottom {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 0.5rem;
-                margin: 3rem 0;
-                padding: 0 1rem;
-            }
-
-            .category-buttons-bottom .category-btn {
-                padding: 0.5rem 1rem;
-                font-size: 0.85rem;
-                border-radius: 20px;
-            }
-        }
-
-        .category-btn {
-            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
-            border: 2px solid #ddd;
-            padding: 12px 24px;
-            border-radius: 25px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-family: 'Open Sans', sans-serif;
-            font-weight: 600;
-            color: #555;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-
-        .category-btn:hover {
-            background: linear-gradient(135deg, #DAA520 0%, #B8860B 100%);
-            color: white;
-            border-color: #DAA520;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-        }
-
-        .category-btn.active {
-            background: linear-gradient(135deg, #E1A74A 0%, #d4a13e 100%);
-            color: white;
-            border-color: #E1A74A;
-        }
-        
-        .menu-subheading {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 1.5rem;
-            margin: 2rem 0;
-            padding: 0 1rem;
-        }
-        
-        .menu-subheading-line {
-            flex: 1;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, #E1A74A, transparent);
-        }
-        
-        .menu-subheading-text {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: #E1A74A;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            white-space: nowrap;
-        }
-
-        .menu-section {
-            display: none;
-            background: white;
-            border-radius: 15px;
-            padding: 2rem;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-            margin-bottom: 2rem;
-        }
-
-        .menu-section.active {
-            display: block;
-            animation: fadeIn 0.5s ease-in;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.2rem;
-            color: #E1A74A;
-            margin-bottom: 1.5rem;
-            text-align: center;
-            border-bottom: 3px solid #DAA520;
-            padding-bottom: 0.5rem;
-            text-transform: capitalize;
-        }
-
-        .menu-items {
-            display: grid;
-            gap: 1.5rem;
-        }
-
-        .menu-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            padding: 1rem;
-            border-bottom: 1px solid #eee;
-            transition: background-color 0.3s;
-            gap: 1rem;
-        }
-
-        .item-image {
-            width: 80px;
-            height: 80px;
-            border-radius: 8px;
-            background-size: cover;
-            background-position: center;
-            background-color: #f0f0f0;
-            flex-shrink: 0;
-            display: block;
-        }
-
-        .menu-item:hover {
-            background-color: #f9f9f9;
-        }
-
-        .menu-item:last-child {
-            border-bottom: none;
-        }
-
-        .item-info {
-            flex: 1;
-        }
-
-        .item-name {
-            font-weight: 600;
-            font-size: 1.1rem;
-            color: #E1A74A;
-            margin-bottom: 0.3rem;
-        }
-
-        .item-description {
-            color: #666;
-            font-size: 0.9rem;
-            line-height: 1.4;
-            margin-top: 0.5rem;
-        }
-
-        .item-price {
-            font-weight: 700;
-            color: #DAA520;
-            font-size: 1.1rem;
-            margin-left: 1rem;
-            white-space: nowrap;
-        }
-
-        .loading {
-            text-align: center;
-            padding: 2rem;
-            font-size: 1.2rem;
-            color: #666;
-        }
-
-        .error-message {
-            background-color: #ffebee;
-            color: #c62828;
-            padding: 1rem;
-            border-radius: 4px;
-            margin: 1rem 0;
-            text-align: center;
-        }
-
-        .no-items {
-            text-align: center;
-            padding: 2rem;
-            color: #666;
-            font-style: italic;
-        }
-
-        @media (max-width: 768px) {
-            .menu-container {
-                padding: 100px 1rem 2rem;
-            }
-
-            .menu-title {
-                font-size: 2rem;
-            }
-
-            .menu-subtitle {
-                font-size: 1rem;
-            }
-
-            .category-buttons {
-                gap: 0.5rem;
-            }
-
-            .category-btn {
-                padding: 0.5rem 1rem;
-                font-size: 0.85rem;
-            }
-
-            .menu-section {
-                padding: 1rem;
-                border-radius: 10px;
-            }
-
-            .section-title {
-                font-size: 1.5rem;
-            }
-
-            .menu-item {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0.5rem;
-                padding: 0.75rem 0;
-            }
-
-            .item-name {
-                font-size: 1.05rem;
-            }
-
-            .item-price {
-                margin-left: 0;
-                align-self: flex-end;
-                font-size: 1.05rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .menu-container {
-                padding: 90px 0.75rem 2rem;
-            }
-
-            .menu-title {
-                font-size: 1.75rem;
-            }
-
-            .category-buttons {
-                gap: 0.4rem;
-            }
-
-            .category-btn {
-                padding: 0.4rem 0.8rem;
-                font-size: 0.8rem;
-            }
-
-            .menu-item {
-                padding: 0.6rem 0;
-            }
-
-            .item-name {
-                font-size: 1rem;
-            }
-
-            .item-price {
-                font-size: 1rem;
-            }
-        }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&display=swap">
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <script src="js/i18n.js"></script>
 </head>
-<body>
-    <header class="header">
-        <div class="container">
-            <div class="header-content">
-                <div class="logo-section">
-                    <img src="logo.png" alt="Ristorante Prato Roseto Logo" class="logo">
-                    <div>
-                        <div class="restaurant-name">Ristorante Prato Roseto</div>
-                        <div class="tagline">Cucina Italiana Autentica</div>
-                    </div>
-                </div>
-                <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu">
-                    <i class="fas fa-bars"></i>
-                </button>
-                <nav id="main-nav">
-                    <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="menu.html" style="background-color: rgba(255, 255, 255, 0.2);">Menu</a></li>
-                        <li><a href="index.html#prenota">Prenota</a></li>
-                        <li><a href="index.html#about">Chi Siamo</a></li>
-                        <li><a href="index.html#contact">Contatti</a></li>
-                    </ul>
-                </nav>
+<body class="page-menu">
+    <a class="skip-link" href="#contenuto" data-i18n="skip">Vai al contenuto</a>
+
+    <header class="site-header">
+        <div class="wrap">
+            <div class="lang-switch" role="group" aria-label="Lingua" data-i18n-aria="nav.lang">
+                <button type="button" data-lang="it" aria-pressed="true" lang="it" title="Italiano">IT</button>
+                <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+                <button type="button" data-lang="fr" aria-pressed="false" lang="fr" title="Français">FR</button>
             </div>
+            <nav class="nav" id="main-nav" aria-label="Principale">
+                <ul>
+                    <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+                    <li><a href="index.html#storia" data-i18n="nav.about">Chi siamo</a></li>
+                    <li><a href="index.html#dove" data-i18n="nav.where">Dove siamo</a></li>
+                </ul>
+                <a class="btn btn--primary" href="index.html#prenota" data-i18n="menu.book">Prenota un tavolo</a>
+            </nav>
+            <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Apri il menu">
+                <svg class="ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
         </div>
     </header>
 
-    <div class="menu-container">
-        <div class="menu-header">
-            <h1 class="menu-title">Il Nostro Menu</h1>
-            <p class="menu-subtitle">Scopri i sapori autentici della tradizione italiana, preparati con ingredienti freschi e di qualità</p>
-        </div>
-
-        <!-- Pulsanti delle categorie -->
-        <div class="category-buttons" id="category-bar-top">
-            <!-- Verranno popolati dinamicamente -->
-        </div>
-
-        <!-- Sezioni del menu generate dinamicamente -->
-        <div id="menu-sections">
-            <div class="loading">
-                <i class="fas fa-spinner fa-spin"></i>
-                <p>Caricamento del menu in corso...</p>
+    <main id="contenuto">
+        <section class="menu-head">
+            <div class="wrap">
+                <h1 data-i18n="menu.title">Il menu</h1>
+                <p data-i18n="menu.lead">Scopri i sapori autentici della tradizione italiana, preparati con ingredienti freschi e di qualità.</p>
             </div>
+        </section>
+
+        <!-- Categorie: tocchi una categoria e vedi solo quella -->
+        <nav class="cat-bar" aria-label="Sezioni del menu" data-i18n-aria="menu.cats">
+            <div class="wrap">
+                <ul class="cat-bar__list" id="cat-bar"></ul>
+            </div>
+        </nav>
+
+        <div class="wrap menu-body">
+            <p class="menu-status" id="menu-status" role="status" data-i18n="menu.loading">Carico il menu…</p>
+            <div id="menu-sections"></div>
         </div>
 
-        <!-- Pulsanti delle categorie in basso (duplicato) -->
-        <div class="category-buttons category-buttons-bottom" id="category-bar-bottom">
-            <!-- Verranno popolati dinamicamente -->
-        </div>
-    </div>
+        <!-- Stessa barra delle categorie anche in fondo -->
+        <nav class="cat-bar cat-bar--bottom" aria-label="Sezioni del menu" data-i18n-aria="menu.cats">
+            <div class="wrap">
+                <ul class="cat-bar__list" id="cat-bar-bottom"></ul>
+            </div>
+        </nav>
 
-    <!-- Script per il menu a scomparsa su mobile -->
-    <script src="js/menu-toggle.js?v=3.0"></script>
-    <script src="js/mobile-menu.js?v=3.0"></script>
+        <!-- Chiusura come nel sito vecchio: il QR del menu -->
+        <section class="menu-qr">
+            <div class="wrap">
+                <img src="qr-code.png" alt="Codice QR per aprire questo menu dal telefono" data-i18n-alt="menu.qr.alt" width="200" height="200" loading="lazy">
+                <p data-i18n="menu.qr">Inquadra per aprire il menu dal telefono</p>
+            </div>
+        </section>
+    </main>
 
-    <!-- Script per il caricamento dinamico del menu -->
-    <script src="js/menu.js?v=3.0"></script>
-
-    <!-- QR Code in fondo alla pagina -->
-    <div class="menu-container" style="padding-top: 1rem; padding-bottom: 3rem; text-align: center;">
-        <div class="qrcode-container">
-            <img
-                src="qr-code.png"
-                alt="QR Code Menu"
-                style="max-width: 250px;"
-            />
-            <p style="margin-top: 0.5rem; color: #666; font-size: 0.9rem;">Inquadra per accedere al menu</p>
-        </div>
-    </div>
+    <script src="js/site.js" defer></script>
+    <script src="js/menu.js" defer></script>
 </body>
 </html>

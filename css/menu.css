@@ -1,0 +1,73 @@
+/* Prato Roseto - pagina del menu (si appoggia a css/site.css) */
+
+/* Testata semplice, su fondo crema */
+.menu-head { padding: calc(var(--header-h) + clamp(40px, 6vw, 72px)) 0 clamp(20px, 3vw, 32px) !important; text-align: center; }
+.menu-head h1 { font-size: clamp(48px, 8vw, 104px); margin-bottom: 12px; }
+.menu-head p { color: var(--muted); max-width: 52ch; margin-inline: auto; font-size: clamp(17px, 1.4vw, 19px); }
+
+/* Barra delle categorie in alto: resta visibile mentre scorri */
+.cat-bar {
+  position: sticky; top: var(--header-h); z-index: 30;
+  transition: top .35s var(--ease);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding: 0 !important;
+}
+.header-hidden .cat-bar { top: 0; }
+/* La stessa barra in fondo alla pagina (non resta fissa) */
+.cat-bar--bottom { position: static; border-bottom: 0; border-top: 1px solid var(--line); }
+/* ...ma solo su smartphone: su computer basta quella in alto */
+@media (min-width: 720px) { .cat-bar--bottom { display: none; } }
+
+.cat-bar__list {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  margin: 0; padding: 14px 0; list-style: none;
+}
+.cat-bar__link {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink);
+  font: 600 15px/1 var(--font-text); white-space: nowrap; cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .12s var(--ease-out);
+}
+.cat-bar__link:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .cat-bar__link:hover { border-color: var(--ink); } }
+.cat-bar__link[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+
+/* Su telefono la barra in alto scorre di lato invece di andare a capo */
+@media (max-width: 719px) {
+  .cat-bar:not(.cat-bar--bottom) .cat-bar__list {
+    flex-wrap: nowrap; justify-content: flex-start;
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+  .cat-bar:not(.cat-bar--bottom) .cat-bar__list::-webkit-scrollbar { display: none; }
+  .cat-bar__list li { flex: none; scroll-snap-align: start; }
+}
+
+.menu-body { padding: clamp(8px, 2vw, 24px) 0 clamp(48px, 6vw, 80px); }
+.menu-status { padding: 48px 0; color: var(--muted); }
+.menu-status.is-error { color: #8A2B1E; }
+
+/* Una categoria */
+.menu-cat { padding-top: clamp(32px, 5vw, 56px); }
+.menu-cat__title { font-size: clamp(34px, 4.4vw, 54px); margin-bottom: clamp(20px, 3vw, 32px); text-align: center; }
+
+.menu-group + .menu-group { margin-top: clamp(28px, 4vw, 44px); }
+.menu-group__label {
+  font: 600 13px/1.2 var(--font-text); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--gold-ink); margin-bottom: 8px;
+}
+
+/* Righe: due colonne su schermi larghi, una su telefono */
+.menu-rows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 5vw, 72px); }
+.menu-row { padding: 16px 0 18px; border-bottom: 1px solid var(--line); }
+.menu-row__top { display: flex; align-items: baseline; gap: 16px; }
+.menu-row__name { font-weight: 600; font-size: 18px; line-height: 1.35; }
+.menu-row__price { margin-left: auto; flex: none; font-variant-numeric: tabular-nums; font-weight: 600; font-size: 17px; }
+.menu-row__desc { margin-top: 4px; color: var(--muted); font-size: 16px; line-height: 1.5; white-space: pre-line; max-width: 56ch; }
+@media (max-width: 799px) { .menu-rows { grid-template-columns: 1fr; } }
+
+/* Chiusura come il sito vecchio: il QR del menu */
+.menu-qr { padding: clamp(32px, 5vw, 56px) 0 clamp(48px, 7vw, 80px) !important; text-align: center; }
+.menu-qr img { width: 200px; height: 200px; margin: 0 auto 12px; border-radius: 6px; background: #fff; padding: 10px; }
+.menu-qr p { color: var(--muted); font-size: 15px; }

@@ -68,6 +68,50 @@ document.addEventListener('DOMContentLoaded', function() {
     const cancelSubheading = document.getElementById('cancelSubheading');
 
     let currentDishId = null;
+
+    // ---------- Traduzioni EN/FR dei piatti ----------
+    const TR_FIELDS = { en: ['dishNameEn', 'dishDescriptionEn'], fr: ['dishNameFr', 'dishDescriptionFr'] };
+    let suggestedTranslations = null; // data/menu-i18n.json: traduzioni gia' pronte dei piatti attuali
+    fetch('/data/menu-i18n.json').then(r => r.ok ? r.json() : null).then(j => { suggestedTranslations = j; }).catch(() => {});
+
+    function setTranslationFields(dish) {
+        const tr = (dish && dish.translations) || {};
+        let suggested = false;
+        Object.keys(TR_FIELDS).forEach(lang => {
+            const [nameId, descId] = TR_FIELDS[lang];
+            let name = (tr[lang] && tr[lang].name) || '';
+            let desc = (tr[lang] && tr[lang].description) || '';
+            // Nessuna traduzione salvata: proponi quella gia' pronta (si salva premendo "Salva Piatto")
+            if (dish && suggestedTranslations) {
+                const n = suggestedTranslations.names && suggestedTranslations.names[dish.name];
+                const d = dish.description && suggestedTranslations.descriptions && suggestedTranslations.descriptions[dish.description];
+                if (!name && n && n[lang]) { name = n[lang]; suggested = true; }
+                if (!desc && d && d[lang]) { desc = d[lang]; suggested = true; }
+            }
+            document.getElementById(nameId).value = name;
+            document.getElementById(descId).value = desc;
+        });
+        const hint = document.getElementById('translationsHint');
+        if (hint) {
+            hint.textContent = suggested
+                ? 'Abbiamo inserito una traduzione suggerita: controllala e premi "Salva Piatto" per confermarla. Se lasci un campo vuoto, nel menu compare il testo in italiano.'
+                : 'Se lasci un campo vuoto, nel menu compare il testo in italiano.';
+        }
+        const box = document.getElementById('dishTranslations');
+        if (box) box.open = suggested;
+    }
+
+    function readTranslationFields() {
+        const out = {};
+        Object.keys(TR_FIELDS).forEach(lang => {
+            const [nameId, descId] = TR_FIELDS[lang];
+            out[lang] = {
+                name: document.getElementById(nameId).value.trim(),
+                description: document.getElementById(descId).value.trim()
+            };
+        });
+        return out;
+    }
     let currentCategory = 'antipasti';
     let allMenuItems = [];
     let allCategories = [];
@@ -146,27 +190,30 @@ document.addEventListener('DOMContentLoaded', function() {
             if (cat.name === currentCategory) tab.classList.add('active');
 
             const nameSpan = document.createElement('span');
+            nameSpan.className = 'category-tab__name';
             nameSpan.textContent = cat.displayName;
-            nameSpan.style.flex = '1';
-            nameSpan.style.cursor = 'pointer';
-            nameSpan.addEventListener('click', (e) => {
-                e.stopPropagation();
+            // tutto il riquadro seleziona la categoria (non solo il nome)
+            const selectCategory = () => {
                 document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
                 tab.classList.add('active');
                 currentCategory = cat.name;
-                console.log('Categoria selezionata:', currentCategory);
                 loadMenuItems(currentCategory, searchInput.value);
+                tab.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+            };
+            tab.setAttribute('role', 'button');
+            tab.tabIndex = 0;
+            tab.addEventListener('click', selectCategory);
+            tab.addEventListener('keydown', (e) => {
+                if (e.target === tab && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); selectCategory(); }
             });
             tab.appendChild(nameSpan);
 
             const editBtn = document.createElement('button');
-            editBtn.innerHTML = '<i class="fas fa-edit"></i>';
-            editBtn.style.background = 'none';
-            editBtn.style.border = 'none';
-            editBtn.style.color = 'var(--secondary-color)';
-            editBtn.style.cursor = 'pointer';
-            editBtn.style.padding = '0.25rem';
-            editBtn.style.fontSize = '0.9rem';
+            editBtn.type = 'button';
+            editBtn.className = 'tab-btn tab-btn--edit';
+            editBtn.innerHTML = '<i class="fas fa-edit" aria-hidden="true"></i>';
+            editBtn.setAttribute('aria-label', 'Modifica la categoria ' + cat.displayName);
+            editBtn.title = 'Modifica categoria';
             editBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 editCategory(cat);
@@ -174,13 +221,11 @@ document.addEventListener('DOMContentLoaded', function() {
             tab.appendChild(editBtn);
 
             const deleteBtn = document.createElement('button');
-            deleteBtn.innerHTML = '<i class="fas fa-trash"></i>';
-            deleteBtn.style.background = 'none';
-            deleteBtn.style.border = 'none';
-            deleteBtn.style.color = '#f44336';
-            deleteBtn.style.cursor = 'pointer';
-            deleteBtn.style.padding = '0.25rem';
-            deleteBtn.style.fontSize = '0.9rem';
+            deleteBtn.type = 'button';
+            deleteBtn.className = 'tab-btn tab-btn--delete';
+            deleteBtn.innerHTML = '<i class="fas fa-trash" aria-hidden="true"></i>';
+            deleteBtn.setAttribute('aria-label', 'Elimina la categoria ' + cat.displayName);
+            deleteBtn.title = 'Elimina categoria';
             deleteBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 deleteCategory(cat._id, cat.name);
@@ -353,6 +398,10 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
+    function esc(v) {
+        return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
     function renderMenuItems(items, category = 'antipasti', searchQuery = '') {
         console.log('Renderizzazione menu con', items.length, 'piatti e', allSubheadings.length, 'divisori');
         menuItemsContainer.innerHTML = '';
@@ -399,26 +448,20 @@ document.addEventListener('DOMContentLoaded', function() {
         combined.forEach(elem => {
             if (elem.type === 'subheading') {
                 const subheadingElement = document.createElement('div');
-                subheadingElement.className = 'menu-item-card';
-                subheadingElement.style.background = 'linear-gradient(135deg, #f5f7fa, #e4e8eb)';
+                subheadingElement.className = 'menu-item-card subheading-card';
                 subheadingElement.innerHTML = `
-                    <div class="menu-item-details menu-item-details-full">
-                        <div class="menu-item-header">
-                            <h3 class="menu-item-name" style="font-family: 'Playfair Display', serif; color: var(--primary-color); font-style: italic;">📌 ${elem.data.name}</h3>
-                            <div style="display: flex; gap: 0.5rem;">
-                                <span style="font-size: 0.85rem; color: #666;">Ordine: ${elem.data.order}</span>
-                            </div>
-                        </div>
-                        <div class="menu-item-footer" style="justify-content: flex-end;">
-                            <div class="menu-item-actions">
-                                <button class="action-btn edit-btn" data-subheading-id="${elem.data._id}" title="Modifica">
-                                    <i class="fas fa-edit"></i>
-                                </button>
-                                <button class="action-btn delete-btn" data-subheading-id="${elem.data._id}" title="Elimina">
-                                    <i class="fas fa-trash"></i>
-                                </button>
-                            </div>
-                        </div>
+                    <div class="subheading-card__label">
+                        <span class="subheading-card__kind">Divisore</span>
+                        <h3 class="subheading-card__name">${esc(elem.data.name)}</h3>
+                        <span class="item-order">Ordine ${esc(elem.data.order)}</span>
+                    </div>
+                    <div class="menu-item-actions">
+                        <button class="action-btn edit-btn" data-subheading-id="${esc(elem.data._id)}" title="Modifica divisore" aria-label="Modifica il divisore ${esc(elem.data.name)}">
+                            <i class="fas fa-edit" aria-hidden="true"></i>
+                        </button>
+                        <button class="action-btn delete-btn" data-subheading-id="${esc(elem.data._id)}" title="Elimina divisore" aria-label="Elimina il divisore ${esc(elem.data.name)}">
+                            <i class="fas fa-trash" aria-hidden="true"></i>
+                        </button>
                     </div>
                 `;
                 menuItemsContainer.appendChild(subheadingElement);
@@ -434,7 +477,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
                 
                 if (item.image) {
-                    imageHtml = `<div class="menu-item-image" style="background-image: url('${item.image}')">
+                    imageHtml = `<div class="menu-item-image" style="background-image: url('${esc(item.image)}')">
                         ${!item.isAvailable ? '<span class="menu-item-badge">Non disponibile</span>' : ''}
                     </div>`;
                 }
@@ -443,24 +486,27 @@ document.addEventListener('DOMContentLoaded', function() {
                     ${imageHtml}
                     <div class="${detailsClass}">
                         <div class="menu-item-header">
-                            <h3 class="menu-item-name">${item.name}</h3>
-                            <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem;">
-                                <span class="menu-item-price">€${item.price.toFixed(2)}</span>
-                                <span style="font-size: 0.75rem; color: #999;">Ordine: ${item.order}</span>
+                            <h3 class="menu-item-name">${esc(item.name)}</h3>
+                            <div class="menu-item-meta">
+                                <span class="menu-item-price">€${Number(item.price || 0).toFixed(2)}</span>
+                                <span class="item-order">Ordine ${esc(item.order)}</span>
                             </div>
                         </div>
-                        ${item.description ? `<p class="menu-item-description">${item.description}</p>` : ''}
+                        ${item.description ? `<p class="menu-item-description">${esc(item.description)}</p>` : ''}
                         <div class="menu-item-footer">
-                            <label class="status-toggle">
-                                <input type="checkbox" ${item.isAvailable ? 'checked' : ''} data-id="${item._id}">
-                                <span class="slider"></span>
+                            <label class="availability">
+                                <span class="status-toggle">
+                                    <input type="checkbox" ${item.isAvailable ? 'checked' : ''} data-id="${esc(item._id)}" aria-label="Piatto disponibile nel menu">
+                                    <span class="slider"></span>
+                                </span>
+                                <span class="availability__text">${item.isAvailable ? 'Disponibile' : 'Non disponibile'}</span>
                             </label>
                             <div class="menu-item-actions">
-                                <button class="action-btn edit-btn" data-id="${item._id}" title="Modifica">
-                                    <i class="fas fa-edit"></i>
+                                <button class="action-btn edit-btn" data-id="${esc(item._id)}" title="Modifica piatto" aria-label="Modifica ${esc(item.name)}">
+                                    <i class="fas fa-edit" aria-hidden="true"></i>
                                 </button>
-                                <button class="action-btn delete-btn" data-id="${item._id}" title="Elimina">
-                                    <i class="fas fa-trash"></i>
+                                <button class="action-btn delete-btn" data-id="${esc(item._id)}" title="Elimina piatto" aria-label="Elimina ${esc(item.name)}">
+                                    <i class="fas fa-trash" aria-hidden="true"></i>
                                 </button>
                             </div>
                         </div>
@@ -514,6 +560,7 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('dishIsAvailable').checked = true;
         document.getElementById('dishShowImage').checked = true;
         document.getElementById('dishOrder').value = 0;
+        setTranslationFields(null);
         imagePreview.style.display = 'none';
         imagePreview.src = '';
         removeImageBtn.style.display = 'none';
@@ -536,6 +583,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 document.getElementById('dishIsAvailable').checked = dish.isAvailable !== false;
                 document.getElementById('dishShowImage').checked = dish.showImage !== false;
                 document.getElementById('dishOrder').value = dish.order || 0;
+                setTranslationFields(dish);
                 if (dish.image) {
                     imagePreview.src = dish.image;
                     imagePreview.style.display = 'block';
@@ -584,6 +632,7 @@ document.addEventListener('DOMContentLoaded', function() {
         } catch (error) {
             console.error('Errore durante l\'aggiornamento del piatto:', error);
             showNotification(`Errore durante l'aggiornamento: ${error.message}`, 'error');
+            loadMenuItems(currentCategory, searchInput.value); // rimette l'interruttore com'era
         } finally {
             showLoading(false);
         }
@@ -779,7 +828,8 @@ document.addEventListener('DOMContentLoaded', function() {
             description: document.getElementById('dishDescription').value,
             isAvailable: document.getElementById('dishIsAvailable').checked,
             showImage: document.getElementById('dishShowImage').checked,
-            order: parseInt(document.getElementById('dishOrder').value) || 0
+            order: parseInt(document.getElementById('dishOrder').value) || 0,
+            translations: readTranslationFields()
         };
         if (currentImageUrl) dishData.image = currentImageUrl;
         else dishData.image = '';

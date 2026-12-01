@@ -7,6 +7,10 @@
     <link rel="icon" type="image/png" href="../logo.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&display=swap">
+    <link rel="stylesheet" href="css/admin-theme.css">
 </head>
 <body>
     <div class="dashboard-container">
@@ -14,8 +18,14 @@
         <aside class="sidebar">
             <div class="logo-container">
                 <img src="../logo.png" alt="Prato Roseto Logo" class="logo">
-                <h2>Menu</h2>
+                <h2>Prato Roseto</h2>
             </div>
+
+            <nav class="sidebar-nav" aria-label="Sezioni del pannello">
+                <a href="dashboard.html" class="nav-link active" aria-current="page"><i class="fas fa-utensils" aria-hidden="true"></i><span>Menu</span></a>
+                <a href="gestionetavoli.html" class="nav-link"><i class="fas fa-chair" aria-hidden="true"></i><span>Tavoli</span></a>
+                <a href="../index.html" class="nav-link" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i><span>Vedi il sito</span></a>
+            </nav>
             
             <div class="user-info">
                 <div class="user-avatar">
@@ -44,7 +54,7 @@
                 <div class="page-header">
                     <h1>Gestione Menu</h1>
                     <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                        <a href="gestionetavoli.html" class="btn" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); text-decoration: none;">
+                        <a href="gestionetavoli.html" class="btn btn-outline btn-tables" style="text-decoration: none;">
                             <i class="fas fa-chair"></i> Gestione Tavoli
                         </a>
                         <button class="btn" id="addCategoryBtn">
@@ -53,7 +63,7 @@
                         <button class="btn" id="addDishBtn">
                             <i class="fas fa-plus"></i> Aggiungi Piatto
                         </button>
-                        <button class="btn" id="addSubheadingBtn" style="background: linear-gradient(45deg, #6a11cb 0%, #2575fc 100%);">
+                        <button class="btn btn-outline" id="addSubheadingBtn">
                             <i class="fas fa-heading"></i> Aggiungi Divisore
                         </button>
                     </div>
@@ -120,7 +130,33 @@
                         <label for="dishDescription">Descrizione</label>
                         <textarea id="dishDescription" name="description" class="form-control" rows="3"></textarea>
                     </div>
-                    
+
+                    <!-- Traduzioni per i turisti: se lasci vuoto, il menu mostra il testo italiano -->
+                    <details class="form-group translations" id="dishTranslations">
+                        <summary style="cursor: pointer; font-weight: 600; padding: 0.5rem 0;">
+                            Traduzioni per i turisti (inglese e francese)
+                        </summary>
+                        <p id="translationsHint" style="color: #666; font-size: 0.9rem; margin: 0.25rem 0 0.75rem;">
+                            Se lasci un campo vuoto, nel menu compare il testo in italiano.
+                        </p>
+                        <div class="form-group">
+                            <label for="dishNameEn">Nome in inglese</label>
+                            <input type="text" id="dishNameEn" class="form-control" maxlength="100" lang="en">
+                        </div>
+                        <div class="form-group">
+                            <label for="dishDescriptionEn">Descrizione in inglese</label>
+                            <textarea id="dishDescriptionEn" class="form-control" rows="2" maxlength="500" lang="en"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="dishNameFr">Nome in francese</label>
+                            <input type="text" id="dishNameFr" class="form-control" maxlength="100" lang="fr">
+                        </div>
+                        <div class="form-group">
+                            <label for="dishDescriptionFr">Descrizione in francese</label>
+                            <textarea id="dishDescriptionFr" class="form-control" rows="2" maxlength="500" lang="fr"></textarea>
+                        </div>
+                    </details>
+
                     <div class="form-group">
                         <label>Immagine del piatto</label>
                         <div style="position: relative; display: inline-block;">

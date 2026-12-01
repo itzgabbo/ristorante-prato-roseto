@@ -1,304 +1,214 @@
-document.addEventListener('DOMContentLoaded', async function() {
-    const menuContainer = document.getElementById('menu-sections');
-    const categoryButtonsTop = document.getElementById('category-bar-top');
-    const categoryButtonsBottom = document.getElementById('category-bar-bottom');
+// Prato Roseto - pagina del menu.
+// I piatti arrivano dal pannello admin (API), le traduzioni da data/menu-i18n.json.
+// Come nel sito vecchio: tocchi una categoria e vedi solo quella; la barra c'e' sopra e sotto.
+(function () {
+  var listEl = document.getElementById('menu-sections');
+  var barEl = document.getElementById('cat-bar');
+  var barBottomEl = document.getElementById('cat-bar-bottom');
+  var current = null; // categoria mostrata
+  var statusEl = document.getElementById('menu-status');
+  if (!listEl || !barEl) return;
 
-    // 1. Static categories (fallback, no "Tutti")
-    const staticCategories = [
-        { name: 'antipasti', displayName: 'Antipasti', order: 1 },
-        { name: 'primi', displayName: 'Primi Piatti', order: 2 },
-        { name: 'secondi', displayName: 'Secondi', order: 3 },
-        { name: 'contorni', displayName: 'Contorni', order: 4 },
-        { name: 'pizze', displayName: 'Pizze', order: 5 },
-        { name: 'dessert', displayName: 'Dessert', order: 6 },
-        { name: 'bevande', displayName: 'Bevande', order: 7 },
-        { name: 'vini', displayName: 'Vini', order: 8 },
-        { name: 'birre', displayName: 'Birre', order: 9 }
-    ];
+  var I = window.PR_I18N;
+  var t = function (k, f) { return I ? I.t(k, f) : f; };
+  var lang = function () { return I ? I.lang : 'it'; };
 
-    // HELPER: Filter out any unwanted categories (100% guarantee)
-    function filterSafeCategories(categories) {
-        return categories.filter(cat => {
-            const lowerName = (cat.name || '').toLowerCase();
-            const lowerDisplayName = (cat.displayName || '').toLowerCase();
-            return !lowerName.includes('tutti') && !lowerName.includes('all') &&
-                   !lowerDisplayName.includes('tutti') && !lowerDisplayName.includes('all');
-        });
-    }
+  var FALLBACK_CATEGORIES = [
+    { name: 'antipasti', displayName: 'Antipasti', order: 1 }, { name: 'primi', displayName: 'Primi Piatti', order: 2 },
+    { name: 'secondi', displayName: 'Secondi', order: 3 }, { name: 'contorni', displayName: 'Contorni', order: 4 },
+    { name: 'pizze', displayName: 'Pizze', order: 5 }, { name: 'dessert', displayName: 'Dessert', order: 6 },
+    { name: 'bevande', displayName: 'Bevande', order: 7 }, { name: 'vini', displayName: 'Vini', order: 8 },
+    { name: 'birre', displayName: 'Birre', order: 9 }
+  ];
 
-    // HELPER: Render category buttons to a given container
-    function renderCategoryButtons(container, categories) {
-        if (!container) return;
-        container.innerHTML = '';
-        categories.forEach(cat => {
-            const btn = document.createElement('button');
-            btn.className = 'category-btn';
-            btn.setAttribute('data-category', cat.name);
-            btn.textContent = cat.displayName;
-            container.appendChild(btn);
-        });
-        if (categories.length > 0) {
-            const firstBtn = container.querySelector('.category-btn');
-            if (firstBtn) firstBtn.classList.add('active');
-        }
-    }
+  var data = { categories: [], items: [], subheadings: [], tr: {} };
 
-    // INITIAL RENDER (BEFORE ANY API CALLS - 100% guarantee categories show up immediately)
-    const safeStaticCategories = filterSafeCategories(staticCategories);
-    renderCategoryButtons(categoryButtonsTop, safeStaticCategories);
-    renderCategoryButtons(categoryButtonsBottom, safeStaticCategories);
-    setupCategoryButtons();
+  function getJSON(url) {
+    return fetch(url, { headers: { Accept: 'application/json' } }).then(function (r) {
+      if (!r.ok) throw new Error(url + ' ' + r.status);
+      return r.json();
+    });
+  }
 
-    // Build initial menu sections
-    menuContainer.innerHTML = '';
-    safeStaticCategories.forEach(cat => {
-        const section = document.createElement('div');
-        section.className = 'menu-section';
-        section.id = cat.name;
-        section.style.display = cat.name === safeStaticCategories[0].name ? 'block' : 'none';
-        section.innerHTML = `<h2 class="section-title">${cat.displayName}</h2><div class="menu-items"></div>`;
-        menuContainer.appendChild(section);
+  // Traduce un testo italiano usando il dizionario; se manca, resta in italiano
+  function tr(group, text) {
+    var l = lang();
+    if (l === 'it' || !text) return text;
+    var g = data.tr[group] || {};
+    return (g[text] && g[text][l]) || (g[text.trim()] && g[text.trim()][l]) || text;
+  }
+
+  // Testo di un piatto: prima la traduzione salvata nel pannello admin, poi il dizionario, poi l'italiano
+  function dishText(item, field, group) {
+    var l = lang();
+    if (l === 'it') return item[field];
+    var saved = item.translations && item.translations[l] && item.translations[l][field];
+    if (saved && String(saved).trim()) return saved;
+    return tr(group, item[field]);
+  }
+
+  function price(n) {
+    var locale = { it: 'it-IT', en: 'en-GB', fr: 'fr-FR' }[lang()] || 'it-IT';
+    return new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR', minimumFractionDigits: 2 }).format(n);
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+
+  function catLabel(cat) {
+    var l = lang();
+    var tt = data.tr.categories && data.tr.categories[cat.name];
+    return (l !== 'it' && tt && tt[l]) || cat.displayName || cat.name;
+  }
+
+  function render() {
+    listEl.innerHTML = '';
+    barEl.innerHTML = '';
+    if (barBottomEl) barBottomEl.innerHTML = '';
+    var shown = [];
+
+    var byCat = {};
+    data.items.forEach(function (it) {
+      if (it.isAvailable === false) return;
+      (byCat[it.category] = byCat[it.category] || []).push({ type: 'item', d: it, order: it.order || 0 });
+    });
+    data.subheadings.forEach(function (s) {
+      (byCat[s.category] = byCat[s.category] || []).push({ type: 'sub', d: s, order: s.order || 0 });
     });
 
-    try {
-        showLoading(true);
-        console.log('Caricamento categorie dalle API...');
+    data.categories.forEach(function (cat) {
+      var rows = (byCat[cat.name] || []).sort(function (a, b) { return a.order - b.order; });
+      if (!rows.some(function (r) { return r.type === 'item'; })) return; // categoria vuota: non la mostriamo
 
-        let categories = [...safeStaticCategories];
-        try {
-            const categoriesResponse = await fetch('/api/categories');
-            if (categoriesResponse.ok) {
-                const categoriesData = await categoriesResponse.json();
-                const apiCategories = categoriesData.data || [];
-                if (apiCategories.length > 0) {
-                    categories = filterSafeCategories(apiCategories);
-                    categories.sort((a, b) => (a.order || 0) - (b.order || 0) || a.name.localeCompare(b.name));
+      // pulsante nelle due barre (sopra e sotto)
+      [barEl, barBottomEl].forEach(function (bar) {
+        if (!bar) return;
+        var li = el('li');
+        var b = el('button', 'cat-bar__link', catLabel(cat));
+        b.type = 'button';
+        b.setAttribute('data-cat', cat.name);
+        b.setAttribute('aria-controls', cat.name);
+        li.appendChild(b);
+        bar.appendChild(li);
+      });
+      shown.push(cat.name);
 
-                    // Re-render with API categories
-                    renderCategoryButtons(categoryButtonsTop, categories);
-                    renderCategoryButtons(categoryButtonsBottom, categories);
+      // sezione
+      var sec = el('section', 'menu-cat');
+      sec.id = cat.name;
+      sec.hidden = true;
+      sec.setAttribute('aria-labelledby', 'h-' + cat.name);
+      var h = el('h2', 'menu-cat__title', catLabel(cat));
+      h.id = 'h-' + cat.name;
+      sec.appendChild(h);
 
-                    // Re-build sections
-                    menuContainer.innerHTML = '';
-                    categories.forEach(cat => {
-                        const section = document.createElement('div');
-                        section.className = 'menu-section';
-                        section.id = cat.name;
-                        section.style.display = cat.name === categories[0].name ? 'block' : 'none';
-                        section.innerHTML = `<h2 class="section-title">${cat.displayName}</h2><div class="menu-items"></div>`;
-                        menuContainer.appendChild(section);
-                    });
+      var group = null;
+      function newGroup(label) {
+        var wrap = el('div', 'menu-group');
+        if (label) wrap.appendChild(el('h3', 'menu-group__label', label));
+        var ul = el('ul', 'menu-rows');
+        wrap.appendChild(ul);
+        sec.appendChild(wrap);
+        return ul;
+      }
 
-                    setupCategoryButtons();
-                }
-            }
-        } catch (catErr) {
-            console.log('Using static categories:', catErr);
-            categories = safeStaticCategories;
-        }
+      rows.forEach(function (r) {
+        if (r.type === 'sub') { group = newGroup(tr('subheadings', r.d.name)); return; }
+        if (!group) group = newGroup(null);
+        var it = r.d;
+        var row = el('li', 'menu-row');
+        var top = el('div', 'menu-row__top');
+        top.appendChild(el('span', 'menu-row__name', dishText(it, 'name', 'names')));
+        top.appendChild(el('span', 'menu-row__price', typeof it.price === 'number' ? price(it.price) : ''));
+        row.appendChild(top);
+        if (it.description) row.appendChild(el('p', 'menu-row__desc', dishText(it, 'description', 'descriptions')));
+        group.appendChild(row);
+      });
 
-        console.log('Caricamento dati del menu...');
-        const response = await fetch('/api/menu?available=true');
-        const subheadingResponse = await fetch('/api/subheadings');
-        if (response.ok) {
-            const data = await response.json();
-            const subheadingData = subheadingResponse.ok ? (await subheadingResponse.json()).data || [] : [];
-            const menuItems = data.data || [];
-            console.log('Dati del menu caricati con successo:', menuItems.length, 'piatti,', subheadingData.length, 'divisori');
-
-            if (menuItems.length > 0 || subheadingData.length > 0) {
-                const itemsByCategory = groupItemsByCategory(menuItems);
-                const subheadingsByCategory = {};
-                subheadingData.forEach(sub => {
-                    if (!subheadingsByCategory[sub.category]) subheadingsByCategory[sub.category] = [];
-                    subheadingsByCategory[sub.category].push(sub);
-                });
-                
-                categories.forEach(cat => {
-                    const section = document.getElementById(cat.name);
-                    if (section) {
-                        const items = itemsByCategory[cat.name] || [];
-                        const subheadings = subheadingsByCategory[cat.name] || [];
-                        if (items.length > 0 || subheadings.length > 0) {
-                            renderMenuSectionWithSubheadings(section, items, subheadings);
-                        }
-                    }
-                });
-            } else {
-                showSampleData();
-            }
-        } else {
-            throw new Error('Impossibile caricare il menu');
-        }
-
-    } catch (error) {
-        console.error('Errore nel caricamento del menu:', error);
-        showError('Errore nel caricamento, mostro dati di esempio');
-        showSampleData();
-    } finally {
-        showLoading(false);
-    }
-});
-
-function groupItemsByCategory(items) {
-    return items.reduce((acc, item) => {
-        if (!acc[item.category]) acc[item.category] = [];
-        if (item.isAvailable !== false) acc[item.category].push(item);
-        return acc;
-    }, {});
-}
-
-function renderMenuSection(sectionElement, items) {
-    const itemsContainer = sectionElement.querySelector('.menu-items') || sectionElement;
-    items.sort((a, b) => (a.order || 0) - (b.order || 0) || a.name.localeCompare(b.name));
-    const itemsHtml = items.map(item => `
-        <div class="menu-item" data-category="${item.category}">
-            ${item.image && item.showImage !== false ? `<div class="item-image" style="background-image: url('${item.image}');"></div>` : ''}
-            <div class="item-info">
-                <h4>${escapeHtml(item.name)}</h4>
-                ${item.description ? `<p class="item-description">${escapeHtml(item.description)}</p>` : ''}
-            </div>
-            <div class="item-price">
-                ${item.price.toFixed(2)}€
-            </div>
-        </div>
-    `).join('');
-    itemsContainer.innerHTML = itemsHtml;
-}
-
-function renderMenuSectionWithSubheadings(sectionElement, items, subheadings) {
-    const itemsContainer = sectionElement.querySelector('.menu-items') || sectionElement;
-    
-    // Combina piatti e divisori in un array unico
-    const combined = [
-        ...items.map(item => ({ type: 'item', data: item, order: item.order })),
-        ...subheadings.map(sub => ({ type: 'subheading', data: sub, order: sub.order }))
-    ];
-    
-    // Ordina tutto per valore di order
-    combined.sort((a, b) => (a.order || 0) - (b.order || 0));
-    
-    const itemsHtml = combined.map(elem => {
-        if (elem.type === 'item') {
-            const item = elem.data;
-            return `
-                <div class="menu-item" data-category="${item.category}">
-                    ${item.image && item.showImage !== false ? `<div class="item-image" style="background-image: url('${item.image}');"></div>` : ''}
-                    <div class="item-info">
-                        <h4>${escapeHtml(item.name)}</h4>
-                        ${item.description ? `<p class="item-description">${escapeHtml(item.description)}</p>` : ''}
-                    </div>
-                    <div class="item-price">
-                        ${item.price.toFixed(2)}€
-                    </div>
-                </div>
-            `;
-        } else {
-            const sub = elem.data;
-            return `
-                <div class="menu-subheading">
-                    <span class="menu-subheading-line"></span>
-                    <span class="menu-subheading-text">${escapeHtml(sub.name)}</span>
-                    <span class="menu-subheading-line"></span>
-                </div>
-            `;
-        }
-    }).join('');
-    
-    itemsContainer.innerHTML = itemsHtml;
-}
-
-function setupCategoryButtons() {
-    const topButtons = document.querySelectorAll('#category-bar-top .category-btn');
-    const bottomButtons = document.querySelectorAll('#category-bar-bottom .category-btn');
-    const allButtons = document.querySelectorAll('.category-btn');
-
-    allButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            const category = button.getAttribute('data-category');
-            const isBottomButton = button.closest('#category-bar-bottom');
-            
-            allButtons.forEach(btn => {
-                btn.classList.toggle('active', btn.getAttribute('data-category') === category);
-            });
-            const sections = document.querySelectorAll('.menu-section');
-            sections.forEach(section => {
-                section.style.display = section.id === category ? 'block' : 'none';
-            });
-            
-            // Scroll to category section if clicking from bottom category bar
-            if (isBottomButton) {
-                const categorySection = document.getElementById(category);
-                if (categorySection) {
-                    categorySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            }
-        });
+      listEl.appendChild(sec);
     });
-}
 
-function showError(message) {
-    const errorContainer = document.createElement('div');
-    errorContainer.className = 'error-message';
-    errorContainer.textContent = message;
-    const menuContainer = document.querySelector('.menu-container') || document.body;
-    menuContainer.prepend(errorContainer);
-    setTimeout(() => errorContainer.remove(), 5000);
-}
+    if (statusEl) statusEl.hidden = true;
+    if (shown.indexOf(current) === -1) current = shown[0];
+    show(current, false);
+  }
 
-function showNoItemsMessage() {
-    const container = document.getElementById('menu-sections') || document.body;
-    container.innerHTML = `
-        <div class="no-items">
-            <i class="fas fa-utensils"></i>
-            <p>Al momento non ci sono piatti disponibili nel menu.</p>
-            <p>Ritorna più tardi per scoprire le nostre novità!</p>
-        </div>
-    `;
-}
-
-function showSampleData() {
-    const sampleData = [
-        { name: 'Bruschetta al pomodoro', description: 'Pane tostato con pomodoro fresco, aglio e basilico', price: 5.00, category: 'antipasti' },
-        { name: 'Spaghetti Carbonara', description: 'Pasta con uova, guanciale, pecorino e pepe nero', price: 12.00, category: 'primi' },
-        { name: 'Cotoletta alla Milanese', description: 'Cotoletta di vitello impanata con patate al forno', price: 15.00, category: 'secondi' },
-        { name: 'Insalata mista', description: 'Misto di verdure fresche di stagione', price: 4.50, category: 'contorni' },
-        { name: 'Margherita', description: 'Pomodoro, mozzarella, basilico fresco', price: 8.00, category: 'pizze' },
-        { name: 'Tiramisù', description: 'Dolce al cucchiaio con savoiardi, caffè e mascarpone', price: 6.00, category: 'dessert' },
-        { name: 'Acqua naturale', description: 'Bottiglia da 1L', price: 2.00, category: 'bevande' },
-        { name: 'Chianti Classico', description: 'Vino rosso toscano, bicchiere', price: 5.00, category: 'vini' },
-        { name: 'Birra alla spina', description: 'Birra chiara, media 40cl', price: 4.50, category: 'birre' }
-    ];
-
-    const itemsByCategory = groupItemsByCategory(sampleData);
-    Object.keys(itemsByCategory).forEach(category => {
-        const section = document.getElementById(category);
-        if (section) {
-            renderMenuSection(section, itemsByCategory[category]);
-            section.style.display = 'block';
+  // ---------- Mostra una sola categoria ----------
+  function show(name, scroll) {
+    if (!name) return;
+    current = name;
+    Array.prototype.forEach.call(listEl.children, function (sec) { sec.hidden = sec.id !== name; });
+    [barEl, barBottomEl].forEach(function (bar) {
+      if (!bar) return;
+      bar.querySelectorAll('.cat-bar__link').forEach(function (b) {
+        var on = b.getAttribute('data-cat') === name;
+        b.setAttribute('aria-pressed', String(on));
+        if (on) {
+          // tiene visibile il pulsante scelto nella barra su telefono
+          var left = b.parentNode.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2;
+          bar.scrollTo({ left: Math.max(0, left) });
         }
+      });
     });
-}
+    if (history.replaceState) history.replaceState(null, '', '#' + name);
+    if (scroll) goToCategory(name);
+  }
 
-function showLoading(show) {
-    let loader = document.getElementById('menu-loader');
-    if (!loader && show) {
-        loader = document.createElement('div');
-        loader.id = 'menu-loader';
-        loader.innerHTML = '<div class="loader"></div>';
-        document.body.appendChild(loader);
-    }
-    if (loader) {
-        loader.style.display = show ? 'flex' : 'none';
-    }
-}
+  // Porta la vista all'inizio dei piatti della categoria (subito sotto header e barra).
+  // Su telefono sempre; su computer solo se la categoria e' gia' scrollata fuori vista.
+  var isPhone = window.matchMedia('(max-width: 719px)');
+  function goToCategory(name) {
+    var sec = document.getElementById(name);
+    if (!sec) return;
+    var bar = document.querySelector('.cat-bar');
+    var header = document.querySelector('.site-header');
+    var barH = bar ? bar.getBoundingClientRect().height : 0;
+    var headerH = header ? header.offsetHeight : 0;
+    var secTop = sec.getBoundingClientRect().top + window.scrollY;
+    // scendendo l'header si nasconde (resta solo la barra), salendo ricompare
+    var goingDown = secTop - barH - headerH > window.scrollY && secTop > 400;
+    var top = secTop - barH - (goingDown ? 0 : headerH);
+    if (!isPhone.matches && window.scrollY <= top) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
+  }
 
-function escapeHtml(unsafe) {
-    return unsafe
-        .toString()
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-}
+  function onBarClick(e) {
+    var b = e.target.closest('.cat-bar__link');
+    if (!b) return;
+    show(b.getAttribute('data-cat'), true);
+  }
+  barEl.addEventListener('click', onBarClick);
+  if (barBottomEl) barBottomEl.addEventListener('click', onBarClick);
+
+  // ---------- Caricamento ----------
+  Promise.all([
+    getJSON('/api/categories').then(function (r) { return r.data || []; }).catch(function () { return []; }),
+    getJSON('/api/menu?available=true').then(function (r) { return r.data || []; }),
+    getJSON('/api/subheadings').then(function (r) { return r.data || []; }).catch(function () { return []; }),
+    getJSON('data/menu-i18n.json').catch(function () { return {}; })
+  ]).then(function (res) {
+    var cats = res[0].filter(function (c) { return !/tutti|^all$/i.test(c.name || '') && !/tutti/i.test(c.displayName || ''); });
+    data.categories = (cats.length ? cats : FALLBACK_CATEGORIES).slice().sort(function (a, b) {
+      return (a.order || 0) - (b.order || 0) || String(a.name).localeCompare(b.name);
+    });
+    data.items = res[1];
+    data.subheadings = res[2];
+    data.tr = res[3] || {};
+    if (location.hash) current = decodeURIComponent(location.hash.slice(1));
+    render();
+  }).catch(function (err) {
+    console.error('Menu non caricato:', err);
+    if (statusEl) {
+      statusEl.hidden = false;
+      statusEl.classList.add('is-error');
+      statusEl.textContent = t('menu.error', 'Non riusciamo a caricare il menu in questo momento. Riprova tra poco o chiamaci.');
+    }
+  });
+
+  document.addEventListener('langchange', function () { if (data.items.length) render(); });
+})();

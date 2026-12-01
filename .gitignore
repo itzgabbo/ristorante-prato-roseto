@@ -5,3 +5,10 @@ backups/
 uploads/
 .DS_Store
 Thumbs.db
+
+# Foto e video originali (pesanti): nel sito vanno le versioni ridotte in assets/
+fotoevideo/
+
+# Strumenti locali di anteprima e controllo design (non servono al sito)
+.claude/
+.impeccable/

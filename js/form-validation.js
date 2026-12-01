@@ -1,6 +1,7 @@
 // Gestione del form di prenotazione
 document.addEventListener('DOMContentLoaded', function() {
     const prenotazioneForm = document.getElementById('prenotazioneForm');
+    const T = (key, fallback) => (window.PR_I18N ? window.PR_I18N.t(key, fallback) : fallback);
     
     if (prenotazioneForm) {
         prenotazioneForm.addEventListener('submit', function(e) {
@@ -10,7 +11,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 const telefonoPulito = cleanPhoneNumber(telefonoInput.value);
                 if (telefonoPulito.length < 9 || telefonoPulito.length > 13) {
                     e.preventDefault();
-                    alert('Inserisci un numero di telefono valido (tra 9 e 13 cifre)');
+                    alert(T('js.badPhone', 'Inserisci un numero di telefono valido (tra 9 e 13 cifre)'));
                     telefonoInput.focus();
                     return false;
                 }
@@ -20,7 +21,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const dataInput = document.getElementById('data');
             if (dataInput && !dataInput.value) {
                 e.preventDefault();
-                alert('Seleziona una data per la prenotazione');
+                alert(T('js.noDate', 'Seleziona una data per la prenotazione'));
                 dataInput.focus();
                 return false;
             }
@@ -29,7 +30,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const oraInput = document.getElementById('ora');
             if (oraInput && !oraInput.value) {
                 e.preventDefault();
-                alert('Seleziona un\'orario per la prenotazione');
+                alert(T('js.noTimeSel', 'Seleziona un orario per la prenotazione'));
                 oraInput.focus();
                 return false;
             }

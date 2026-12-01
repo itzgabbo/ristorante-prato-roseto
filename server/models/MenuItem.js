@@ -38,6 +38,17 @@ const menuItemSchema = new mongoose.Schema({
         type: Number,
         default: 0
     },
+    // Traduzioni per i turisti. Se un campo e' vuoto, il menu pubblico mostra l'italiano.
+    translations: {
+        en: {
+            name: { type: String, trim: true, maxlength: [100, 'Il nome in inglese non può superare i 100 caratteri'] },
+            description: { type: String, trim: true, maxlength: [500, 'La descrizione in inglese non può superare i 500 caratteri'] }
+        },
+        fr: {
+            name: { type: String, trim: true, maxlength: [100, 'Il nome in francese non può superare i 100 caratteri'] },
+            description: { type: String, trim: true, maxlength: [500, 'La descrizione in francese non può superare i 500 caratteri'] }
+        }
+    },
     createdAt: {
         type: Date,
         default: Date.now

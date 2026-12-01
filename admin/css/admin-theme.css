@@ -1,0 +1,324 @@
+/* Prato Roseto - restyling del pannello admin (2026).
+   Si carica DOPO admin.css e dopo gli stili interni delle pagine: cambia solo l'aspetto
+   (colori e caratteri del sito), non tocca la struttura ne' il funzionamento.
+   Tutto dentro @media screen: la stampa dello scontrino resta com'era. */
+
+@media screen {
+  :root {
+    --primary-color: #D9A441;   /* oro del logo */
+    --secondary-color: #2B2119; /* marrone scuro del logo, per i testi */
+    --light-gray: #F7F0E2;
+    --medium-gray: #E4D7BC;
+    --dark-gray: #2B2119;
+    --white: #FFFDF8;
+
+    --pr-bg: #F7F0E2;
+    --pr-surface: #EFE4CB;
+    --pr-card: #FFFDF8;
+    --pr-ink: #2B2119;
+    --pr-muted: #6A5A4A;
+    --pr-line: rgba(43, 33, 25, .14);
+    --pr-gold: #D9A441;
+    --pr-gold-hover: #E3B055;
+    --pr-gold-ink: #8A5B12;
+    --pr-green: #2E6B3A;
+    --pr-red: #A23B2A;
+    --pr-orange: #A4620F;
+    --pr-display: "Young Serif", Georgia, serif;
+    --pr-text: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --pr-ease: cubic-bezier(.23, 1, .32, 1);
+  }
+
+  /* ---------- Base ---------- */
+  *, body, input, select, textarea, button { font-family: var(--pr-text); }
+  .fas, .far, .fab, .fa { font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important; }
+  body { background: var(--pr-bg) !important; color: var(--pr-ink); }
+  h1, h2, .modal-title, .page-header h1, .header h1, .detail-header h2, .receipt-header h2 {
+    font-family: var(--pr-display) !important; font-weight: 400 !important; letter-spacing: -0.01em; color: var(--pr-ink);
+  }
+  :focus-visible { outline: 3px solid #4D6A64; outline-offset: 2px; }
+
+  /* ---------- Pulsanti ---------- */
+  .btn {
+    background: var(--pr-gold) !important; color: var(--pr-ink) !important;
+    border: 1.5px solid transparent !important; border-radius: 999px !important;
+    font-weight: 600 !important; box-shadow: none !important;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .12s var(--pr-ease) !important;
+  }
+  .btn:hover { background: var(--pr-gold-hover) !important; transform: translateY(-1px); }
+  .btn:active { transform: scale(.97); }
+  .btn-outline, .btn-secondary, .back-btn {
+    background: transparent !important; color: var(--pr-ink) !important; border-color: var(--pr-ink) !important;
+  }
+  .btn-outline:hover, .btn-secondary:hover, .back-btn:hover { background: var(--pr-ink) !important; color: var(--pr-bg) !important; }
+  .btn-primary { background: var(--pr-gold) !important; color: var(--pr-ink) !important; }
+  .btn-success { background: var(--pr-green) !important; color: #fff !important; }
+  .btn-success:hover { background: #24572F !important; color: #fff !important; }
+  .btn-danger { background: transparent !important; color: var(--pr-red) !important; border-color: var(--pr-red) !important; }
+  .btn-danger:hover { background: var(--pr-red) !important; color: #fff !important; }
+
+  /* ---------- Dashboard: barra laterale chiara ---------- */
+  .sidebar { background: var(--pr-surface) !important; color: var(--pr-ink) !important; box-shadow: none !important; border-right: 1px solid var(--pr-line); }
+  .sidebar h2 { font-family: var(--pr-display) !important; font-weight: 400 !important; color: var(--pr-ink) !important; }
+  .logo-container { border-bottom-color: var(--pr-line) !important; }
+  .logo { border-radius: 6px; box-shadow: 0 6px 16px -8px rgba(43, 33, 25, .5); }
+  .nav-link { color: var(--pr-ink) !important; border-radius: 8px; }
+  .nav-link:hover, .nav-link.active { background: rgba(217, 164, 65, .22) !important; color: var(--pr-ink) !important; }
+  .user-info { border-top-color: var(--pr-line) !important; }
+  .user-avatar { background: var(--pr-gold) !important; color: var(--pr-ink) !important; }
+  .user-name { color: var(--pr-ink) !important; }
+  .logout-link { color: var(--pr-gold-ink) !important; }
+  .mobile-logout-btn { background: transparent !important; color: var(--pr-red) !important; border: 1.5px solid var(--pr-red) !important; border-radius: 999px !important; }
+
+  .top-bar { background: var(--pr-bg) !important; box-shadow: none !important; border-bottom: 1px solid var(--pr-line); }
+  .search-bar input, .form-control, input[type="text"], input[type="number"], input[type="email"], input[type="password"], select, textarea {
+    background: var(--pr-card) !important; color: var(--pr-ink) !important;
+    border: 1.5px solid rgba(43, 33, 25, .22) !important; border-radius: 8px !important;
+  }
+  .search-bar input { border-radius: 999px !important; }
+  .search-bar i { color: var(--pr-muted) !important; }
+  .search-bar input:focus, .form-control:focus, input:focus, select:focus, textarea:focus {
+    border-color: #4D6A64 !important; box-shadow: 0 0 0 3px rgba(77, 106, 100, .18) !important; outline: none !important;
+  }
+
+  .content, .main-content, .menu-container { background: transparent !important; }
+  .menu-categories { background: transparent !important; box-shadow: none !important; padding-left: 0 !important; padding-right: 0 !important; }
+
+  /* Categorie a pillole, come la barra del menu pubblico */
+  .category-tab {
+    background: var(--pr-card) !important; color: var(--pr-ink) !important;
+    border: 1px solid var(--pr-line) !important; border-radius: 999px !important; box-shadow: none !important;
+  }
+  .category-tab:hover { border-color: var(--pr-ink) !important; }
+  .category-tab.active { background: var(--pr-gold) !important; border-color: var(--pr-gold) !important; color: var(--pr-ink) !important; }
+  .category-tab button { color: inherit; }
+
+  /* Schede dei piatti */
+  .menu-item-card {
+    background: var(--pr-card) !important; border: 1px solid var(--pr-line) !important;
+    border-radius: 10px !important; box-shadow: none !important;
+  }
+  .menu-item-card:hover { box-shadow: 0 10px 24px -16px rgba(43, 33, 25, .35) !important; }
+  .menu-item-name { color: var(--pr-ink) !important; font-weight: 600 !important; }
+  .menu-item-price { color: var(--pr-gold-ink) !important; }
+  .menu-item-description { color: var(--pr-muted) !important; }
+  .menu-item-footer { border-top-color: var(--pr-line) !important; }
+  .status-toggle input:checked + .slider { background-color: var(--pr-gold) !important; }
+  .action-btn { color: var(--pr-muted) !important; }
+  .edit-btn { color: var(--pr-gold-ink) !important; }
+  .delete-btn { color: var(--pr-red) !important; }
+  .no-items, .no-items i { color: var(--pr-muted) !important; }
+
+  /* ---------- Finestre (modali) ---------- */
+  .modal { background: rgba(43, 33, 25, .45) !important; }
+  .modal-content { background: var(--pr-bg) !important; border-radius: 14px !important; box-shadow: 0 30px 60px -20px rgba(43, 33, 25, .45) !important; }
+  .modal-header { border-bottom-color: var(--pr-line) !important; }
+  .close-modal { color: var(--pr-muted) !important; }
+  .form-group label, label { color: var(--pr-ink) !important; font-weight: 600 !important; }
+  .image-upload { border-color: rgba(43, 33, 25, .25) !important; background: var(--pr-card) !important; border-radius: 10px !important; }
+  .image-upload:hover { border-color: var(--pr-gold) !important; }
+  #dishTranslations { border-top: 1px solid var(--pr-line); padding-top: .5rem; }
+  #dishTranslations summary { color: var(--pr-gold-ink); }
+  #translationsHint { color: var(--pr-muted) !important; }
+
+  /* Avvisi in alto */
+  .notification { border-radius: 10px !important; font-family: var(--pr-text) !important; }
+  .notification.success { background: #E3EDE2 !important; color: #24502A !important; }
+  .notification.error { background: #F6E0DC !important; color: #8A2B1E !important; }
+
+  /* ---------- Gestione tavoli ---------- */
+  .header { background: var(--pr-bg) !important; color: var(--pr-ink) !important; box-shadow: none !important; border-bottom: 1px solid var(--pr-line); }
+  .header h1 i { color: var(--pr-gold-ink); }
+  .table-card {
+    background: var(--pr-card) !important; border: 1px solid var(--pr-line) !important;
+    border-radius: 12px !important; box-shadow: none !important;
+  }
+  .table-card:hover { box-shadow: 0 10px 24px -16px rgba(43, 33, 25, .35) !important; }
+  /* lo stato si legge dall'etichetta colorata; la scheda ha solo un leggero fondo del suo colore */
+  .table-card.status-libero { background: #F3F7F1 !important; border-color: rgba(46, 107, 58, .28) !important; }
+  .table-card.status-occupato { background: #FBF1EE !important; border-color: rgba(162, 59, 42, .28) !important; }
+  .table-card.status-in_corso { background: #FBF3E2 !important; border-color: rgba(217, 164, 65, .45) !important; }
+  .table-name { font-family: var(--pr-display) !important; font-weight: 400 !important; color: var(--pr-ink) !important; }
+  .table-status.libero { background: #E3EDE2 !important; color: var(--pr-green) !important; }
+  .table-status.occupato { background: #F6E0DC !important; color: var(--pr-red) !important; }
+  .table-status.in_corso { background: #F6E7C8 !important; color: var(--pr-orange) !important; }
+  .table-info { color: var(--pr-muted) !important; }
+
+  .detail-header { background: var(--pr-surface) !important; color: var(--pr-ink) !important; }
+  .detail-header h2 { color: var(--pr-ink) !important; }
+  .detail-info span { background: var(--pr-card) !important; color: var(--pr-ink) !important; border: 1px solid var(--pr-line); }
+  .order-items, .menu-section { background: var(--pr-card) !important; border: 1px solid var(--pr-line); box-shadow: none !important; }
+  .order-item { border-bottom-color: var(--pr-line) !important; }
+  .order-item-name { color: var(--pr-ink) !important; }
+  .order-item-price { color: var(--pr-muted) !important; }
+  .order-total { color: var(--pr-gold-ink) !important; font-family: var(--pr-display) !important; font-weight: 400 !important; }
+  .menu-section h3 { color: var(--pr-gold-ink) !important; }
+  .quantity-btn { background: var(--pr-card) !important; border-color: rgba(43, 33, 25, .25) !important; color: var(--pr-ink) !important; }
+  .quantity-btn:hover { background: var(--pr-surface) !important; }
+  .menu-item-btn { background: var(--pr-card) !important; border: 1px solid var(--pr-line) !important; color: var(--pr-ink) !important; }
+  .menu-item-btn:hover { border-color: var(--pr-gold) !important; background: #FBF3E2 !important; }
+  .custom-dish-btn {
+    background: transparent !important; color: var(--pr-gold-ink) !important;
+    border: 1.5px dashed var(--pr-gold) !important; border-radius: 12px !important;
+  }
+  .custom-dish-btn:hover { background: #FBF3E2 !important; }
+
+  /* ---------- Login: resta la foto della sala come sfondo ---------- */
+  body:has(.login-container) {
+    background: linear-gradient(rgba(43, 33, 25, .25), rgba(43, 33, 25, .25)), url('../../fotosala.png') center / cover no-repeat fixed !important;
+  }
+  .login-container {
+    background: rgba(247, 240, 226, .97) !important; border-radius: 16px !important;
+    box-shadow: 0 30px 70px -24px rgba(43, 33, 25, .55) !important;
+  }
+  .login-container .btn { width: 100%; }
+  .forgot-password { color: var(--pr-gold-ink) !important; }
+
+  /* =========================================================
+     ORDINE E LAYOUT (computer e smartphone)
+     ========================================================= */
+
+  /* Barra laterale: logo, nome, sezioni, utente in fondo */
+  .sidebar { width: 240px !important; }
+  .main-content { margin-left: 240px !important; }
+  .logo-container { padding: 28px 20px 20px !important; text-align: center; }
+  .logo { width: 72px !important; }
+  .sidebar h2 { font-size: 1.35rem !important; margin-top: 12px !important; }
+  .sidebar-nav { display: flex; flex-direction: column; gap: 4px; padding: 16px 12px; flex: 1; }
+  .nav-link { display: flex !important; align-items: center; gap: 12px; padding: 12px 14px !important; min-height: 44px; font-weight: 600; text-decoration: none; }
+  .nav-link i { width: 18px; text-align: center; margin: 0 !important; color: var(--pr-gold-ink); }
+  .nav-link.active { background: var(--pr-gold) !important; }
+  .nav-link.active i { color: var(--pr-ink); }
+  .user-info { margin-top: auto; padding: 16px 20px !important; }
+
+  /* Testata della pagina: titolo a sinistra, azioni a destra */
+  .content { padding: 32px clamp(20px, 3vw, 40px) 48px !important; max-width: 1280px; }
+  .top-bar { height: auto !important; min-height: 64px; padding: 12px clamp(20px, 3vw, 40px) !important; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 20; }
+  .search-bar { flex: 1; max-width: 420px; position: relative; }
+  .search-bar input { width: 100% !important; min-height: 44px; padding-left: 40px !important; }
+  .page-header { display: flex !important; align-items: center !important; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-bottom: 24px !important; }
+  .page-header h1 { font-size: clamp(1.8rem, 3vw, 2.4rem) !important; margin: 0 !important; }
+  .page-header .btn { min-height: 44px; padding: 0 18px !important; display: inline-flex !important; align-items: center; gap: 8px; font-size: .95rem !important; }
+
+  /* niente riquadro bianco intorno all'elenco: le schede bastano */
+  .menu-container { padding: 0 !important; background: transparent !important; box-shadow: none !important; border-radius: 0 !important; }
+  .menu-item-card { padding: 0 !important; flex-direction: row !important; }
+  .menu-item-header { flex-direction: row !important; }
+
+  /* Categorie: una fila ordinata */
+  .menu-categories { margin-top: 0 !important; }
+  .category-tabs { gap: 8px !important; margin-bottom: 24px !important; }
+  .category-tab { padding: 6px 8px 6px 16px !important; min-height: 44px; gap: 2px !important; cursor: pointer; font-weight: 600 !important; }
+  .category-tab__name { padding-right: 6px; white-space: nowrap; }
+  .tab-btn {
+    width: 34px; height: 34px; border: 0; border-radius: 999px; background: transparent;
+    display: inline-grid; place-items: center; cursor: pointer; color: var(--pr-ink); font-size: .85rem;
+  }
+  .tab-btn:hover { background: rgba(43, 33, 25, .08); }
+  .tab-btn--delete { color: var(--pr-red); }
+  .category-tab.active .tab-btn--delete { color: #7A2A1D; }
+
+  /* Schede dei piatti: griglia regolare, tutte alte uguali per riga */
+  .menu-items { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important; gap: 16px !important; align-items: stretch; }
+  .menu-item-card { transform: none !important; }
+  .menu-item-details { display: flex; flex-direction: column; width: 100%; padding: 18px !important; gap: 8px; }
+  .menu-item-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin: 0 !important; }
+  .menu-item-name { font-size: 1.05rem !important; line-height: 1.3; margin: 0 !important; }
+  .menu-item-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex: none; }
+  .menu-item-price { font-weight: 700 !important; font-variant-numeric: tabular-nums; }
+  .item-order { font-size: .75rem; color: var(--pr-muted); white-space: nowrap; }
+  .menu-item-description { font-size: .92rem !important; line-height: 1.45; margin: 0 !important; }
+  .menu-item-footer { margin-top: auto !important; padding-top: 12px !important; border-top: 1px solid var(--pr-line) !important; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .availability { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 500 !important; font-size: .9rem; margin: 0 !important; }
+  .availability__text { color: var(--pr-muted); }
+  .menu-item-actions { display: flex; gap: 4px; }
+  .action-btn { width: 40px; height: 40px; border-radius: 999px !important; display: inline-grid !important; place-items: center; background: transparent !important; }
+  .action-btn:hover { background: rgba(43, 33, 25, .07) !important; }
+
+  /* Divisori (TERRA, MARE...): riga a tutta larghezza, come nel menu pubblico */
+  .subheading-card {
+    grid-column: 1 / -1; display: flex !important; align-items: center; justify-content: space-between; gap: 12px;
+    background: transparent !important; border: 0 !important; border-bottom: 1.5px solid var(--pr-gold) !important;
+    border-radius: 0 !important; padding: 18px 4px 8px !important; box-shadow: none !important;
+  }
+  .subheading-card:hover { box-shadow: none !important; }
+  .subheading-card__label { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .subheading-card__kind { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--pr-muted); }
+  .subheading-card__name { margin: 0; font-size: .95rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--pr-gold-ink); }
+
+  /* Finestre: piu' ordinate, pulsanti in fondo sempre visibili */
+  .modal-content { width: min(640px, calc(100% - 32px)) !important; max-height: calc(100dvh - 48px) !important; display: flex; flex-direction: column; overflow: hidden !important; }
+  .modal-header { padding: 18px 24px !important; flex: none; }
+  .modal-title { font-size: 1.4rem !important; }
+  .close-modal { width: 44px; height: 44px; border-radius: 999px; font-size: 1.6rem !important; }
+  .close-modal:hover { background: rgba(43, 33, 25, .07) !important; }
+  .modal-body { padding: 20px 24px 0 !important; overflow-y: auto; flex: 1; }
+  .form-control { min-height: 46px; }
+  .form-actions {
+    position: sticky; bottom: 0; background: var(--pr-bg); margin: 16px -24px 0 !important; padding: 14px 24px !important;
+    border-top: 1px solid var(--pr-line) !important; display: flex !important; gap: 10px; justify-content: flex-end;
+  }
+  .form-actions .btn { min-height: 46px; padding: 0 22px !important; }
+
+  /* Gestione tavoli: testata e griglia ordinate */
+  .header-content { max-width: 1280px !important; padding: 0 clamp(4px, 2vw, 24px); }
+  .header .btn { min-height: 44px; padding: 0 18px !important; }
+  .container { max-width: 1280px !important; }
+  .table-card { padding: 18px !important; }
+  .table-status { white-space: nowrap; }
+
+  /* ---------------- SMARTPHONE ---------------- */
+  @media (max-width: 768px) {
+    /* via la barra laterale stretta: tutto lo spazio ai contenuti */
+    .sidebar { display: none !important; }
+    .main-content { margin-left: 0 !important; width: 100% !important; }
+
+    /* barra in alto: cerca + esci sulla stessa riga */
+    .top-bar { flex-wrap: nowrap !important; padding: 10px 16px !important; gap: 10px !important; }
+    .search-bar { order: 1 !important; max-width: none; width: auto !important; }
+    .mobile-logout-btn { order: 2 !important; display: inline-flex !important; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px !important; font-weight: 600; white-space: nowrap; flex: none; }
+
+    .content { padding: 20px 16px 40px !important; }
+    .page-header { flex-direction: column !important; align-items: stretch !important; gap: 14px !important; }
+    .page-header h1 { font-size: 1.9rem !important; text-align: left; }
+    /* le quattro azioni in una griglia 2x2, tutte larghe uguali */
+    .page-header > div { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px !important; width: 100%; }
+    .page-header .btn { width: 100% !important; justify-content: center; padding: 0 8px !important; font-size: .85rem !important; margin: 0 !important; white-space: nowrap; gap: 6px !important; }
+
+    /* categorie in una riga che scorre di lato */
+    .category-tabs {
+      flex-wrap: nowrap !important; overflow-x: auto; scroll-snap-type: x proximity;
+      margin: 0 -16px 18px !important; padding: 2px 16px 6px !important; scrollbar-width: none;
+    }
+    .category-tabs::-webkit-scrollbar { display: none; }
+    .category-tab { flex: none; scroll-snap-align: start; }
+
+    .menu-items { grid-template-columns: 1fr !important; gap: 12px !important; }
+    .menu-item-header { flex-direction: row !important; align-items: flex-start !important; }
+    .menu-item-meta { align-items: flex-end !important; }
+    .subheading-card { padding: 14px 2px 6px !important; }
+    .menu-item-details { padding: 16px !important; }
+
+    /* finestre a tutto schermo che salgono dal basso */
+    .modal { align-items: flex-end !important; padding: 0 !important; }
+    .modal-content { width: 100% !important; max-width: none !important; max-height: 94dvh !important; border-radius: 18px 18px 0 0 !important; margin: 0 !important; }
+    .modal-header { padding: 14px 16px !important; }
+    .modal-body { padding: 16px 16px 0 !important; }
+    .form-row { flex-direction: column; gap: 4px !important; margin-bottom: 0 !important; }
+    .form-actions { margin: 16px -16px 0 !important; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)) !important; flex-direction: row !important; }
+    .form-actions .btn { flex: 1; width: auto !important; }
+
+    /* gestione tavoli */
+    .header { padding: 10px 16px !important; }
+    .header-content { flex-wrap: wrap; gap: 10px; }
+    .header h1 { font-size: 1.4rem !important; }
+    .header-actions { width: 100%; display: grid !important; grid-template-columns: 1fr 1fr; }
+    .header .btn { justify-content: center; width: 100%; }
+    .container { padding: 16px !important; }
+    .tables-grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+    .table-card { padding: 14px !important; }
+    .table-header { flex-direction: column !important; align-items: flex-start !important; gap: 6px !important; }
+    .table-name { white-space: nowrap; font-size: 1.15rem !important; }
+    .print-actions { flex-direction: column; }
+  }
+}
