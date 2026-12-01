@@ -195,7 +195,9 @@
 
   // ---------- Animazioni (solo se GSAP e' caricato e l'utente non le ha disattivate) ----------
   // Se GSAP non arriva, la pagina resta semplicemente ferma e tutto visibile.
-  if (reduce || !window.gsap || !window.ScrollTrigger) return;
+  // Su smartphone niente animazioni dei testi: devono comparire subito, anche con la rete lenta.
+  var isPhone = window.matchMedia('(max-width: 768px)').matches;
+  if (reduce || isPhone || !window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
   var ease = 'power3.out';
 

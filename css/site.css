@@ -211,7 +211,8 @@ main > section { padding-block: clamp(72px, 10vw, 128px); }
 }
 
 /* Entrata della prima schermata in puro CSS: parte subito, senza aspettare script esterni */
-@media (prefers-reduced-motion: no-preference) {
+/* (solo su schermi grandi: su smartphone il testo compare subito, senza animazione) */
+@media (prefers-reduced-motion: no-preference) and (min-width: 769px) {
   .hero__text > *, .hero__sign img { animation: hero-in .6s cubic-bezier(.23, 1, .32, 1) both; }
   .hero__sign img { animation-duration: .8s; }
   .hero__text > :nth-child(2) { animation-delay: .05s; }

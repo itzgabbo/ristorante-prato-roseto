@@ -112,8 +112,19 @@ app.use(express.json({ limit: '4mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(cors());
+// Pagine, script, stili e dati: il browser chiede sempre se c'e' una versione nuova (risposta
+// velocissima "non cambiato" se e' uguale). Prima restavano in memoria 24 ore e dopo un
+// aggiornamento del sito i clienti vedevano ancora la versione vecchia.
+// Immagini, loghi e font: restano in memoria 7 giorni.
 app.use(express.static(path.join(__dirname), {
-    maxAge: process.env.NODE_ENV === 'production' ? '1d' : 0
+    maxAge: 0,
+    setHeaders: (res, filePath) => {
+        if (/\.(html|js|css|json)$/i.test(filePath)) {
+            res.setHeader('Cache-Control', 'no-cache');
+        } else if (process.env.NODE_ENV === 'production') {
+            res.setHeader('Cache-Control', 'public, max-age=604800');
+        }
+    }
 }));
 app.use('/uploads', express.static(uploadsDir, {
     maxAge: process.env.NODE_ENV === 'production' ? '7d' : 0
