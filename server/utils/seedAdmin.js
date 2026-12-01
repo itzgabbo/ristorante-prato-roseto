@@ -14,10 +14,17 @@ const createDefaultAdmin = async () => {
       return;
     }
 
+    // Nessuna password "di riserva" scritta nel codice: senza DEFAULT_ADMIN_PASSWORD
+    // (impostata su Render) non si crea nessun amministratore.
+    if (!process.env.DEFAULT_ADMIN_PASSWORD) {
+      console.warn('Nessun amministratore creato: imposta DEFAULT_ADMIN_PASSWORD nelle variabili di ambiente.');
+      return;
+    }
+
     const admin = await User.create({
       username: 'admin',
       email: process.env.DEFAULT_ADMIN_EMAIL || 'admin@ristorantepratoroseto.it',
-      password: process.env.DEFAULT_ADMIN_PASSWORD || 'admin12345',
+      password: process.env.DEFAULT_ADMIN_PASSWORD,
       role: 'admin',
     });
 

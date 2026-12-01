@@ -28,7 +28,7 @@ const connectDB = require('./server/config/db');
 const createDefaultAdmin = require('./server/utils/seedAdmin');
 const seedMenuAuto = require('./server/utils/seedMenuAuto');
 const seedPhotos = require('./server/utils/seedPhotos');
-const { protect } = require('./server/middleware/auth');
+const { protect, authorize } = require('./server/middleware/auth');
 
 connectDB().then(async () => {
   if (process.env.SEED_ADMIN !== 'false') {
@@ -116,7 +116,7 @@ app.use(cors());
 // velocissima "non cambiato" se e' uguale). Prima restavano in memoria 24 ore e dopo un
 // aggiornamento del sito i clienti vedevano ancora la versione vecchia.
 // Immagini, loghi e font: restano in memoria 7 giorni.
-app.use(express.static(path.join(__dirname), {
+const publicFiles = express.static(path.join(__dirname), {
     maxAge: 0,
     setHeaders: (res, filePath) => {
         if (/\.(html|js|css|json)$/i.test(filePath)) {
@@ -125,7 +125,17 @@ app.use(express.static(path.join(__dirname), {
             res.setHeader('Cache-Control', 'public, max-age=604800');
         }
     }
-}));
+});
+// Da internet si possono aprire SOLO i file del sito: queste cartelle e, nella cartella
+// principale, pagine e immagini. Il codice del server (server.js, server/, config/,
+// package.json...) resta privato: chi prova ad aprirlo riceve "pagina non trovata".
+const PUBLIC_DIRS = ['css', 'js', 'assets', 'data', 'admin'];
+const PUBLIC_ROOT_FILE = /^\/[^/]+\.(html|png|jpe?g|webp|svg|ico|txt|xml|webmanifest)$/i;
+app.use((req, res, next) => {
+    const top = req.path.split('/')[1];
+    if (PUBLIC_DIRS.includes(top) || PUBLIC_ROOT_FILE.test(req.path)) return publicFiles(req, res, next);
+    next();
+});
 app.use('/uploads', express.static(uploadsDir, {
     maxAge: process.env.NODE_ENV === 'production' ? '7d' : 0
 }));
@@ -204,6 +214,42 @@ app.get('/api/backup/create', protect, async (req, res) => {
         });
     } catch (error) {
         res.status(500).json({ success: false, error: 'Errore durante la creazione del backup!' });
+    }
+});
+
+// Copia di sicurezza completa (pulsante nel pannello): menu, categorie, divisori, foto della home,
+// tavoli e ordini, con le foto in base64. Gli utenti e le password NON sono inclusi.
+app.get('/api/backup/download', protect, authorize('admin'), async (req, res) => {
+    try {
+        const MenuItem = require('./server/models/MenuItem');
+        const Category = require('./server/models/Category');
+        const Subheading = require('./server/models/Subheading');
+        const Photo = require('./server/models/Photo');
+        const Table = require('./server/models/Table');
+        const Order = require('./server/models/Order');
+        const [menuItems, categories, subheadings, photos, tables, orders] = await Promise.all([
+            MenuItem.find().select('+imageBase64').lean(),
+            Category.find().lean(),
+            Subheading.find().lean(),
+            Photo.find().select('+imageBase64').lean(),
+            Table.find().lean(),
+            Order.find().lean()
+        ]);
+        const day = new Date().toISOString().slice(0, 10);
+        res.set({
+            'Content-Type': 'application/json; charset=utf-8',
+            'Content-Disposition': `attachment; filename="prato-roseto-copia-${day}.json"`,
+            'Cache-Control': 'no-store'
+        });
+        res.send(JSON.stringify({
+            sito: 'ristorantepratoroseto.it',
+            creata: new Date().toISOString(),
+            conteggi: { piatti: menuItems.length, categorie: categories.length, divisori: subheadings.length, foto: photos.length, tavoli: tables.length, ordini: orders.length },
+            categories, subheadings, menuItems, photos, tables, orders
+        }));
+    } catch (error) {
+        console.error('Errore copia di sicurezza:', error);
+        res.status(500).json({ success: false, error: 'Errore durante la creazione della copia di sicurezza' });
     }
 });
 
