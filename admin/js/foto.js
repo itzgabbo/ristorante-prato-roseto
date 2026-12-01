@@ -39,10 +39,13 @@ document.addEventListener('DOMContentLoaded', function () {
     grid.innerHTML = photos.map(function (p, i) {
       return '<li class="photo-card" data-id="' + esc(p._id) + '">' +
         '<div class="photo-card__img"><img src="' + esc(p.imageUrl) + '" alt="" loading="lazy"><span class="photo-card__num">' + (i + 1) + '</span></div>' +
-        '<label class="photo-card__label">Descrizione' +
+        '<label class="photo-card__label">Descrizione <small>(non si vede nel sito)</small>' +
           '<input type="text" class="form-control photo-alt" maxlength="200" value="' + esc(p.alt) + '" placeholder="Es. Pizza margherita appena sfornata">' +
         '</label>' +
         '<div class="photo-card__actions">' +
+          '<label class="photo-pos">Posizione <select class="photo-pos__select" aria-label="Posizione nel carosello">' +
+            photos.map(function (_, n) { return '<option value="' + n + '"' + (n === i ? ' selected' : '') + '>' + (n + 1) + '</option>'; }).join('') +
+          '</select></label>' +
           '<button type="button" class="action-btn photo-move" data-dir="-1" ' + (i === 0 ? 'disabled' : '') + ' aria-label="Sposta prima"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>' +
           '<button type="button" class="action-btn photo-move" data-dir="1" ' + (i === photos.length - 1 ? 'disabled' : '') + ' aria-label="Sposta dopo"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>' +
           '<button type="button" class="action-btn delete-btn photo-delete" aria-label="Elimina questa foto"><i class="fas fa-trash" aria-hidden="true"></i></button>' +
@@ -102,6 +105,30 @@ document.addEventListener('DOMContentLoaded', function () {
     } catch (err) { say('Descrizione non salvata: ' + err.message, 'error'); }
   });
 
+  // Salva il nuovo ordine e rimette il fuoco sulla foto spostata
+  async function saveOrder(id, focusSel) {
+    render();
+    try {
+      var saved = await api('/api/photos/order', { method: 'PUT', body: JSON.stringify({ ids: photos.map(function (p) { return p._id; }) }) });
+      photos = saved.data;
+      render();
+      var again = grid.querySelector('[data-id="' + id + '"] ' + focusSel);
+      if (again && !again.disabled) again.focus();
+      say('Ordine salvato: nella home le foto scorrono in questo ordine', 'success');
+    } catch (err) { say('Ordine non salvato: ' + err.message, 'error'); load(); }
+  }
+
+  // Posizione scelta dal menu a tendina
+  grid.addEventListener('change', function (e) {
+    if (!e.target.classList.contains('photo-pos__select')) return;
+    var id = e.target.closest('.photo-card').dataset.id;
+    var idx = photos.findIndex(function (p) { return p._id === id; });
+    var to = Number(e.target.value);
+    if (idx < 0 || to === idx) return;
+    photos.splice(to, 0, photos.splice(idx, 1)[0]);
+    saveOrder(id, '.photo-pos__select');
+  });
+
   grid.addEventListener('click', async function (e) {
     var btn = e.target.closest('button');
     if (!btn) return;
@@ -123,17 +150,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (btn.classList.contains('photo-move')) {
       var to = idx + Number(btn.dataset.dir);
       if (to < 0 || to >= photos.length) return;
-      var moved = photos.splice(idx, 1)[0];
-      photos.splice(to, 0, moved);
-      render();
-      try {
-        var saved = await api('/api/photos/order', { method: 'PUT', body: JSON.stringify({ ids: photos.map(function (p) { return p._id; }) }) });
-        photos = saved.data;
-        render();
-        var again = grid.querySelector('[data-id="' + id + '"] .photo-move[data-dir="' + btn.dataset.dir + '"]');
-        if (again && !again.disabled) again.focus();
-        say('Ordine salvato', 'success');
-      } catch (err) { say('Ordine non salvato: ' + err.message, 'error'); load(); }
+      photos.splice(to, 0, photos.splice(idx, 1)[0]);
+      saveOrder(id, '.photo-move[data-dir="' + btn.dataset.dir + '"]');
     }
   });
 

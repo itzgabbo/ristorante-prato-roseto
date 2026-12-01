@@ -197,6 +197,23 @@
   // Se GSAP non arriva, la pagina resta semplicemente ferma e tutto visibile.
   // Su smartphone niente animazioni dei testi: devono comparire subito, anche con la rete lenta.
   var isPhone = window.matchMedia('(max-width: 768px)').matches;
+
+  // Su smartphone: i testi e le foto sono SEMPRE visibili (niente dissolvenza, niente attesa).
+  // Quando arrivano sullo schermo salgono solo di poco, morbidi, mentre scorri.
+  if (isPhone && !reduce && 'IntersectionObserver' in window) {
+    var rise = Array.prototype.filter.call(document.querySelectorAll('[data-reveal-up],[data-reveal]'), function (el) {
+      return el.getBoundingClientRect().top > window.innerHeight;
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-in');
+        io.unobserve(e.target);
+      });
+    });
+    rise.forEach(function (el) { el.classList.add('rise'); io.observe(el); });
+  }
+
   if (reduce || isPhone || !window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
   var ease = 'power3.out';

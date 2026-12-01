@@ -344,6 +344,14 @@
   .photo-card__label .form-control { margin-top: 6px; min-height: 42px; font-weight: 400; font-size: .92rem; }
   .photo-card__actions { display: flex; justify-content: space-between; gap: 4px; padding: 8px 8px 10px; }
   .photo-card__actions .delete-btn { margin-left: auto; }
+  .photo-card__actions { align-items: center; flex-wrap: wrap; }
+  .photo-pos { display: flex !important; flex-basis: 100%; align-items: center; gap: 8px; font-size: .85rem !important; margin: 0 4px 4px !important; }
+  .photo-pos__select {
+    min-height: 40px; min-width: 58px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--pr-line);
+    background: var(--pr-bg); color: var(--pr-ink); font: inherit; font-weight: 600; cursor: pointer;
+  }
+  .photo-pos__select:focus-visible { outline: 2px solid var(--pr-gold-ink); outline-offset: 2px; }
+  .photo-card__label small { font-weight: 400; color: var(--pr-muted); }
   .photo-card .action-btn:disabled { opacity: .3; cursor: default; }
   .photos-empty { grid-column: 1 / -1; text-align: center; padding: 48px 16px; color: var(--pr-muted); background: var(--pr-card); border: 1px dashed rgba(43, 33, 25, .25); border-radius: 12px; }
   .photos-empty i { font-size: 2rem; color: var(--pr-gold-ink); margin-bottom: 10px; }

@@ -396,6 +396,11 @@ main > section { padding-block: clamp(72px, 10vw, 128px); }
 }
 
 /* ---------- Animazioni: le gestisce js/site.js con GSAP ---------- */
+/* Smartphone: il testo resta sempre visibile e sale appena di 16px quando arriva sullo schermo */
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .rise { transform: translateY(16px); transition: transform .7s cubic-bezier(.22, 1, .36, 1); }
+  .rise.is-in { transform: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
