@@ -59,7 +59,7 @@
       'js.success': 'Your booking has been sent. We will call you soon to confirm.',
       'js.error': 'Something went wrong while sending the booking. Please try again later or call us.',
 
-      'menu.title': 'The menu', 'menu.lead': 'Discover the authentic flavours of Italian tradition, made with fresh, quality ingredients.', 'menu.doc': 'Menu · Ristorante Prato Roseto, Formello', 'nav.home': 'Home', 'menuend.h2': 'Hungry yet?', 'menuend.p': 'Book a table, or call us for pizza to take away.', 'menu.qr': 'Scan to open the menu on your phone', 'menu.qr.alt': 'QR code to open this menu on your phone',
+      'menu.title': 'The menu', 'menu.lead': 'Discover the authentic flavours of Italian tradition, made with fresh, quality ingredients.', 'menu.doc': 'Menu · Ristorante Prato Roseto, Formello', 'nav.home': 'Home', 'menuend.h2': 'Hungry yet?', 'menuend.p': 'Book a table, or call us for pizza to take away.', 'menu.qr': 'Scan to open the menu on your phone', 'menu.photo': 'See the photo', 'menu.close': 'Close', 'menu.qr.alt': 'QR code to open this menu on your phone',
       'menu.back': 'Back to the home page', 'menu.cats': 'Menu sections', 'menu.loading': 'Loading the menu…',
       'menu.error': 'We could not load the menu right now. Please try again in a moment or call us.',
       'menu.empty': 'No dishes in this section at the moment.',
@@ -120,7 +120,7 @@
       'js.success': 'Votre réservation a été envoyée. Nous vous appelons bientôt pour confirmer.',
       'js.error': 'Un problème est survenu pendant l’envoi. Réessayez plus tard ou appelez-nous.',
 
-      'menu.title': 'La carte', 'menu.lead': 'Découvrez les saveurs authentiques de la tradition italienne, préparées avec des ingrédients frais et de qualité.', 'menu.doc': 'La carte · Ristorante Prato Roseto, Formello', 'nav.home': 'Accueil', 'menuend.h2': 'Vous avez faim ?', 'menuend.p': 'Réservez une table, ou appelez-nous pour une pizza à emporter.', 'menu.qr': 'Scannez pour ouvrir la carte sur votre téléphone', 'menu.qr.alt': 'Code QR pour ouvrir cette carte sur votre téléphone',
+      'menu.title': 'La carte', 'menu.lead': 'Découvrez les saveurs authentiques de la tradition italienne, préparées avec des ingrédients frais et de qualité.', 'menu.doc': 'La carte · Ristorante Prato Roseto, Formello', 'nav.home': 'Accueil', 'menuend.h2': 'Vous avez faim ?', 'menuend.p': 'Réservez une table, ou appelez-nous pour une pizza à emporter.', 'menu.qr': 'Scannez pour ouvrir la carte sur votre téléphone', 'menu.photo': 'Voir la photo', 'menu.close': 'Fermer', 'menu.qr.alt': 'Code QR pour ouvrir cette carte sur votre téléphone',
       'menu.back': 'Retour à l’accueil', 'menu.cats': 'Sections de la carte', 'menu.loading': 'Chargement de la carte…',
       'menu.error': 'Impossible de charger la carte pour le moment. Réessayez dans un instant ou appelez-nous.',
       'menu.empty': 'Aucun plat dans cette section pour le moment.',

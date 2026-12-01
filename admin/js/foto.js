@@ -66,19 +66,29 @@ document.addEventListener('DOMContentLoaded', function () {
     var files = Array.prototype.slice.call(input.files || []);
     input.value = '';
     if (!files.length) return;
-    var done = 0, failed = 0;
-    for (var i = 0; i < files.length; i++) {
-      say('Preparo e salvo la foto ' + (i + 1) + ' di ' + files.length + '...');
+    var done = 0, failed = 0, reasons = [];
+    // dall'ultima alla prima: ogni foto nuova va in cima, cosi' alla fine restano nell'ordine scelto
+    for (var i = files.length - 1; i >= 0; i--) {
+      say('Preparo e salvo la foto ' + (files.length - i) + ' di ' + files.length + '...');
       try {
         var r = await PRImage.resize(files[i], { max: 1600, quality: 0.82 });
         var alt = files[i].name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/^(img|image|dsc|pxl|photo|foto)\s*\d*/i, '').trim();
         var saved = await api('/api/photos', { method: 'POST', body: JSON.stringify({ imageBase64: r.dataUrl, width: r.width, height: r.height, alt: alt }) });
-        photos.push(saved.data);
+        photos.unshift(saved.data);
         done++;
         render();
-      } catch (e) { failed++; console.error(e); }
+      } catch (e) {
+        failed++; console.error(e);
+        reasons.push(files[i].name + ': ' + (/heic|heif/i.test(files[i].type + files[i].name)
+          ? 'formato HEIC dell\'iPhone, questo browser non lo legge (prova dal telefono o salvala come JPG)'
+          : e.message));
+      }
     }
-    say(done + (done === 1 ? ' foto aggiunta' : ' foto aggiunte') + (failed ? ', ' + failed + ' non riuscite' : '') + '. Ricordati di scrivere una breve descrizione.', failed ? 'error' : 'success');
+    if (failed) {
+      say((done ? done + (done === 1 ? ' foto aggiunta, ' : ' foto aggiunte, ') : '') + failed + ' non riuscite. ' + reasons.join(' · '), 'error');
+    } else {
+      say(done + (done === 1 ? ' foto aggiunta' : ' foto aggiunte') + ': la trovi per prima qui sotto e nella home. Ricordati di scrivere una breve descrizione.', 'success');
+    }
   });
 
   // Descrizione: si salva quando esci dal campo

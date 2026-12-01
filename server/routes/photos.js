@@ -31,6 +31,7 @@ router.get('/', async (req, res) => {
         let q = Photo.find().sort({ order: 1, createdAt: 1 });
         if (req.query.includeImages === 'true') q = q.select('+imageBase64');
         const photos = await q;
+        res.set('Cache-Control', 'no-cache');
         res.json({ success: true, count: photos.length, data: photos.map(publicPhoto) });
     } catch (err) {
         console.error(err);
@@ -49,20 +50,20 @@ router.get('/:id/image', async (req, res) => {
     }
 });
 
-// @route   POST /api/photos          (admin) aggiunge una foto in fondo
+// @route   POST /api/photos          (admin) aggiunge una foto in cima (cosi' si vede subito nel carosello)
 router.post('/', protect, authorize('admin'), async (req, res) => {
     try {
         const img = checkImage(req.body.imageBase64);
         if (!img.ok || !img.value) {
             return res.status(400).json({ success: false, message: img.error || 'Manca la foto' });
         }
-        const last = await Photo.findOne().sort({ order: -1 }).select('order');
+        const first = await Photo.findOne().sort({ order: 1 }).select('order');
         const photo = await Photo.create({
             imageBase64: img.value,
             alt: typeof req.body.alt === 'string' ? req.body.alt : '',
             width: cleanNumber(req.body.width),
             height: cleanNumber(req.body.height),
-            order: last ? (last.order || 0) + 1 : 0
+            order: first ? (first.order || 0) - 1 : 0
         });
         res.status(201).json({ success: true, data: publicPhoto(photo) });
     } catch (err) {

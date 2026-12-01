@@ -30,6 +30,13 @@ exports.protect = async (req, res, next) => {
     
     // Aggiungi l'utente alla richiesta
     req.user = await User.findById(decoded.id).select('-password');
+    if (!req.user) {
+      // l'account non esiste piu': si chiede di rifare l'accesso invece di andare in errore
+      return res.status(401).json({
+        success: false,
+        message: 'Sessione non valida: effettua di nuovo il login',
+      });
+    }
     next();
   } catch (err) {
     console.error(err);

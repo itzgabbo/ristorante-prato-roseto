@@ -202,7 +202,14 @@
 
   /* niente riquadro bianco intorno all'elenco: le schede bastano */
   .menu-container { padding: 0 !important; background: transparent !important; box-shadow: none !important; border-radius: 0 !important; }
-  .menu-item-card { padding: 0 !important; flex-direction: row !important; }
+  /* scheda: foto (se c'e') in alto a tutta larghezza, sotto testo e pulsanti.
+     Prima la foto stava a fianco e spingeva fuori il cestino. */
+  .menu-item-card { padding: 0 !important; flex-direction: column !important; overflow: hidden; }
+  .menu-item-image {
+    width: 100% !important; height: auto !important; aspect-ratio: 16 / 9; border-radius: 0 !important;
+    background-size: cover; background-position: center; background-color: var(--pr-line); flex: none;
+  }
+  .menu-item-details { min-width: 0; flex: 1; }
   .menu-item-header { flex-direction: row !important; }
 
   /* Categorie: una fila ordinata */

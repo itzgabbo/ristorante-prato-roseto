@@ -182,6 +182,10 @@ app.get('/menu.html', (req, res) => {
   res.sendFile(path.join(__dirname, 'menu.html'));
 });
 
+// Le risposte delle API (elenco piatti, foto...) non restano in memoria nel browser:
+// cosi' quello che cambi nel pannello si vede subito. Le immagini impostano la loro cache.
+app.use('/api', (req, res, next) => { res.set('Cache-Control', 'no-cache'); next(); });
+
 app.use('/api/auth', authRoutes);
 app.use('/api/menu', menuRoutes);
 app.use('/api/categories', categoryRoutes);

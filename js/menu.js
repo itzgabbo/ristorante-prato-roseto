@@ -122,18 +122,9 @@
         var it = r.d;
         var row = el('li', 'menu-row');
         // foto del piatto (dal database), solo se c'e' e se nel pannello e' spuntato "Mostra foto"
-        if (it.imageUrl && it.showImage !== false) {
-          row.classList.add('has-img');
-          var img = el('img', 'menu-row__img');
-          img.src = it.imageUrl;
-          img.alt = '';
-          img.loading = 'lazy';
-          img.decoding = 'async';
-          img.width = 160; img.height = 160;
-          row.appendChild(img);
-        }
         var body = el('div', 'menu-row__body');
         row.appendChild(body);
+        if (it.imageUrl && it.showImage !== false) addPhoto(row, it.imageUrl, dishText(it, 'name', 'names'));
         var top = el('div', 'menu-row__top');
         top.appendChild(el('span', 'menu-row__name', dishText(it, 'name', 'names')));
         top.appendChild(el('span', 'menu-row__price', typeof it.price === 'number' ? price(it.price) : ''));
@@ -148,6 +139,44 @@
     if (statusEl) statusEl.hidden = true;
     if (shown.indexOf(current) === -1) current = shown[0];
     show(current, false);
+  }
+
+  // ---------- Foto del piatto: piccola a destra, si apre in grande ----------
+  function addPhoto(row, src, name) {
+    row.classList.add('has-img');
+    var pic = el('button', 'menu-row__photo');
+    pic.type = 'button';
+    pic.setAttribute('aria-label', t('menu.photo', 'Vedi la foto') + ': ' + name);
+    var img = el('img');
+    img.src = src;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.width = 224; img.height = 224;
+    pic.appendChild(img);
+    pic.addEventListener('click', function () { openPhoto(src, name); });
+    row.appendChild(pic);
+  }
+
+  var viewer = null;
+  function openPhoto(src, name) {
+    if (!viewer) {
+      viewer = document.createElement('dialog');
+      viewer.className = 'dish-viewer';
+      viewer.innerHTML = '<img class="dish-viewer__img" alt=""><p class="dish-viewer__cap"></p>' +
+        '<button type="button" class="dish-viewer__close">&times;</button>';
+      document.body.appendChild(viewer);
+      // tocco fuori dalla foto o sulla X: si chiude
+      viewer.addEventListener('click', function (e) {
+        if (e.target === viewer || e.target.closest('.dish-viewer__close')) viewer.close();
+      });
+    }
+    viewer.querySelector('.dish-viewer__close').setAttribute('aria-label', t('menu.close', 'Chiudi'));
+    var im = viewer.querySelector('img');
+    im.src = src;
+    im.alt = name;
+    viewer.querySelector('.dish-viewer__cap').textContent = name;
+    if (viewer.showModal) viewer.showModal(); else viewer.setAttribute('open', '');
   }
 
   // ---------- Mostra una sola categoria ----------
