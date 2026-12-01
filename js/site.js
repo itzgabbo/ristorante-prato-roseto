@@ -105,7 +105,7 @@
     }
     function wrap(x) { var L = loopWidth(); return L > 0 ? ((x % L) + L) % L : x; }
 
-    var SPEED = window.matchMedia('(max-width: 719px)').matches ? 62 : 88; // pixel al secondo (circa una foto ogni 4-5 secondi)
+    var SPEED = window.matchMedia('(max-width: 719px)').matches ? 110 : 160; // pixel al secondo (circa una foto ogni 2-3 secondi)
     var pos = 0;              // posizione "vera" (con i decimali, per un movimento fluido)
     var stoppedByUser = false, focused = false, onScreen = false, touchedAt = 0;
     var anim = null;          // movimento delle frecce in corso
