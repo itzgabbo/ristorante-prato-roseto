@@ -6,11 +6,12 @@
     <title data-i18n-doc="meta.title">Prato Roseto · Ristorante a Formello, cucina romana e pizza a legna</title>
     <meta name="description" content="Ristorante di famiglia a Formello dal 1975: primi romani, carne alla brace, pesce fresco e pizza dal forno a legna. Prenota online o chiamaci.">
     <meta name="theme-color" content="#F7F0E2">
-    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
+    <link rel="apple-touch-icon" href="assets/img/favicon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&display=swap">
-    <link rel="stylesheet" href="css/site.css?v=20261202e">
+    <link rel="stylesheet" href="css/site.css?v=20261202g">
     <script src="js/i18n.js?v=20261202e"></script>
 </head>
 <body>
@@ -62,7 +63,10 @@
                     </ul>
                 </div>
                 <div class="hero__sign">
-                    <img src="logo.png" alt="L'insegna di Prato Roseto: una rosa bianca su fondo ocra" data-i18n-alt="hero.alt" width="853" height="1280" fetchpriority="high">
+                    <picture>
+                        <source type="image/webp" srcset="assets/img/prato-roseto-insegna-640.webp 640w, assets/img/prato-roseto-insegna-853.webp 853w" sizes="(max-width: 899px) 62vw, 420px">
+                        <img src="assets/img/prato-roseto-insegna-640.jpg" alt="L'insegna di Prato Roseto: una rosa bianca su fondo ocra" data-i18n-alt="hero.alt" width="853" height="1280" fetchpriority="high">
+                    </picture>
                 </div>
             </div>
         </section>
@@ -272,7 +276,7 @@
         <div class="wrap">
             <div class="footer__top">
                 <div class="footer__brand">
-                    <img src="logo.png" alt="" width="64" height="96">
+                    <img src="assets/img/prato-roseto-insegna-128.jpg" alt="" width="64" height="96" loading="lazy" decoding="async">
                     <div>
                         <p class="footer__name">Ristorante Prato Roseto</p>
                         <p data-i18n="foot.tag">Cucina romana e pizza a legna a Formello, dal 1975.</p>

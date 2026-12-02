@@ -183,6 +183,7 @@ main > section { padding-block: clamp(72px, 10vw, 128px); }
 @media (max-width: 519px) { .story__text .note .link { display: flex; width: fit-content; } }
 
 .hero__sign { justify-self: center; width: min(100%, 420px); }
+.hero__sign picture { display: contents; }
 .hero__sign img {
   width: 100%; aspect-ratio: 853 / 1280; object-fit: cover;
   border-radius: 6px;

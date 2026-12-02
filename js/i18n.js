@@ -81,8 +81,8 @@
       "ev.a7": "Message us on WhatsApp or call +39 06 907 5123 with the date, number of guests and type of event. For groups of more than 8, it is always best to talk on the phone.",
       "ev.cta": "Planning a party?",
       "ev.ctap": "Tell us what you have in mind: date, guests and occasion. We will take care of the rest.",
-      "pz.doc": "Pizzeria in Formello · Wood-fired pizza, also to take away | Prato Roseto",
-      "ev.doc": "Parties and events in Formello · Weddings, communions, 18th birthdays, pizza parties | Prato Roseto",
+      "pz.doc": "Pizzeria in Formello · Wood-fired pizza & takeaway | Prato Roseto",
+      "ev.doc": "Parties and events in Formello · Weddings & birthdays | Prato Roseto",
       'about.events.page': 'Parties and events (Italian page)', 'hero.f3': 'Hot food counter too, Monday to Friday',
       'hero.alt': 'The Prato Roseto sign: a white rose on an ochre background',
 
@@ -212,8 +212,8 @@
       "ev.a7": "Écrivez-nous sur WhatsApp ou appelez le +39 06 907 5123 en indiquant la date, le nombre de personnes et le type d’événement. Pour les groupes de plus de 8 personnes, mieux vaut toujours en parler au téléphone.",
       "ev.cta": "Une fête à organiser ?",
       "ev.ctap": "Dites-nous ce que vous avez en tête : date, invités et occasion. Nous nous occupons du reste.",
-      "pz.doc": "Pizzeria à Formello · Pizza au feu de bois, aussi à emporter | Prato Roseto",
-      "ev.doc": "Fêtes et événements à Formello · Mariages, communions, 18 ans, soirées pizza | Prato Roseto",
+      "pz.doc": "Pizzeria à Formello · Feu de bois et à emporter | Prato Roseto",
+      "ev.doc": "Fêtes et événements à Formello · Mariages, 18 ans | Prato Roseto",
       'about.events.page': 'Fêtes et événements (page en italien)', 'hero.f3': 'Et un comptoir de plats chauds du lundi au vendredi',
       'hero.alt': 'L’enseigne de Prato Roseto : une rose blanche sur fond ocre',
 
