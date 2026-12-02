@@ -373,3 +373,4 @@
     .page-header > div > .btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
   }
 }
+  .photo-card__feat { position: absolute; left: 8px; bottom: 8px; padding: 5px 10px; border-radius: 999px; background: var(--pr-gold); color: var(--pr-ink); font-weight: 700; font-size: .78rem; display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 2px 8px rgba(43, 33, 25, .25); }

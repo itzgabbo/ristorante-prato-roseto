@@ -10,9 +10,9 @@ document.addEventListener('DOMContentLoaded', function () {
   if (mobileLogout) mobileLogout.addEventListener('click', function () { Auth.logout(); });
   var photos = [];
   var SECTIONS = {
-    home: { where: 'Sono le foto che scorrono nella home, nella sezione "Dalla cucina e dalla sala".', link: '../index.html#foto', empty: 'la sezione delle foto non compare nella home' },
-    pizzeria: { where: 'Sono le foto che scorrono nella pagina "Pizzeria a Formello": metti qui le foto delle pizze. Le foto in posizione 1 e 2 compaiono anche, grandi, accanto al testo in alto.', link: '../pizzeria-formello.html', empty: 'nella pagina Pizzeria si vedono le foto di esempio' },
-    eventi: { where: 'Sono le foto che scorrono nella pagina "Feste ed eventi a Formello": metti qui le foto di feste, sale e tavolate. Le foto in posizione 1 e 2 compaiono anche, grandi, accanto al testo in alto.', link: '../feste-eventi-formello.html', empty: 'nella pagina Eventi si vedono le foto di esempio' }
+    home: { where: 'Sono le foto che scorrono nella home, nella sezione "Dalla cucina e dalla sala". Le foto in posizione 7 e 8 compaiono anche, grandi, accanto al testo di "Chi siamo" (se hai meno di 8 foto, si usano la 1 e la 2): le riconosci dalla scritta "Anche in alto".', link: '../index.html#foto', empty: 'la sezione delle foto non compare nella home' },
+    pizzeria: { where: 'Sono le foto che scorrono nella pagina "Pizzeria a Formello": metti qui le foto delle pizze. Le foto in posizione 7 e 8 compaiono anche, grandi, accanto al testo in alto (se hai meno di 8 foto, si usano la 1 e la 2): le riconosci dalla scritta "Anche in alto".', link: '../pizzeria-formello.html', empty: 'nella pagina Pizzeria si vedono le foto di esempio' },
+    eventi: { where: 'Sono le foto che scorrono nella pagina "Feste ed eventi a Formello": metti qui le foto di feste, sale e tavolate. Le foto in posizione 7 e 8 compaiono anche, grandi, accanto al testo in alto (se hai meno di 8 foto, si usano la 1 e la 2): le riconosci dalla scritta "Anche in alto".', link: '../feste-eventi-formello.html', empty: 'nella pagina Eventi si vedono le foto di esempio' }
   };
   var section = SECTIONS[location.hash.slice(1)] ? location.hash.slice(1) : 'home';
   var tabs = document.querySelectorAll('.photo-tab');
@@ -63,9 +63,12 @@ document.addEventListener('DOMContentLoaded', function () {
       grid.innerHTML = '<li class="photos-empty"><i class="fas fa-images" aria-hidden="true"></i><p>Nessuna foto: ' + SECTIONS[section].empty + ' finche\' non ne aggiungi almeno una.</p></li>';
       return;
     }
+    // stesse regole del sito: le foto fisse accanto al testo sono la 7 e la 8, o la 1 e la 2 se sono meno di 8
+    var feat = photos.length >= 8 ? [6, 7] : [0, 1];
     grid.innerHTML = photos.map(function (p, i) {
       return '<li class="photo-card" data-id="' + esc(p._id) + '">' +
-        '<div class="photo-card__img"><img src="' + esc(p.imageUrl) + '" alt="" loading="lazy"><span class="photo-card__num">' + (i + 1) + '</span></div>' +
+        '<div class="photo-card__img"><img src="' + esc(p.imageUrl) + '" alt="" loading="lazy"><span class="photo-card__num">' + (i + 1) + '</span>' +
+          (feat.indexOf(i) !== -1 ? '<span class="photo-card__feat"><i class="fas fa-star" aria-hidden="true"></i> Anche in alto</span>' : '') + '</div>' +
         '<label class="photo-card__label">Descrizione <small>(non si vede nel sito)</small>' +
           '<input type="text" class="form-control photo-alt" maxlength="200" value="' + esc(p.alt) + '" placeholder="Es. Pizza margherita appena sfornata">' +
         '</label>' +
