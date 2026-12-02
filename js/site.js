@@ -76,6 +76,19 @@
           return '<li class="carousel__slide' + (wide ? ' carousel__slide--wide' : '') + '"><img src="' + p.imageUrl + '"' +
             (p.width ? ' width="' + p.width + '" height="' + p.height + '"' : '') + ' alt="' + alt + '" loading="lazy" decoding="async"></li>';
         }).join('');
+        // pagine Pizzeria ed Eventi: le 2 foto fisse accanto al testo sono le prime 2 del carosello
+        // (si scelgono nel pannello mettendole in posizione 1 e 2)
+        if (box.hasAttribute('data-fallback')) {
+          document.querySelectorAll('img[data-feature]').forEach(function (img) {
+            var p = list[Number(img.getAttribute('data-feature')) - 1];
+            if (!p) return; // con una sola foto nel pannello, la seconda resta quella di esempio
+            img.removeAttribute('srcset');
+            img.removeAttribute('sizes');
+            img.src = p.imageUrl;
+            img.alt = p.alt || '';
+            if (p.width && p.height) { img.width = p.width; img.height = p.height; }
+          });
+        }
       })
       .catch(function () { /* restano le foto scritte nella pagina */ })
       .then(function () { if (!box.closest('section[hidden]')) setupCarousel(box); });

@@ -11,8 +11,8 @@ document.addEventListener('DOMContentLoaded', function () {
   var photos = [];
   var SECTIONS = {
     home: { where: 'Sono le foto che scorrono nella home, nella sezione "Dalla cucina e dalla sala".', link: '../index.html#foto', empty: 'la sezione delle foto non compare nella home' },
-    pizzeria: { where: 'Sono le foto che scorrono nella pagina "Pizzeria a Formello": metti qui le foto delle pizze.', link: '../pizzeria-formello.html', empty: 'nella pagina Pizzeria si vedono le foto di esempio' },
-    eventi: { where: 'Sono le foto che scorrono nella pagina "Feste ed eventi a Formello": metti qui le foto di feste, sale e tavolate.', link: '../feste-eventi-formello.html', empty: 'nella pagina Eventi si vedono le foto di esempio' }
+    pizzeria: { where: 'Sono le foto che scorrono nella pagina "Pizzeria a Formello": metti qui le foto delle pizze. Le foto in posizione 1 e 2 compaiono anche, grandi, accanto al testo in alto.', link: '../pizzeria-formello.html', empty: 'nella pagina Pizzeria si vedono le foto di esempio' },
+    eventi: { where: 'Sono le foto che scorrono nella pagina "Feste ed eventi a Formello": metti qui le foto di feste, sale e tavolate. Le foto in posizione 1 e 2 compaiono anche, grandi, accanto al testo in alto.', link: '../feste-eventi-formello.html', empty: 'nella pagina Eventi si vedono le foto di esempio' }
   };
   var section = SECTIONS[location.hash.slice(1)] ? location.hash.slice(1) : 'home';
   var tabs = document.querySelectorAll('.photo-tab');
