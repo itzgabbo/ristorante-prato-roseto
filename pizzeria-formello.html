@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Pizzeria a Formello · Pizza al forno a legna anche da asporto | Prato Roseto</title>
+    <title data-i18n-doc="pz.doc">Pizzeria a Formello · Pizza al forno a legna anche da asporto | Prato Roseto</title>
     <meta name="description" content="Pizza romana sottile e scrocchiarella, cotta nel forno a legna a Formello, e supplì fatti in casa. Da Prato Roseto dal 1975, anche da asporto: chiama lo 06 907 5123.">
     <meta name="theme-color" content="#F7F0E2">
     <link rel="icon" type="image/png" href="logo.png">
@@ -12,20 +12,25 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&display=swap">
     <link rel="stylesheet" href="css/site.css?v=20261202c">
     <link rel="stylesheet" href="css/pagine.css?v=20261202c">
+    <script src="js/i18n.js?v=20261202f"></script>
 </head>
 <body>
-    <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+    <a class="skip-link" href="#contenuto" data-i18n="skip">Vai al contenuto</a>
 
     <header class="site-header">
         <div class="wrap">
-            <a class="brand" href="/"><img src="logo.png" alt="" width="26" height="39">Prato Roseto</a>
+            <div class="lang-switch" role="group" aria-label="Lingua" data-i18n-aria="nav.lang">
+                <button type="button" data-lang="it" aria-pressed="true" lang="it" title="Italiano">IT</button>
+                <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+                <button type="button" data-lang="fr" aria-pressed="false" lang="fr" title="Français">FR</button>
+            </div>
             <nav class="nav" id="main-nav" aria-label="Principale">
                 <ul>
-                    <li><a href="/">Home</a></li>
-                    <li><a href="menu.html#pizze">Le pizze</a></li>
-                    <li><a href="feste-eventi-formello.html">Feste ed eventi</a></li>
+                    <li><a href="/" data-i18n="nav.home">Home</a></li>
+                    <li><a href="menu.html#pizze" data-i18n="pz.nav">Le pizze</a></li>
+                    <li><a href="feste-eventi-formello.html" data-i18n="pz.navev">Feste ed eventi</a></li>
                 </ul>
-                <a class="btn btn--primary" href="tel:+39069075123">Chiama per ordinare</a>
+                <a class="btn btn--primary" href="tel:+39069075123" data-i18n="pz.navcall">Chiama per ordinare</a>
             </nav>
             <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Apri il menu">
                 <svg class="ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -37,12 +42,12 @@
     <main id="contenuto">
         <section class="page-head">
             <div class="wrap">
-                <p class="kicker">Formello · dal 1975</p>
-                <h1>Pizzeria a Formello</h1>
-                <p>Pizza romana sottile e scrocchiarella, cotta nel forno a legna. Da mangiare da noi o da portare a casa.</p>
+                <p class="kicker" data-i18n="pg.kicker">Formello · dal 1975</p>
+                <h1 data-i18n="pz.h1">Pizzeria a Formello</h1>
+                <p data-i18n="pz.lead">Pizza romana sottile e scrocchiarella, cotta nel forno a legna. Da mangiare da noi o da portare a casa.</p>
                 <div class="actions">
-                    <a class="btn btn--primary" href="menu.html#pizze">Guarda le pizze</a>
-                    <a class="btn btn--ghost" href="tel:+39069075123">Ordina: 06 907 5123</a>
+                    <a class="btn btn--primary" href="menu.html#pizze" data-i18n="pz.see">Guarda le pizze</a>
+                    <a class="btn btn--ghost" href="tel:+39069075123" data-i18n="pz.order">Ordina: 06 907 5123</a>
                 </div>
             </div>
         </section>
@@ -50,14 +55,14 @@
         <section class="story">
             <div class="wrap story__grid page-grid">
                 <div class="story__text">
-                    <h2 class="h2">Il forno a legna di Prato Roseto</h2>
-                    <p>Siamo in via di Santa Cornelia a Formello dal 1975, accanto al centro sportivo della Lazio. La pizza la facciamo come si fa a Roma: sottile e scrocchiarella, cotta nel forno a legna, con ingredienti semplici e genuini.</p>
+                    <h2 class="h2" data-i18n="pz.h2">Il forno a legna di Prato Roseto</h2>
+                    <p data-i18n="pz.p">Siamo in via di Santa Cornelia a Formello dal 1975, accanto al centro sportivo della Lazio. La pizza la facciamo come si fa a Roma: sottile e scrocchiarella, cotta nel forno a legna, con ingredienti semplici e genuini.</p>
                     <ul class="points">
-                        <li>Pizze classiche e speciali, con i prezzi nel <a class="link" href="menu.html#pizze">menu</a></li>
-                        <li>Pizza e piatti da asporto: chiama, ordina e passa a ritirare</li>
-                        <li>Abbina la tua pizza con i nostri supplì fatti in casa, classici o alla 'nduja</li>
-                        <li>Pizzate per compleanni e gruppi: <a class="link" href="feste-eventi-formello.html">organizziamo noi</a></li>
-                        <li>Oltre alla pizza: primi romani, carne alla brace e pesce fresco</li>
+                        <li><span data-i18n="pz.pt1">Pizze classiche e speciali, con i prezzi nel</span> <a class="link" href="menu.html#pizze" data-i18n="pz.pt1l">menu</a></li>
+                        <li data-i18n="pz.pt2">Pizza e piatti da asporto: chiama, ordina e passa a ritirare</li>
+                        <li data-i18n="pz.pt3">Abbina la tua pizza con i nostri supplì fatti in casa, classici o alla 'nduja</li>
+                        <li><span data-i18n="pz.pt4">Pizzate per compleanni e gruppi:</span> <a class="link" href="feste-eventi-formello.html" data-i18n="pz.pt4l">organizziamo noi</a></li>
+                        <li data-i18n="pz.pt5">Oltre alla pizza: primi romani, carne alla brace e pesce fresco</li>
                     </ul>
                 </div>
                 <div class="story__photos">
@@ -75,7 +80,7 @@
         <section class="gallery" id="foto">
             <div class="wrap">
                 <div class="head-row">
-                    <h2>Le nostre pizze</h2>
+                    <h2 data-i18n="pz.gal">Le nostre pizze</h2>
                     <div class="carousel__controls">
                         <button class="carousel__btn carousel__play" type="button" aria-pressed="false" aria-controls="gal-track" aria-label="Ferma lo scorrimento automatico">
                             <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
@@ -100,23 +105,23 @@
             <div class="wrap">
                 <div class="visit__grid">
                     <div>
-                        <h3 class="col-title">Dove siamo</h3>
+                        <h3 class="col-title" data-i18n="nav.where">Dove siamo</h3>
                         <p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Ristorante+Prato+Roseto+Formello" target="_blank" rel="noopener">Via di Santa Cornelia 10, 00060 Formello (RM)</a></p>
-                        <p>Accanto al centro sportivo della Lazio, sulla strada per la zona industriale.</p>
+                        <p data-i18n="pz.near">Accanto al centro sportivo della Lazio, sulla strada per la zona industriale.</p>
                     </div>
                     <div>
-                        <h3 class="col-title">Orari</h3>
+                        <h3 class="col-title" data-i18n="hours.title">Orari</h3>
                         <ul class="hours">
-                            <li><span>Lunedì</span><span>12:00–15:30</span></li>
-                            <li><span>Martedì–domenica</span><span>12:00–15:30<br>19:00–23:00</span></li>
+                            <li><span data-i18n="day.mon">Lunedì</span><span>12:00–15:30</span></li>
+                            <li><span data-i18n="day.tuesun">Martedì–domenica</span><span>12:00–15:30<br>19:00–23:00</span></li>
                         </ul>
-                        <p class="hours-note">La pizza c'è ogni giorno a pranzo e a cena. Il sabato e la domenica solo la sera.</p>
+                        <p class="hours-note" data-i18n="pz.note">La pizza c'è ogni giorno a pranzo e a cena. Il sabato e la domenica solo la sera.</p>
                     </div>
                     <div>
-                        <h3 class="col-title">Ordina o prenota</h3>
+                        <h3 class="col-title" data-i18n="pz.orderbook">Ordina o prenota</h3>
                         <a class="contact-line" href="tel:+39069075123"><span>06 907 5123</span></a>
                         <a class="contact-line" href="https://wa.me/39069075123" target="_blank" rel="noopener"><span>WhatsApp 06 907 5123</span></a>
-                        <a class="contact-line" href="/#prenota"><span>Prenota un tavolo online</span></a>
+                        <a class="contact-line" href="/#prenota"><span data-i18n="pz.bookonline">Prenota un tavolo online</span></a>
                     </div>
                 </div>
             </div>
@@ -124,41 +129,41 @@
 
         <section class="faq-section">
             <div class="wrap faq">
-                <h2 class="h2">Domande frequenti</h2>
+                <h2 class="h2" data-i18n="pg.faq">Domande frequenti</h2>
                 <details>
-                    <summary>Fate pizza da asporto a Formello?</summary>
-                    <p>Sì. Chiamaci allo 06 907 5123 o scrivici su WhatsApp, ordina e passa a ritirare in via di Santa Cornelia 10. Insieme alla pizza puoi prendere anche i nostri supplì fatti in casa.</p>
+                    <summary data-i18n="pz.q1">Fate pizza da asporto a Formello?</summary>
+                    <p data-i18n="pz.a1">Sì. Chiamaci allo 06 907 5123 o scrivici su WhatsApp, ordina e passa a ritirare in via di Santa Cornelia 10. Insieme alla pizza puoi prendere anche i nostri supplì fatti in casa.</p>
                 </details>
                 <details>
-                    <summary>Che tipo di pizza fate?</summary>
-                    <p>Pizza romana: sottile e scrocchiarella, come si dice a Roma, cotta nel forno a legna con ingredienti semplici e genuini. Tutte le pizze, con i prezzi, sono nel nostro menu online.</p>
+                    <summary data-i18n="pz.q2">Che tipo di pizza fate?</summary>
+                    <p data-i18n="pz.a2">Pizza romana: sottile e scrocchiarella, come si dice a Roma, cotta nel forno a legna con ingredienti semplici e genuini. Tutte le pizze, con i prezzi, sono nel nostro menu online.</p>
                 </details>
                 <details>
-                    <summary>Quando si può mangiare la pizza?</summary>
-                    <p>Ogni giorno a pranzo e a cena. Il sabato e la domenica solo la sera.</p>
+                    <summary data-i18n="pz.q3">Quando si può mangiare la pizza?</summary>
+                    <p data-i18n="pz.a3">Ogni giorno a pranzo e a cena. Il sabato e la domenica solo la sera.</p>
                 </details>
                 <details>
-                    <summary>Si possono fare pizzate?</summary>
-                    <p>Sì, certo! Organizziamo pizzate per compleanni, diciottesimi e gruppi di amici, con la nostra pizza romana dal forno a legna e i supplì fatti in casa. Scrivici su WhatsApp o chiamaci allo 06 907 5123 per organizzarla.</p>
+                    <summary data-i18n="pz.q4">Si possono fare pizzate?</summary>
+                    <p data-i18n="pz.a4">Sì, certo! Organizziamo pizzate per compleanni, diciottesimi e gruppi di amici, con la nostra pizza romana dal forno a legna e i supplì fatti in casa. Scrivici su WhatsApp o chiamaci allo 06 907 5123 per organizzarla.</p>
                 </details>
                 <details>
-                    <summary>Siete aperti il lunedì?</summary>
-                    <p>Il lunedì siamo aperti a pranzo, dalle 12:00 alle 15:30. Da martedì a domenica siamo aperti a pranzo (12:00–15:30) e a cena (19:00–23:00).</p>
+                    <summary data-i18n="pz.q5">Siete aperti il lunedì?</summary>
+                    <p data-i18n="pz.a5">Il lunedì siamo aperti a pranzo, dalle 12:00 alle 15:30. Da martedì a domenica siamo aperti a pranzo (12:00–15:30) e a cena (19:00–23:00).</p>
                 </details>
                 <details>
-                    <summary>Si può prenotare un tavolo per la pizza?</summary>
-                    <p>Sì, dal modulo sul sito, per telefono o su WhatsApp. Per gruppi di più di 8 persone è meglio telefonare.</p>
+                    <summary data-i18n="pz.q6">Si può prenotare un tavolo per la pizza?</summary>
+                    <p data-i18n="pz.a6">Sì, dal modulo sul sito, per telefono o su WhatsApp. Per gruppi di più di 8 persone è meglio telefonare.</p>
                 </details>
             </div>
         </section>
 
         <section class="cta-band">
             <div class="wrap">
-                <h2 class="h2">Voglia di pizza?</h2>
-                <p>Chiamaci per l'asporto o prenota un tavolo: il forno è acceso.</p>
+                <h2 class="h2" data-i18n="pz.cta">Voglia di pizza?</h2>
+                <p data-i18n="pz.ctap">Chiamaci per l'asporto o prenota un tavolo: il forno è acceso.</p>
                 <div class="actions">
-                    <a class="btn btn--primary" href="tel:+39069075123">Chiama lo 06 907 5123</a>
-                    <a class="btn btn--ghost" href="/#prenota">Prenota un tavolo</a>
+                    <a class="btn btn--primary" href="tel:+39069075123" data-i18n="pg.call">Chiama lo 06 907 5123</a>
+                    <a class="btn btn--ghost" href="/#prenota" data-i18n="hero.book">Prenota un tavolo</a>
                 </div>
             </div>
         </section>
@@ -171,11 +176,11 @@
                     <img src="logo.png" alt="" width="64" height="96">
                     <div>
                         <p class="footer__name">Ristorante Prato Roseto</p>
-                        <p>Cucina romana e pizza a legna a Formello, dal 1975.</p>
+                        <p data-i18n="foot.tag">Cucina romana e pizza a legna a Formello, dal 1975.</p>
                     </div>
                 </div>
                 <div class="footer__col">
-                    <h3>Vieni a trovarci</h3>
+                    <h3 data-i18n="foot.visit">Vieni a trovarci</h3>
                     <ul>
                         <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Via+Santa+Cornelia+10+Formello+RM" target="_blank" rel="noopener">Via Santa Cornelia 10, Formello (RM)</a></li>
                         <li><a href="tel:+39069075123">06 907 5123</a></li>
@@ -183,11 +188,11 @@
                     </ul>
                 </div>
                 <div class="footer__col">
-                    <h3>Pagine</h3>
+                    <h3 data-i18n="foot.pages">Pagine</h3>
                     <ul>
-                        <li><a href="/">Home</a></li>
-                        <li><a href="menu.html">Il menu</a></li>
-                        <li><a href="feste-eventi-formello.html">Feste ed eventi a Formello</a></li>
+                        <li><a href="/" data-i18n="nav.home">Home</a></li>
+                        <li><a href="menu.html" data-i18n="foot.menu">Il menu</a></li>
+                        <li><a href="feste-eventi-formello.html" data-i18n="ev.h1">Feste ed eventi a Formello</a></li>
                     </ul>
                 </div>
             </div>
@@ -197,6 +202,6 @@
         </div>
     </footer>
 
-    <script src="js/site.js?v=20261202d" defer></script>
+    <script src="js/site.js?v=20261202f" defer></script>
 </body>
 </html>

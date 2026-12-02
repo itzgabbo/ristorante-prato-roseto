@@ -261,7 +261,7 @@ const LANDING = [
 const stripTags = (s) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 function faqLd(html, url) {
-  const qa = [...html.matchAll(/<details>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/g)];
+  const qa = [...html.matchAll(/<details[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>\s*<p[^>]*>([\s\S]*?)<\/p>\s*<\/details>/g)];
   if (!qa.length) return null;
   return {
     '@context': 'https://schema.org',
@@ -276,7 +276,7 @@ function sendLanding(page) {
     try {
       let html = await fs.promises.readFile(path.join(ROOT, page.file), 'utf8');
       const url = SITE + page.p;
-      const title = stripTags((html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || page.name);
+      const title = stripTags((html.match(/<title[^>]*>([\s\S]*?)<\/title>/) || [])[1] || page.name);
       const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
       const crumbs = {
         '@context': 'https://schema.org',
