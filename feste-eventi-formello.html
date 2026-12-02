@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Feste ed eventi a Formello · Compleanni, comunioni, cene aziendali | Prato Roseto</title>
-    <meta name="description" content="Compleanni, comunioni, battesimi e cene aziendali a Formello: da Prato Roseto sala con camino e giardino, menu scelto insieme a voi. Scrivici su WhatsApp.">
+    <title>Feste ed eventi a Formello · Matrimoni, comunioni, 18 anni, pizzate | Prato Roseto</title>
+    <meta name="description" content="Matrimoni, comunioni, compleanni, diciottesimi, pizzate e cene aziendali a Formello: sala privata con musica e dj, giardino, menu su misura. Da Prato Roseto da oltre 50 anni.">
     <meta name="theme-color" content="#F7F0E2">
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&display=swap">
-    <link rel="stylesheet" href="css/site.css?v=20261202a">
-    <link rel="stylesheet" href="css/pagine.css?v=20261202a">
+    <link rel="stylesheet" href="css/site.css?v=20261202b">
+    <link rel="stylesheet" href="css/pagine.css?v=20261202b">
 </head>
 <body>
     <a class="skip-link" href="#contenuto">Vai al contenuto</a>
@@ -39,7 +39,7 @@
             <div class="wrap">
                 <p class="kicker">Formello · dal 1975</p>
                 <h1>Feste ed eventi a Formello</h1>
-                <p>Compleanni, comunioni, battesimi, cene aziendali e tavolate tra amici. Il menu lo scegliamo insieme a voi, in sala o in giardino.</p>
+                <p>Matrimoni, comunioni, compleanni, diciottesimi, pizzate e cene aziendali: organizziamo ogni tipo di festa. Il menu lo scegliamo insieme a voi.</p>
                 <div class="actions">
                     <a class="btn btn--primary" href="https://wa.me/39069075123?text=Ciao%2C%20vorrei%20informazioni%20per%20organizzare%20un%20evento" target="_blank" rel="noopener">Chiedi informazioni su WhatsApp</a>
                     <a class="btn btn--ghost" href="tel:+39069075123">Chiama lo 06 907 5123</a>
@@ -50,12 +50,12 @@
         <section class="story">
             <div class="wrap story__grid page-grid">
                 <div class="story__text">
-                    <h2 class="h2">Una festa come a casa</h2>
-                    <p>Da oltre cinquant'anni a Formello festeggiamo con le famiglie della zona: i pranzi della domenica, le comunioni, i compleanni dei nonni e dei nipoti. In cucina e in sala c'è la nostra famiglia.</p>
+                    <h2 class="h2">La tua festa, pensata da noi</h2>
+                    <p>Un compleanno, una cerimonia, una comunione, un diciottesimo o un evento aziendale: festeggia il tuo giorno insieme a noi. Da oltre 50 anni ci occupiamo di tutto, dal menu all'allestimento, così tu devi solo goderti la festa.</p>
                     <ul class="points">
-                        <li>Menu su misura: antipasti, primi romani, carne alla brace, pesce o pizza</li>
-                        <li>Sala con il camino per l'inverno e giardino nel verde per la bella stagione</li>
-                        <li>Compleanni, comunioni, cresime, battesimi, lauree e anniversari</li>
+                        <li>Menu su misura: antipasti, primi romani, carne alla brace, pesce o pizzate</li>
+                        <li>Sala privata solo per il tuo evento, con la possibilità di mettere musica, dj e allestimento</li>
+                        <li>Matrimoni, comunioni, cresime, battesimi, compleanni, diciottesimi, lauree e anniversari</li>
                         <li>Cene aziendali e pranzi di lavoro, anche in settimana</li>
                     </ul>
                 </div>
@@ -70,6 +70,32 @@
             </div>
         </section>
 
+        <!-- Foto: si cambiano dal pannello, Foto del sito > Feste ed eventi. Se nel pannello non ce ne sono, restano queste -->
+        <section class="gallery" id="foto">
+            <div class="wrap">
+                <div class="head-row">
+                    <h2>Le nostre feste</h2>
+                    <div class="carousel__controls">
+                        <button class="carousel__btn carousel__play" type="button" aria-pressed="false" aria-controls="gal-track" aria-label="Ferma lo scorrimento automatico">
+                            <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                            <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>
+                        </button>
+                        <button class="carousel__btn" type="button" data-dir="-1" aria-controls="gal-track" aria-label="Foto precedenti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7l-7-7l7-7"/></svg></button>
+                        <button class="carousel__btn" type="button" data-dir="1" aria-controls="gal-track" aria-label="Foto successive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7l7 7l-7 7"/></svg></button>
+                    </div>
+                </div>
+                <div class="carousel" data-carousel data-src="/api/photos?section=eventi" data-fallback>
+                    <ul class="carousel__track" id="gal-track" tabindex="0" aria-label="Foto: Feste ed eventi">
+                    <li class="carousel__slide carousel__slide--wide"><img src="assets/img/foto/sala-600.jpg" srcset="assets/img/foto/sala-600.jpg 600w, assets/img/foto/sala-1200.jpg 1200w" sizes="(max-width: 719px) 80vw, (max-width: 1023px) 46vw, 64vw" width="1200" height="675" alt="La sala del ristorante con il camino e i tavoli apparecchiati" loading="lazy" decoding="async"></li>
+                    <li class="carousel__slide"><img src="assets/img/foto/tavolata-600.jpg" srcset="assets/img/foto/tavolata-600.jpg 600w, assets/img/foto/tavolata-1200.jpg 1200w" sizes="(max-width: 719px) 80vw, (max-width: 1023px) 46vw, 31vw" width="1200" height="1600" alt="Una lunga tavolata apparecchiata per una festa" loading="lazy" decoding="async"></li>
+                    <li class="carousel__slide"><img src="assets/img/foto/piatti-misti-600.jpg" srcset="assets/img/foto/piatti-misti-600.jpg 600w, assets/img/foto/piatti-misti-1200.jpg 1200w" sizes="(max-width: 719px) 80vw, (max-width: 1023px) 46vw, 31vw" width="1200" height="1600" alt="Piatti pronti in tavola: polpo, pesce alla griglia e patate" loading="lazy" decoding="async"></li>
+                    <li class="carousel__slide"><img src="assets/img/foto/pizza-giardino-600.jpg" srcset="assets/img/foto/pizza-giardino-600.jpg 600w, assets/img/foto/pizza-giardino-1200.jpg 1200w" sizes="(max-width: 719px) 80vw, (max-width: 1023px) 46vw, 31vw" width="1200" height="1600" alt="Una pizza servita in giardino, la sera, sotto le luci" loading="lazy" decoding="async"></li>
+                    <li class="carousel__slide"><img src="assets/img/foto/brace-agnello-600.jpg" srcset="assets/img/foto/brace-agnello-600.jpg 600w, assets/img/foto/brace-agnello-1200.jpg 1200w" sizes="(max-width: 719px) 80vw, (max-width: 1023px) 46vw, 31vw" width="1200" height="1600" alt="Costolette di agnello sulla griglia della brace" loading="lazy" decoding="async"></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
         <section class="visit">
             <div class="wrap">
                 <div class="visit__grid">
@@ -80,7 +106,7 @@
                     <div>
                         <h3 class="col-title">Dove siamo</h3>
                         <p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Ristorante+Prato+Roseto+Formello" target="_blank" rel="noopener">Via di Santa Cornelia 10, 00060 Formello (RM)</a></p>
-                        <p>Accanto al centro sportivo della Lazio, facile da raggiungere da Roma Nord, Campagnano e Sacrofano.</p>
+                        <p>Accanto al centro sportivo della Lazio, facile da raggiungere, proprio sulla via principale della zona industriale di Formello.</p>
                     </div>
                     <div>
                         <h3 class="col-title">Contatti</h3>
@@ -100,12 +126,20 @@
                     <p>Sì, il menu lo scegliamo insieme a voi in base al tipo di festa, al numero di persone e al budget: antipasti, primi della cucina romana, carne alla brace, pesce o pizza.</p>
                 </details>
                 <details>
-                    <summary>Organizzate comunioni, battesimi e compleanni?</summary>
-                    <p>Sì, da oltre cinquant'anni organizziamo pranzi e cene per comunioni, cresime, battesimi, compleanni, lauree e anniversari.</p>
+                    <summary>Che feste organizzate?</summary>
+                    <p>Di tutto: matrimoni, comunioni, cresime, battesimi, compleanni, diciottesimi, lauree, anniversari, pizzate e cene aziendali. Da oltre 50 anni.</p>
+                </details>
+                <details>
+                    <summary>Si possono fare pizzate?</summary>
+                    <p>Sì, certo! Organizziamo pizzate per compleanni, diciottesimi e gruppi di amici, con la nostra pizza romana dal forno a legna e i supplì fatti in casa. La pizza c'è a cena dal martedì alla domenica e a pranzo dal lunedì al venerdì.</p>
+                </details>
+                <details>
+                    <summary>Avete una sala privata per le feste?</summary>
+                    <p>Sì, il tuo evento può avere una sala tutta per sé, con la possibilità di mettere musica, dj e allestimento.</p>
                 </details>
                 <details>
                     <summary>Si può festeggiare all'aperto?</summary>
-                    <p>Nella bella stagione sì, nel nostro giardino. D'inverno si sta in sala, vicino al camino.</p>
+                    <p>Nella bella stagione sì, nel nostro giardino. D'inverno potete scegliere, in base al numero di persone, in quale sala organizzare l'evento.</p>
                 </details>
                 <details>
                     <summary>Fate cene aziendali?</summary>
@@ -163,6 +197,6 @@
         </div>
     </footer>
 
-    <script src="js/site.js?v=20261202a" defer></script>
+    <script src="js/site.js?v=20261202b" defer></script>
 </body>
 </html>

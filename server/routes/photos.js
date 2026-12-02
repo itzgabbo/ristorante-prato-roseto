@@ -1,4 +1,5 @@
-// Foto del carosello in home: elenco pubblico, immagine, e gestione dal pannello admin.
+// Foto dei caroselli (home, pizzeria, eventi): elenco pubblico, immagine, e gestione dal pannello admin.
+// ?section=home|pizzeria|eventi sceglie il carosello (senza = home).
 const express = require('express');
 const router = express.Router();
 const { protect, authorize } = require('../middleware/auth');
@@ -14,10 +15,19 @@ function publicPhoto(p) {
         width: o.width || 0,
         height: o.height || 0,
         order: o.order || 0,
+        section: o.section || 'home',
         imageUrl: `/api/photos/${o._id}/image?v=${v}`,
         // per la cassa / altri programmi: ?includeImages=true aggiunge il base64
         ...(o.imageBase64 ? { imageBase64: o.imageBase64 } : {})
     };
+}
+
+const SECTIONS = ['home', 'pizzeria', 'eventi'];
+function sectionOf(v) { return SECTIONS.includes(v) ? v : 'home'; }
+// le foto vecchie, salvate prima delle sezioni, non hanno il campo: sono della home
+function sectionFilter(v) {
+    const s = sectionOf(v);
+    return s === 'home' ? { $or: [{ section: 'home' }, { section: { $exists: false } }, { section: null }] } : { section: s };
 }
 
 function cleanNumber(v) {
@@ -28,7 +38,7 @@ function cleanNumber(v) {
 // @route   GET /api/photos          (pubblico) elenco delle foto in ordine
 router.get('/', async (req, res) => {
     try {
-        let q = Photo.find().sort({ order: 1, createdAt: 1 });
+        let q = Photo.find(sectionFilter(req.query.section)).sort({ order: 1, createdAt: 1 });
         if (req.query.includeImages === 'true') q = q.select('+imageBase64');
         const photos = await q;
         res.set('Cache-Control', 'no-cache');
@@ -57,8 +67,10 @@ router.post('/', protect, authorize('admin'), async (req, res) => {
         if (!img.ok || !img.value) {
             return res.status(400).json({ success: false, message: img.error || 'Manca la foto' });
         }
-        const first = await Photo.findOne().sort({ order: 1 }).select('order');
+        const section = sectionOf(req.body.section);
+        const first = await Photo.findOne(sectionFilter(section)).sort({ order: 1 }).select('order');
         const photo = await Photo.create({
+            section,
             imageBase64: img.value,
             alt: typeof req.body.alt === 'string' ? req.body.alt : '',
             width: cleanNumber(req.body.width),
@@ -80,7 +92,7 @@ router.put('/order', protect, authorize('admin'), async (req, res) => {
     try {
         const ids = Array.isArray(req.body.ids) ? req.body.ids.filter(id => typeof id === 'string') : [];
         await Promise.all(ids.map((id, i) => Photo.updateOne({ _id: id }, { $set: { order: i } })));
-        const photos = await Photo.find().sort({ order: 1, createdAt: 1 });
+        const photos = await Photo.find(sectionFilter(req.body.section)).sort({ order: 1, createdAt: 1 });
         res.json({ success: true, data: photos.map(publicPhoto) });
     } catch (err) {
         console.error(err);

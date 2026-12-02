@@ -254,8 +254,8 @@ function sendPage(file, p, kind) {
 // Titolo e descrizione stanno nel file HTML; qui si aggiungono indirizzo ufficiale, anteprima
 // social, scheda del ristorante, briciole di pane e le domande frequenti lette dai <details>.
 const LANDING = [
-  { file: 'pizzeria-formello.html', p: '/pizzeria-formello.html', name: 'Pizzeria a Formello', llms: 'pizza romana al forno a legna, anche da asporto' },
-  { file: 'feste-eventi-formello.html', p: '/feste-eventi-formello.html', name: 'Feste ed eventi a Formello', llms: 'compleanni, comunioni, cene aziendali, menu su misura' },
+  { file: 'pizzeria-formello.html', p: '/pizzeria-formello.html', name: 'Pizzeria a Formello', llms: 'pizza romana sottile e scrocchiarella al forno a legna, supplì fatti in casa (classici o alla nduja), anche da asporto. La pizza si trova a pranzo dal lunedì al venerdì e a cena dal martedì alla domenica (niente pizza sabato e domenica a pranzo)' },
+  { file: 'feste-eventi-formello.html', p: '/feste-eventi-formello.html', name: 'Feste ed eventi a Formello', llms: 'matrimoni, comunioni, cresime, battesimi, compleanni, diciottesimi, pizzate, cene aziendali; sala privata con musica, dj e allestimento; giardino in estate; menu su misura' },
 ];
 
 const stripTags = (s) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
@@ -354,7 +354,7 @@ async function llms(req, res) {
     '- Instagram: ' + R.instagram,
     '- Orari: lunedì 12:00–15:30; da martedì a domenica 12:00–15:30 e 19:00–23:00',
     '- Prenotazioni: dal sito (' + SITE + '/#prenota), per telefono o su WhatsApp. Per gruppi oltre 8 persone meglio telefonare.',
-    '- Servizi: pizza dal forno a legna, carne alla brace, asporto, tavola calda dal lunedì al venerdì, feste ed eventi (compleanni, comunioni, cene aziendali)',
+    '- Servizi: pizza dal forno a legna, carne alla brace, asporto, tavola calda dal lunedì al venerdì, feste ed eventi (matrimoni, comunioni, compleanni, diciottesimi, pizzate, cene aziendali) con sala privata, musica e dj',
     '- Lingue del sito: italiano, inglese, francese',
     '',
     '## Pagine',

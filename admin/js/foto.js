@@ -1,4 +1,5 @@
-// Pannello: foto della home (carica, descrivi, riordina, elimina). Le foto vanno nel database in base64.
+// Pannello: foto dei caroselli del sito (home, pizzeria, eventi): carica, descrivi, riordina, elimina.
+// Le foto vanno nel database in base64. La scheda scelta resta nell'indirizzo (#pizzeria, #eventi).
 document.addEventListener('DOMContentLoaded', function () {
   if (!Auth.isAuthenticated()) { window.location.href = 'login.html'; return; }
 
@@ -8,6 +9,32 @@ document.addEventListener('DOMContentLoaded', function () {
   var mobileLogout = document.getElementById('mobileLogout');
   if (mobileLogout) mobileLogout.addEventListener('click', function () { Auth.logout(); });
   var photos = [];
+  var SECTIONS = {
+    home: { where: 'Sono le foto che scorrono nella home, nella sezione "Dalla cucina e dalla sala".', link: '../index.html#foto', empty: 'la sezione delle foto non compare nella home' },
+    pizzeria: { where: 'Sono le foto che scorrono nella pagina "Pizzeria a Formello": metti qui le foto delle pizze.', link: '../pizzeria-formello.html', empty: 'nella pagina Pizzeria si vedono le foto di esempio' },
+    eventi: { where: 'Sono le foto che scorrono nella pagina "Feste ed eventi a Formello": metti qui le foto di feste, sale e tavolate.', link: '../feste-eventi-formello.html', empty: 'nella pagina Eventi si vedono le foto di esempio' }
+  };
+  var section = SECTIONS[location.hash.slice(1)] ? location.hash.slice(1) : 'home';
+  var tabs = document.querySelectorAll('.photo-tab');
+  var whereEl = document.getElementById('photosWhere');
+  var viewSite = document.getElementById('viewSite');
+  function showSection() {
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t.dataset.section === section)); });
+    if (whereEl) whereEl.textContent = SECTIONS[section].where;
+    if (viewSite) viewSite.href = SECTIONS[section].link;
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      if (t.dataset.section === section) return;
+      section = t.dataset.section;
+      history.replaceState(null, '', '#' + section);
+      photos = [];
+      grid.innerHTML = '';
+      showSection();
+      load();
+    });
+  });
+  showSection();
 
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
@@ -33,7 +60,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function render() {
     if (!photos.length) {
-      grid.innerHTML = '<li class="photos-empty"><i class="fas fa-images" aria-hidden="true"></i><p>Nessuna foto: la sezione delle foto non compare nella home finche\' non ne aggiungi almeno una.</p></li>';
+      grid.innerHTML = '<li class="photos-empty"><i class="fas fa-images" aria-hidden="true"></i><p>Nessuna foto: ' + SECTIONS[section].empty + ' finche\' non ne aggiungi almeno una.</p></li>';
       return;
     }
     grid.innerHTML = photos.map(function (p, i) {
@@ -57,7 +84,7 @@ document.addEventListener('DOMContentLoaded', function () {
   async function load() {
     try {
       say('Carico le foto...');
-      var data = await api('/api/photos');
+      var data = await api('/api/photos?section=' + section);
       photos = data.data || [];
       render();
       say('');
@@ -76,10 +103,9 @@ document.addEventListener('DOMContentLoaded', function () {
       try {
         var r = await PRImage.resize(files[i], { max: 1600, quality: 0.82 });
         var alt = files[i].name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/^(img|image|dsc|pxl|photo|foto)\s*\d*/i, '').trim();
-        var saved = await api('/api/photos', { method: 'POST', body: JSON.stringify({ imageBase64: r.dataUrl, width: r.width, height: r.height, alt: alt }) });
-        photos.unshift(saved.data);
+        var saved = await api('/api/photos', { method: 'POST', body: JSON.stringify({ imageBase64: r.dataUrl, width: r.width, height: r.height, alt: alt, section: section }) });
+        if (saved.data.section === section) { photos.unshift(saved.data); render(); }
         done++;
-        render();
       } catch (e) {
         failed++; console.error(e);
         reasons.push(files[i].name + ': ' + (/heic|heif/i.test(files[i].type + files[i].name)
@@ -90,7 +116,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (failed) {
       say((done ? done + (done === 1 ? ' foto aggiunta, ' : ' foto aggiunte, ') : '') + failed + ' non riuscite. ' + reasons.join(' · '), 'error');
     } else {
-      say(done + (done === 1 ? ' foto aggiunta' : ' foto aggiunte') + ': la trovi per prima qui sotto e nella home. Ricordati di scrivere una breve descrizione.', 'success');
+      say(done + (done === 1 ? ' foto aggiunta' : ' foto aggiunte') + ': la trovi per prima qui sotto e nel carosello del sito. Ricordati di scrivere una breve descrizione.', 'success');
     }
   });
 
@@ -109,12 +135,12 @@ document.addEventListener('DOMContentLoaded', function () {
   async function saveOrder(id, focusSel) {
     render();
     try {
-      var saved = await api('/api/photos/order', { method: 'PUT', body: JSON.stringify({ ids: photos.map(function (p) { return p._id; }) }) });
+      var saved = await api('/api/photos/order', { method: 'PUT', body: JSON.stringify({ ids: photos.map(function (p) { return p._id; }), section: section }) });
       photos = saved.data;
       render();
       var again = grid.querySelector('[data-id="' + id + '"] ' + focusSel);
       if (again && !again.disabled) again.focus();
-      say('Ordine salvato: nella home le foto scorrono in questo ordine', 'success');
+      say('Ordine salvato: nel sito le foto scorrono in questo ordine', 'success');
     } catch (err) { say('Ordine non salvato: ' + err.message, 'error'); load(); }
   }
 
@@ -138,7 +164,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (idx < 0) return;
 
     if (btn.classList.contains('photo-delete')) {
-      if (!confirm('Eliminare questa foto dalla home? Non si potra\' recuperare.')) return;
+      if (!confirm('Eliminare questa foto dal sito? Non si potra\' recuperare.')) return;
       try {
         await api('/api/photos/' + id, { method: 'DELETE' });
         photos.splice(idx, 1);

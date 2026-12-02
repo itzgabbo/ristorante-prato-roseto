@@ -329,7 +329,12 @@
     .print-actions { flex-direction: column; }
   }
 
-  /* ---------- Pagina "Foto della home" ---------- */
+  /* ---------- Pagina "Foto del sito" ---------- */
+  .photo-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 16px; padding: 4px; background: var(--pr-surface); border-radius: 999px; width: fit-content; }
+  .photo-tab { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--pr-muted); font: inherit; font-weight: 600; cursor: pointer; }
+  .photo-tab[aria-selected="true"] { background: var(--pr-ink); color: var(--pr-bg); }
+  .photo-tab:focus-visible { outline: 2px solid var(--pr-gold-ink); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) { .photo-tab[aria-selected="false"]:hover { color: var(--pr-ink); background: rgba(43, 33, 25, .06); } }
   .photos-back { display: none !important; }
   .photos-help { color: var(--pr-muted); max-width: 70ch; margin: -8px 0 16px; line-height: 1.55; }
   .photos-status { min-height: 1.4em; margin-bottom: 14px; font-weight: 600; color: var(--pr-muted); }

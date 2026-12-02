@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Pizzeria a Formello · Pizza al forno a legna anche da asporto | Prato Roseto</title>
-    <meta name="description" content="Pizza romana cotta nel forno a legna a Formello, da Prato Roseto dal 1975: in sala, in giardino o da asporto. Chiama lo 06 907 5123 per ordinare.">
+    <meta name="description" content="Pizza romana sottile e scrocchiarella, cotta nel forno a legna a Formello, e supplì fatti in casa. Da Prato Roseto dal 1975, anche da asporto: chiama lo 06 907 5123.">
     <meta name="theme-color" content="#F7F0E2">
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&display=swap">
-    <link rel="stylesheet" href="css/site.css?v=20261202a">
-    <link rel="stylesheet" href="css/pagine.css?v=20261202a">
+    <link rel="stylesheet" href="css/site.css?v=20261202b">
+    <link rel="stylesheet" href="css/pagine.css?v=20261202b">
 </head>
 <body>
     <a class="skip-link" href="#contenuto">Vai al contenuto</a>
@@ -39,7 +39,7 @@
             <div class="wrap">
                 <p class="kicker">Formello · dal 1975</p>
                 <h1>Pizzeria a Formello</h1>
-                <p>Pizza romana, bassa e croccante, cotta nel forno a legna. Da mangiare in sala, in giardino d'estate o da portare a casa.</p>
+                <p>Pizza romana sottile e scrocchiarella, cotta nel forno a legna. Da mangiare da noi o da portare a casa.</p>
                 <div class="actions">
                     <a class="btn btn--primary" href="menu.html#pizze">Guarda le pizze</a>
                     <a class="btn btn--ghost" href="tel:+39069075123">Ordina: 06 907 5123</a>
@@ -51,11 +51,12 @@
             <div class="wrap story__grid page-grid">
                 <div class="story__text">
                     <h2 class="h2">Il forno a legna di Prato Roseto</h2>
-                    <p>Siamo in via di Santa Cornelia a Formello dal 1975, accanto al centro sportivo della Lazio. La pizza la facciamo come si fa a Roma: impasto sottile, cotto nel forno a legna, con ingredienti semplici e buoni.</p>
+                    <p>Siamo in via di Santa Cornelia a Formello dal 1975, accanto al centro sportivo della Lazio. La pizza la facciamo come si fa a Roma: sottile e scrocchiarella, cotta nel forno a legna, con ingredienti semplici e genuini.</p>
                     <ul class="points">
                         <li>Pizze classiche e speciali, con i prezzi nel <a class="link" href="menu.html#pizze">menu</a></li>
                         <li>Pizza e piatti da asporto: chiama, ordina e passa a ritirare</li>
-                        <li>In estate si mangia in giardino, d'inverno in sala</li>
+                        <li>Abbina la tua pizza con i nostri supplì fatti in casa, classici o alla 'nduja</li>
+                        <li>Pizzate per compleanni e gruppi: <a class="link" href="feste-eventi-formello.html">organizziamo noi</a></li>
                         <li>Oltre alla pizza: primi romani, carne alla brace e pesce fresco</li>
                     </ul>
                 </div>
@@ -66,6 +67,31 @@
                     <figure class="small">
                         <img src="assets/img/foto/pizza-giardino-600.jpg" srcset="assets/img/foto/pizza-giardino-600.jpg 600w, assets/img/foto/pizza-giardino-1200.jpg 1200w" sizes="(max-width: 899px) 36vw, 17vw" width="1200" height="1600" alt="Una pizza servita in giardino, la sera" loading="lazy" decoding="async">
                     </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- Foto: si cambiano dal pannello, Foto del sito > Pizzeria. Se nel pannello non ce ne sono, restano queste -->
+        <section class="gallery" id="foto">
+            <div class="wrap">
+                <div class="head-row">
+                    <h2>Le nostre pizze</h2>
+                    <div class="carousel__controls">
+                        <button class="carousel__btn carousel__play" type="button" aria-pressed="false" aria-controls="gal-track" aria-label="Ferma lo scorrimento automatico">
+                            <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                            <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>
+                        </button>
+                        <button class="carousel__btn" type="button" data-dir="-1" aria-controls="gal-track" aria-label="Foto precedenti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7l-7-7l7-7"/></svg></button>
+                        <button class="carousel__btn" type="button" data-dir="1" aria-controls="gal-track" aria-label="Foto successive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7l7 7l-7 7"/></svg></button>
+                    </div>
+                </div>
+                <div class="carousel" data-carousel data-src="/api/photos?section=pizzeria" data-fallback>
+                    <ul class="carousel__track" id="gal-track" tabindex="0" aria-label="Foto: Pizzeria">
+                    <li class="carousel__slide"><img src="assets/img/foto/pizza-acciughe-600.jpg" srcset="assets/img/foto/pizza-acciughe-600.jpg 600w, assets/img/foto/pizza-acciughe-1200.jpg 1200w" sizes="(max-width: 719px) 80vw, (max-width: 1023px) 46vw, 31vw" width="1200" height="1600" alt="Pizza con alici e pomodorini rossi e gialli appena sfornata" loading="lazy" decoding="async"></li>
+                    <li class="carousel__slide"><img src="assets/img/foto/pizza-giardino-600.jpg" srcset="assets/img/foto/pizza-giardino-600.jpg 600w, assets/img/foto/pizza-giardino-1200.jpg 1200w" sizes="(max-width: 719px) 80vw, (max-width: 1023px) 46vw, 31vw" width="1200" height="1600" alt="Una pizza servita in giardino, la sera, sotto le luci" loading="lazy" decoding="async"></li>
+                    <li class="carousel__slide"><img src="assets/img/foto/pizza-in-sala-600.jpg" srcset="assets/img/foto/pizza-in-sala-600.jpg 600w, assets/img/foto/pizza-in-sala-1200.jpg 1200w" sizes="(max-width: 719px) 80vw, (max-width: 1023px) 46vw, 31vw" width="1200" height="1600" alt="Una pizza appena servita in sala" loading="lazy" decoding="async"></li>
+                    <li class="carousel__slide"><img src="assets/img/foto/pizza-pomodorini-600.jpg" srcset="assets/img/foto/pizza-pomodorini-600.jpg 600w, assets/img/foto/pizza-pomodorini-1200.jpg 1200w" sizes="(max-width: 719px) 80vw, (max-width: 1023px) 46vw, 31vw" width="1200" height="1600" alt="Pizza con alici e pomodorini" loading="lazy" decoding="async"></li>
+                    </ul>
                 </div>
             </div>
         </section>
@@ -84,6 +110,7 @@
                             <li><span>Lunedì</span><span>12:00–15:30</span></li>
                             <li><span>Martedì–domenica</span><span>12:00–15:30<br>19:00–23:00</span></li>
                         </ul>
+                        <p class="hours-note">La pizza c'è a pranzo dal lunedì al venerdì e a cena dal martedì alla domenica. Il sabato e la domenica a pranzo la pizza non c'è.</p>
                     </div>
                     <div>
                         <h3 class="col-title">Ordina o prenota</h3>
@@ -100,11 +127,15 @@
                 <h2 class="h2">Domande frequenti</h2>
                 <details>
                     <summary>Fate pizza da asporto a Formello?</summary>
-                    <p>Sì. Chiamaci allo 06 907 5123 o scrivici su WhatsApp, ordina e passa a ritirare in via di Santa Cornelia 10.</p>
+                    <p>Sì. Chiamaci allo 06 907 5123 o scrivici su WhatsApp, ordina e passa a ritirare in via di Santa Cornelia 10. Insieme alla pizza puoi prendere anche i nostri supplì fatti in casa.</p>
                 </details>
                 <details>
                     <summary>Che tipo di pizza fate?</summary>
-                    <p>Pizza romana: bassa, sottile e croccante, cotta nel forno a legna. Tutte le pizze, con i prezzi, sono nel nostro menu online.</p>
+                    <p>Pizza romana: sottile e scrocchiarella, come si dice a Roma, cotta nel forno a legna con ingredienti semplici e genuini. Tutte le pizze, con i prezzi, sono nel nostro menu online.</p>
+                </details>
+                <details>
+                    <summary>Quando si può mangiare la pizza?</summary>
+                    <p>A pranzo dal lunedì al venerdì e a cena dal martedì alla domenica. Il sabato e la domenica a pranzo la pizza non la facciamo.</p>
                 </details>
                 <details>
                     <summary>Siete aperti il lunedì?</summary>
@@ -162,6 +193,6 @@
         </div>
     </footer>
 
-    <script src="js/site.js?v=20261202a" defer></script>
+    <script src="js/site.js?v=20261202b" defer></script>
 </body>
 </html>

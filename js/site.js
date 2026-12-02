@@ -67,7 +67,8 @@
       .then(function (data) {
         var list = (data && data.data) || [];
         var section = box.closest('section');
-        if (!list.length) { if (section) section.hidden = true; return; }
+        // nessuna foto nel pannello: con data-fallback restano quelle scritte nella pagina, altrimenti la sezione sparisce
+        if (!list.length) { if (section && !box.hasAttribute('data-fallback')) section.hidden = true; return; }
         var track = box.querySelector('.carousel__track');
         track.innerHTML = list.map(function (p) {
           var wide = p.width && p.height && p.width > p.height * 1.2;
