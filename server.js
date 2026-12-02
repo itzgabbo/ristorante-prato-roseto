@@ -197,6 +197,8 @@ app.use('/api/subheadings', subheadingRoutes);
 app.use('/api/tables', tableRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/photos', photoRoutes);
+// Categorie e piatti per il gestionale di cassa PosRevol (sola lettura, codici fissi)
+app.use('/api/cassa', require('./server/routes/cassa'));
 
 // Rotte per il backup
 app.get('/api/backup/create', protect, async (req, res) => {

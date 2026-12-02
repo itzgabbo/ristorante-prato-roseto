@@ -18,6 +18,11 @@ const categorySchema = new mongoose.Schema({
         type: Number,
         default: 0
     },
+    // Codice numerico fisso per il gestionale di cassa PosRevol (assegnato da /api/cassa, non cambia mai)
+    codiceCassa: {
+        type: Number,
+        index: true
+    },
     createdAt: {
         type: Date,
         default: Date.now

@@ -64,6 +64,11 @@ const menuItemSchema = new mongoose.Schema({
             description: { type: String, trim: true, maxlength: [500, 'La descrizione in francese non può superare i 500 caratteri'] }
         }
     },
+    // Codice numerico fisso per il gestionale di cassa PosRevol (assegnato da /api/cassa, non cambia mai)
+    codiceCassa: {
+        type: Number,
+        index: true
+    },
     createdAt: {
         type: Date,
         default: Date.now
