@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Volantino pausa pranzo · Prato Roseto</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap">
+<style>
+  /* Volantino della tavola calda per le aziende della zona industriale.
+     volantino-pranzo.html          -> foglio A4 orizzontale con 2 volantini A5 (da tagliare a meta')
+     volantino-pranzo.html?a4       -> locandina A4 verticale da appendere
+     Le misure sono in "u": 1u = 1 mm sul volantino A5, 1,414 mm sulla locandina A4. */
+  :root { --u: 1mm; --bg: #F7F0E2; --surface: #EFE4CB; --ink: #2B2119; --muted: #6A5A4A; --gold: #D9A441; --gold-ink: #8A5B12; --sage: #4D6A64; }
+  html.a4 { --u: 1.4142mm; }
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #ddd; }
+  body { font-family: "Figtree", system-ui, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { width: 297mm; height: 210mm; margin: 10mm auto; background: #fff; display: grid; grid-template-columns: 1fr 1fr; }
+  html.a4 .sheet { width: 210mm; height: 297mm; grid-template-columns: 1fr; }
+  .flyer { position: relative; overflow: hidden; background: var(--bg); padding: calc(var(--u)*10) calc(var(--u)*11) calc(var(--u)*8); display: flex; flex-direction: column; border-right: .2mm dashed #b9a98f; }
+  html.a4 .flyer { border: 0; }
+  .flyer:last-child { border-right: 0; }
+
+  .brand { display: flex; align-items: center; gap: calc(var(--u)*3); }
+  .brand img { width: calc(var(--u)*9); height: auto; border-radius: calc(var(--u)*.8); }
+  .brand b { display: block; font: 400 calc(var(--u)*4.6)/1.05 "Young Serif", Georgia, serif; }
+  .brand span { display: block; font: 600 calc(var(--u)*2.4)/1.2 "Figtree"; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-ink); margin-top: calc(var(--u)*1); }
+
+  .kicker { margin-top: calc(var(--u)*6.5); font: 700 calc(var(--u)*2.7)/1.2 "Figtree"; letter-spacing: .16em; text-transform: uppercase; color: var(--sage); }
+  h1 { text-wrap: balance; margin-top: calc(var(--u)*2.5); font: 400 calc(var(--u)*9.4)/1.02 "Young Serif", Georgia, serif; letter-spacing: -.01em; }
+
+  .photos { margin-top: calc(var(--u)*5); display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u)*3); }
+  .photos figure { position: relative; aspect-ratio: 16 / 11; border-radius: calc(var(--u)*3); overflow: hidden; }
+  .photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photos figcaption { position: absolute; left: calc(var(--u)*2.5); bottom: calc(var(--u)*2.5); background: rgba(247,240,226,.94); padding: calc(var(--u)*1) calc(var(--u)*2.6); border-radius: 999px; font: 700 calc(var(--u)*2.5)/1 "Figtree"; letter-spacing: .08em; text-transform: uppercase; }
+
+  .price { margin-top: calc(var(--u)*5.5); display: flex; align-items: center; gap: calc(var(--u)*5); }
+  .price .tag { flex: none; background: var(--gold); border-radius: calc(var(--u)*3); padding: calc(var(--u)*3) calc(var(--u)*5); text-align: center; box-shadow: 0 calc(var(--u)*1) 0 var(--gold-ink); }
+  .price .tag small { display: block; font: 700 calc(var(--u)*2.6)/1 "Figtree"; letter-spacing: .14em; text-transform: uppercase; }
+  .price .tag strong { display: block; font: 400 calc(var(--u)*13)/1 "Young Serif", Georgia, serif; margin-top: calc(var(--u)*1.2); }
+  .price p { font: 600 calc(var(--u)*4.2)/1.25 "Figtree"; }
+  .price p em { display: block; font-style: normal; font-weight: 400; font-size: calc(var(--u)*3.3); color: var(--muted); margin-top: calc(var(--u)*1.5); line-height: 1.35; }
+
+  .when { margin-top: calc(var(--u)*4.5); font: 500 calc(var(--u)*3.4)/1.35 "Figtree"; }
+  .when b { font-weight: 700; }
+  .note { margin-top: calc(var(--u)*1.2); font-size: calc(var(--u)*2.8); color: var(--muted); }
+
+  .order { margin-top: calc(var(--u)*5); display: flex; align-items: center; gap: calc(var(--u)*4.5); background: #fff; border-radius: calc(var(--u)*3); padding: calc(var(--u)*4); border: .3mm solid rgba(43,33,25,.12); }
+  .order .qr { flex: none; width: calc(var(--u)*24); height: calc(var(--u)*24); }
+  .order .qr img { width: 100%; height: 100%; display: block; }
+  .order b { display: block; font: 400 calc(var(--u)*4.6)/1.15 "Young Serif", Georgia, serif; }
+  .order p { text-wrap: pretty; font-size: calc(var(--u)*3.1); line-height: 1.4; margin-top: calc(var(--u)*1.5); }
+  .order small { display: block; margin-top: calc(var(--u)*1.8); font: 700 calc(var(--u)*2.4)/1.2 "Figtree"; letter-spacing: .1em; text-transform: uppercase; color: var(--sage); }
+
+  .also { margin-top: calc(var(--u)*4.5); font: 600 calc(var(--u)*3.1)/1.3 "Figtree"; text-align: center; }
+  .also span { color: var(--gold); margin: 0 calc(var(--u)*1.5); }
+
+  .foot { margin-top: auto; padding-top: calc(var(--u)*4); border-top: .3mm solid rgba(43,33,25,.16); text-align: center; font-size: calc(var(--u)*2.9); line-height: 1.45; }
+  .foot b { font-weight: 700; }
+  .foot .muted { color: var(--muted); }
+
+  @media print { html, body { background: none; margin: 0; height: auto; } .sheet { margin: 0; overflow: hidden; height: 209.5mm; } html.a4 .sheet { height: 296.5mm; } }
+</style>
+<script>
+  // ?a4 = locandina A4 verticale (una sola), altrimenti 2 volantini A5 su A4 orizzontale
+  if (location.search.indexOf('a4') !== -1) {
+    document.documentElement.classList.add('a4');
+    document.write('<style>@page { size: A4 portrait; margin: 0; }</style>');
+  }
+</script>
+</head>
+<body>
+<div class="sheet" id="sheet"></div>
+<template id="flyer">
+  <section class="flyer">
+    <div class="brand">
+      <img src="../assets/img/prato-roseto-insegna-128.jpg" alt="">
+      <div><b>Ristorante Prato Roseto</b><span>Formello · dal 1975</span></div>
+    </div>
+
+    <p class="kicker">Pausa pranzo · dal lunedì al venerdì</p>
+    <h1>Il pranzo di lavoro, fatto in casa</h1>
+
+    <div class="photos">
+      <figure><img src="../assets/img/foto/mezze-maniche-1200.jpg" alt=""><figcaption>Primo</figcaption></figure>
+      <figure><img src="../assets/img/foto/brace-pollo-1200.jpg" alt=""><figcaption>Secondo e contorno</figcaption></figure>
+    </div>
+
+    <div class="price">
+      <div class="tag"><small>Piatto unico</small><strong>10 €</strong></div>
+      <p>Primo + secondo + contorno
+        <em>Scegli dal banco: ogni giorno 2 primi e 2–3 secondi e contorni, sempre diversi.</em></p>
+    </div>
+
+    <p class="when"><b>Dal lunedì al venerdì</b>, a pranzo dalle 12:00 alle 15:30</p>
+    <p class="note">Acqua e caffè esclusi.</p>
+
+    <div class="order">
+      <div class="qr"><img src="qr-whatsapp-ordine.svg" alt="Codice QR per ordinare su WhatsApp"></div>
+      <div>
+        <b>Hai poco tempo?</b>
+        <p>Ordina su WhatsApp entro le 11:30 e passa a ritirare: lo trovi pronto.</p>
+        <small>Inquadra il codice · 06 907 5123</small>
+      </div>
+    </div>
+
+    <p class="also">Anche alla carta<span>•</span>Cene aziendali<span>•</span>Feste ed eventi</p>
+
+    <div class="foot">
+      <b>Via di Santa Cornelia 10, Formello</b> · zona industriale, accanto al centro sportivo della Lazio<br>
+      <span class="muted">Tel. e WhatsApp 06 907 5123 · ristorantepratoroseto.it</span>
+    </div>
+  </section>
+</template>
+<script>
+  var t = document.getElementById('flyer'), s = document.getElementById('sheet');
+  var n = document.documentElement.classList.contains('a4') ? 1 : 2;
+  for (var i = 0; i < n; i++) s.appendChild(t.content.cloneNode(true));
+</script>
+</body>
+</html>
