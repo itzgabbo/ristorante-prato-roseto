@@ -254,7 +254,7 @@ function sendPage(file, p, kind) {
 // Titolo e descrizione stanno nel file HTML; qui si aggiungono indirizzo ufficiale, anteprima
 // social, scheda del ristorante, briciole di pane e le domande frequenti lette dai <details>.
 const LANDING = [
-  { file: 'pizzeria-formello.html', p: '/pizzeria-formello.html', name: 'Pizzeria a Formello', llms: 'pizza romana sottile e scrocchiarella al forno a legna, supplì fatti in casa (classici o alla nduja), anche da asporto. La pizza si trova a pranzo dal lunedì al venerdì e a cena dal martedì alla domenica (niente pizza sabato e domenica a pranzo)' },
+  { file: 'pizzeria-formello.html', p: '/pizzeria-formello.html', name: 'Pizzeria a Formello', llms: 'pizza romana sottile e scrocchiarella al forno a legna, supplì fatti in casa (classici o alla nduja), anche da asporto. La pizza si trova ogni giorno a pranzo e a cena; il sabato e la domenica solo la sera' },
   { file: 'feste-eventi-formello.html', p: '/feste-eventi-formello.html', name: 'Feste ed eventi a Formello', llms: 'matrimoni, comunioni, cresime, battesimi, compleanni, diciottesimi, pizzate, cene aziendali; sala privata con musica, dj e allestimento; giardino in estate; menu su misura' },
 ];
 
