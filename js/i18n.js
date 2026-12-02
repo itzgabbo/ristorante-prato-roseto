@@ -51,7 +51,7 @@
       'where.hours': 'Opening hours', 'where.contacts': 'Contacts', 'where.map': 'Map: Via Santa Cornelia 10, Formello',
 
       'foot.tag': 'Roman food and wood-fired pizza in Formello, since 1975.', 'foot.visit': 'Visit', 'foot.pages': 'Pages',
-      'foot.menu': 'The menu', 'foot.book': 'Book a table', 'foot.credits': 'Temporary photos:',
+      'foot.menu': 'The menu', 'foot.book': 'Book a table', 'foot.pizza': 'Pizzeria in Formello (IT)', 'foot.events': 'Parties and events (IT)', 'foot.credits': 'Temporary photos:',
       'bar.call': 'Call', 'bar.menu': 'See the menu', 'bar.label': 'Quick actions',
 
       'js.selectTime': 'Choose a time', 'js.noTime': 'No times available', 'js.mondayLunch': 'On Mondays we are open for lunch only',
@@ -112,7 +112,7 @@
       'where.hours': 'Horaires', 'where.contacts': 'Contacts', 'where.map': 'Plan : Via Santa Cornelia 10, Formello',
 
       'foot.tag': 'Cuisine romaine et pizza au feu de bois à Formello, depuis 1975.', 'foot.visit': 'Venir', 'foot.pages': 'Pages',
-      'foot.menu': 'La carte', 'foot.book': 'Réserver une table', 'foot.credits': 'Photos provisoires :',
+      'foot.menu': 'La carte', 'foot.book': 'Réserver une table', 'foot.pizza': 'Pizzeria à Formello (IT)', 'foot.events': 'Fêtes et événements (IT)', 'foot.credits': 'Photos provisoires :',
       'bar.call': 'Appeler', 'bar.menu': 'Voir la carte', 'bar.label': 'Actions rapides',
 
       'js.selectTime': 'Choisissez une heure', 'js.noTime': 'Aucun horaire disponible', 'js.mondayLunch': 'Le lundi, nous sommes ouverts seulement le midi',

@@ -250,6 +250,68 @@ function sendPage(file, p, kind) {
   };
 }
 
+// ---------- Pagine dedicate (solo italiano): pizzeria, feste ed eventi ----------
+// Titolo e descrizione stanno nel file HTML; qui si aggiungono indirizzo ufficiale, anteprima
+// social, scheda del ristorante, briciole di pane e le domande frequenti lette dai <details>.
+const LANDING = [
+  { file: 'pizzeria-formello.html', p: '/pizzeria-formello.html', name: 'Pizzeria a Formello', llms: 'pizza romana al forno a legna, anche da asporto' },
+  { file: 'feste-eventi-formello.html', p: '/feste-eventi-formello.html', name: 'Feste ed eventi a Formello', llms: 'compleanni, comunioni, cene aziendali, menu su misura' },
+];
+
+const stripTags = (s) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+
+function faqLd(html, url) {
+  const qa = [...html.matchAll(/<details>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/g)];
+  if (!qa.length) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    url,
+    mainEntity: qa.map((m) => ({ '@type': 'Question', name: stripTags(m[1]), acceptedAnswer: { '@type': 'Answer', text: stripTags(m[2]) } })),
+  };
+}
+
+function sendLanding(page) {
+  return async (req, res) => {
+    try {
+      let html = await fs.promises.readFile(path.join(ROOT, page.file), 'utf8');
+      const url = SITE + page.p;
+      const title = stripTags((html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || page.name);
+      const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
+      const crumbs = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Ristorante Prato Roseto', item: SITE + '/' },
+          { '@type': 'ListItem', position: 2, name: page.name, item: url },
+        ],
+      };
+      const faq = faqLd(html, url);
+      const extra = [
+        '<link rel="canonical" href="' + url + '">',
+        '<meta property="og:site_name" content="' + esc(R.name) + '">',
+        '<meta property="og:type" content="website">',
+        '<meta property="og:title" content="' + esc(title) + '">',
+        '<meta property="og:description" content="' + desc + '">',
+        '<meta property="og:url" content="' + url + '">',
+        '<meta property="og:image" content="' + R.image + '">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="675">',
+        '<meta property="og:locale" content="it_IT">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        jsonLd(restaurantLd('it')),
+        jsonLd(crumbs),
+      ].concat(faq ? [jsonLd(faq)] : []).join('\n    ');
+      html = html.replace('</head>', '    ' + extra + '\n</head>');
+      res.set({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'Content-Language': 'it' });
+      res.send(html);
+    } catch (e) {
+      console.error('SEO: pagina non preparata', e);
+      res.sendFile(path.join(ROOT, page.file));
+    }
+  };
+}
+
 // ---------- robots.txt, sitemap.xml, llms.txt ----------
 function robots(req, res) {
   res.type('text/plain').send([
@@ -269,7 +331,9 @@ function sitemap(req, res) {
     LANGS.map((l) => '    <xhtml:link rel="alternate" hreflang="' + l + '" href="' + pageUrl(p, l) + '"/>\n').join('') +
     '    <xhtml:link rel="alternate" hreflang="x-default" href="' + pageUrl(p, 'it') + '"/>\n' +
     '    <changefreq>weekly</changefreq>\n    <priority>' + (lang === 'it' ? prio : '0.6') + '</priority>\n  </url>'
-  ).join('\n')).join('\n');
+  ).join('\n')).join('\n') + '\n' + LANDING.map((pg) =>
+    '  <url>\n    <loc>' + SITE + pg.p + '</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>'
+  ).join('\n');
   res.type('application/xml').send('<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + body + '\n</urlset>\n');
 }
@@ -297,6 +361,7 @@ async function llms(req, res) {
     '',
     '- [Home](' + SITE + '/): chi siamo, prenotazione, orari, dove siamo',
     '- [Menu](' + SITE + '/menu.html): il menu completo con i prezzi (anche in [English](' + SITE + '/menu.html?lang=en) e [Français](' + SITE + '/menu.html?lang=fr))',
+    ...LANDING.map((pg) => '- [' + pg.name + '](' + SITE + pg.p + '): ' + pg.llms),
     '',
   ];
   if (sections.length) {
@@ -319,6 +384,7 @@ function register(app) {
   app.get('/llms.txt', llms);
   app.get(['/', '/index.html'], sendPage('index.html', '/', 'home'));
   app.get('/menu.html', sendPage('menu.html', '/menu.html', 'menu'));
+  LANDING.forEach((pg) => app.get(pg.p, sendLanding(pg)));
 }
 
 module.exports = { register };
