@@ -1,6 +1,7 @@
 // Dati per il gestionale di cassa PosRevol (programma desktop in Visual FoxPro).
 // Ogni 30 secondi la cassa scarica da qui categorie e piatti e aggiorna i suoi archivi.
 //
+//   (nessuna data o ora nella risposta: finche' il menu non cambia, la risposta e' identica)
 //   GET /api/cassa/categorie  -> { categorie: [{ codice, nome, nome_cassa, ordine }] }
 //   GET /api/cassa/prodotti   -> { prodotti:  [{ codice, nome, nome_cassa, descrizione_cassa,
 //                                               prezzo, categoria_codice, disponibile }] }
@@ -64,7 +65,6 @@ router.get('/categorie', async (req, res) => {
         nessunaCache(res);
         res.json({
             success: true,
-            aggiornato: new Date().toISOString(),
             categorie: cats.map((c) => ({
                 codice: c.codiceCassa,
                 nome: c.displayName || c.name,
@@ -88,7 +88,6 @@ router.get('/prodotti', async (req, res) => {
         nessunaCache(res);
         res.json({
             success: true,
-            aggiornato: new Date().toISOString(),
             prodotti: items.map((i) => ({
                 codice: i.codiceCassa,
                 nome: i.name,
