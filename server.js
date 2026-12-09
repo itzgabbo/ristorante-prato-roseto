@@ -28,6 +28,7 @@ const connectDB = require('./server/config/db');
 const createDefaultAdmin = require('./server/utils/seedAdmin');
 const seedMenuAuto = require('./server/utils/seedMenuAuto');
 const seedPhotos = require('./server/utils/seedPhotos');
+const seedReviews = require('./server/utils/seedReviews');
 const { protect, authorize } = require('./server/middleware/auth');
 
 connectDB().then(async () => {
@@ -36,6 +37,7 @@ connectDB().then(async () => {
   }
   await seedMenuAuto();
   await seedPhotos();
+  await seedReviews();
 });
 
 const app = express();
@@ -197,6 +199,8 @@ app.use('/api/subheadings', subheadingRoutes);
 app.use('/api/tables', tableRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/photos', photoRoutes);
+// Recensioni della home ("Cosa dicono di noi"), gestite dal pannello admin > Recensioni
+app.use('/api/reviews', require('./server/routes/reviews'));
 // Categorie e piatti per il gestionale di cassa PosRevol (sola lettura, codici fissi)
 app.use('/api/cassa', require('./server/routes/cassa'));
 
@@ -223,13 +227,15 @@ app.get('/api/backup/download', protect, authorize('admin'), async (req, res) =>
         const Photo = require('./server/models/Photo');
         const Table = require('./server/models/Table');
         const Order = require('./server/models/Order');
-        const [menuItems, categories, subheadings, photos, tables, orders] = await Promise.all([
+        const Review = require('./server/models/Review');
+        const [menuItems, categories, subheadings, photos, tables, orders, reviews] = await Promise.all([
             MenuItem.find().select('+imageBase64').lean(),
             Category.find().lean(),
             Subheading.find().lean(),
             Photo.find().select('+imageBase64').lean(),
             Table.find().lean(),
-            Order.find().lean()
+            Order.find().lean(),
+            Review.find().lean()
         ]);
         const day = new Date().toISOString().slice(0, 10);
         res.set({
@@ -240,8 +246,8 @@ app.get('/api/backup/download', protect, authorize('admin'), async (req, res) =>
         res.send(JSON.stringify({
             sito: 'ristorantepratoroseto.it',
             creata: new Date().toISOString(),
-            conteggi: { piatti: menuItems.length, categorie: categories.length, divisori: subheadings.length, foto: photos.length, tavoli: tables.length, ordini: orders.length },
-            categories, subheadings, menuItems, photos, tables, orders
+            conteggi: { piatti: menuItems.length, categorie: categories.length, divisori: subheadings.length, foto: photos.length, tavoli: tables.length, ordini: orders.length, recensioni: reviews.length },
+            categories, subheadings, menuItems, photos, tables, orders, reviews
         }));
     } catch (error) {
         console.error('Errore copia di sicurezza:', error);

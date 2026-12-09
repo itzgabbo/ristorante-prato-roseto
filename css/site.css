@@ -260,6 +260,7 @@ main > section { padding-block: clamp(72px, 10vw, 128px); }
 .carousel__btn:active { transform: scale(.94); }
 @media (hover: hover) and (pointer: fine) { .carousel__btn:not(:disabled):hover { background: var(--ink); color: var(--bg); } }
 .carousel__btn:disabled { opacity: .3; cursor: default; }
+.carousel__btn[hidden] { display: none; }
 .carousel__play svg { width: 18px; height: 18px; }
 .carousel__play .ic-play { display: none; }
 .carousel__play[aria-pressed="true"] .ic-play { display: block; }
@@ -289,15 +290,29 @@ main > section { padding-block: clamp(72px, 10vw, 128px); }
 @media (prefers-reduced-motion: reduce) { .carousel__track { scroll-behavior: auto; } }
 
 /* ---------- Recensioni ---------- */
-.reviews__widget { min-height: 120px; }
-.reviews__fallback {
-  max-width: 560px; margin: 0 auto; padding: clamp(28px, 4vw, 44px); text-align: center;
-  background: var(--surface); border-radius: 12px;
+/* schede affiancate che scorrono di lato (frecce, dito o rotellina) */
+.reviews__track {
+  display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * 20px) / 3); gap: 20px;
+  list-style: none; margin: 0; padding: 0 0 6px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none;
+  overscroll-behavior-x: contain;
 }
-.reviews__stars { color: var(--gold); font-size: 28px; letter-spacing: 6px; margin-bottom: 10px; }
-.reviews__fallback p:not(.reviews__stars) { color: var(--muted); margin-bottom: 22px; }
-/* quando c'e' il widget, il riquadro provvisorio sparisce da solo */
-.reviews__widget:has(.ti-widget, iframe, [class*="trustindex"]) .reviews__fallback { display: none; }
+.reviews__track::-webkit-scrollbar { display: none; }
+.reviews__track:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 12px; }
+.reviews__track:empty { display: none; }
+.review {
+  scroll-snap-align: start; display: flex; flex-direction: column; gap: 14px;
+  padding: clamp(24px, 3vw, 32px); background: var(--surface); border-radius: 12px;
+}
+.review__stars { color: var(--gold); font-size: 20px; letter-spacing: 4px; line-height: 1; }
+.review__text { margin: 0; flex: 1; }
+.review__text p { font-size: 17px; line-height: 1.6; }
+.review__by { font-weight: 600; font-size: 15px; }
+.review__by span { font-weight: 400; color: var(--muted); }
+.reviews__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: clamp(32px, 5vw, 48px); }
+@media (max-width: 1023px) { .reviews__track { grid-auto-columns: calc((100% - 20px) / 2); } }
+@media (max-width: 719px) { .reviews__track { grid-auto-columns: 86%; gap: 14px; } }
+@media (prefers-reduced-motion: reduce) { .reviews__track { scroll-behavior: auto; } }
 
 /* ---------- Prenotazione (stessi campi e stesso invio di prima) ---------- */
 .booking { background: var(--surface); }

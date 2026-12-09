@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recensioni - Ristorante Prato Roseto</title>
+    <link rel="icon" type="image/png" href="../logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css?v=20261201g">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&display=swap">
+    <link rel="stylesheet" href="css/admin-theme.css?v=20261209a">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo-container">
+                <img src="../logo.png" alt="Prato Roseto Logo" class="logo">
+                <h2>Prato Roseto</h2>
+            </div>
+            <nav class="sidebar-nav" aria-label="Sezioni del pannello">
+                <a href="dashboard.html" class="nav-link"><i class="fas fa-utensils" aria-hidden="true"></i><span>Menu</span></a>
+                <a href="foto.html" class="nav-link"><i class="fas fa-images" aria-hidden="true"></i><span>Foto del sito</span></a>
+                <a href="recensioni.html" class="nav-link active" aria-current="page"><i class="fas fa-star" aria-hidden="true"></i><span>Recensioni</span></a>
+                <a href="gestionetavoli.html" class="nav-link"><i class="fas fa-chair" aria-hidden="true"></i><span>Tavoli</span></a>
+                <a href="../index.html#recensioni" class="nav-link" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i><span>Vedi il sito</span></a>
+            </nav>
+            <div class="user-info">
+                <div class="user-avatar"><i class="fas fa-user"></i></div>
+                <div class="user-details">
+                    <span class="user-name">Admin</span>
+                    <a href="#" id="logout" class="logout-link">Esci</a>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <a href="dashboard.html" class="btn btn-outline photos-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> Menu</a>
+                <button class="mobile-logout-btn" id="mobileLogout"><i class="fas fa-sign-out-alt"></i> Esci</button>
+            </header>
+
+            <div class="content">
+                <div class="page-header">
+                    <h1>Recensioni</h1>
+                </div>
+
+                <p class="photos-help">
+                    <strong>Sono le recensioni che si vedono nella home, nella sezione "Cosa dicono di noi", in questo ordine.</strong>
+                    Quando arriva una bella recensione nuova su Google, copia il testo e il nome qui sotto e premi "Aggiungi":
+                    va per prima. Scrivi il nome come "Mario R." (nome e iniziale del cognome).
+                    Se una recensione non vuoi piu' mostrarla ma vuoi tenerla, togli la spunta da "Si vede nel sito".
+                </p>
+
+                <form class="review-new" id="reviewForm">
+                    <h2>Nuova recensione</h2>
+                    <div class="review-new__row">
+                        <label>Nome <input type="text" class="form-control" name="author" maxlength="60" required placeholder="Es. Mario R."></label>
+                        <label>Stelle
+                            <select class="form-control" name="rating">
+                                <option value="5" selected>5 stelle</option>
+                                <option value="4">4 stelle</option>
+                            </select>
+                        </label>
+                        <label>Dove
+                            <select class="form-control" name="source">
+                                <option value="Google" selected>Google</option>
+                                <option value="TripAdvisor">TripAdvisor</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label>Testo della recensione
+                        <textarea class="form-control" name="text" rows="4" maxlength="700" required placeholder="Incolla qui il testo copiato da Google"></textarea>
+                    </label>
+                    <button type="submit" class="btn"><i class="fas fa-plus" aria-hidden="true"></i> Aggiungi</button>
+                </form>
+
+                <div class="photos-status" id="reviewsStatus" role="status" aria-live="polite"></div>
+                <ol class="reviews-list" id="reviewsList"></ol>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/auth.js?v=20261201g"></script>
+    <script src="js/recensioni.js?v=20261209a"></script>
+</body>
+</html>

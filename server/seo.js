@@ -10,6 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const MenuItem = require('./models/MenuItem');
 const Category = require('./models/Category');
+const Review = require('./models/Review');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = (process.env.SITE_URL || 'https://ristorantepratoroseto.it').replace(/\/+$/, '');
@@ -194,6 +195,24 @@ function menuNoscript(sections, lang) {
   ).join('') + '</div></noscript>';
 }
 
+// Le recensioni della home scritte direttamente nella pagina (visibili anche senza JavaScript).
+// Stesso markup di renderReviews() in js/site.js.
+const STARS = { it: 'stelle su 5', en: 'stars out of 5', fr: 'étoiles sur 5' };
+async function reviewsHtml(lang) {
+  try {
+    const list = await Review.find({ visible: true }).sort({ order: 1, createdAt: -1 }).lean();
+    return list.map((r) => {
+      const n = Math.min(5, Math.max(1, r.rating || 5));
+      return '<li class="review"><p class="review__stars" role="img" aria-label="' + n + ' ' + STARS[lang] + '">' +
+        '★'.repeat(n) + '</p><blockquote class="review__text"><p>' + esc(r.text) + '</p></blockquote>' +
+        '<p class="review__by">' + esc(r.author) + ' <span>· ' + esc(r.source || 'Google') + '</span></p></li>';
+    }).join('');
+  } catch (e) {
+    console.error('SEO: recensioni non lette', e.message);
+    return '';
+  }
+}
+
 function headTags(p, lang, kind) {
   const T = TEXT[lang];
   const title = kind === 'menu' ? T.menuTitle : T.homeTitle;
@@ -233,6 +252,7 @@ async function renderPage(file, p, kind, lang) {
     if (sections.length) extra += '\n    ' + jsonLd(menuLd(sections, lang));
     html = html.replace('<div id="menu-sections"></div>', '<div id="menu-sections"></div>' + menuNoscript(sections, lang));
   }
+  if (kind === 'home') html = html.replace('<!--RECENSIONI-->', await reviewsHtml(lang));
   return html.replace('</head>', '    ' + extra + '\n</head>');
 }
 

@@ -374,3 +374,23 @@
   }
 }
   .photo-card__feat { position: absolute; left: 8px; bottom: 8px; padding: 5px 10px; border-radius: 999px; background: var(--pr-gold); color: var(--pr-ink); font-weight: 700; font-size: .78rem; display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 2px 8px rgba(43, 33, 25, .25); }
+
+/* ---------- Recensioni della home (admin/recensioni.html) ---------- */
+.review-new { background: var(--pr-card); border: 1px solid var(--pr-line); border-radius: 14px; padding: 20px; margin: 0 0 20px; display: grid; gap: 14px; max-width: 900px; }
+.review-new h2 { font-family: var(--pr-display); font-size: 1.25rem; margin: 0; }
+.review-new label { display: grid; gap: 6px; font-weight: 600; font-size: .9rem; }
+.review-new__row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; }
+.review-new .btn { justify-self: start; min-height: 44px; }
+.reviews-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; max-width: 900px; }
+.review-card { background: var(--pr-card); border: 1px solid var(--pr-line); border-radius: 14px; padding: 16px; display: grid; gap: 10px; }
+.review-card.is-hidden { opacity: .55; }
+.review-card__head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.review-card__head .photo-card__num { position: static; }
+.review-card__head input { flex: 1 1 180px; min-height: 42px; font-weight: 600; }
+.review-card__head select { width: auto; min-height: 42px; }
+.review-card__src { color: var(--pr-muted); font-size: .85rem; }
+.review-card textarea { resize: vertical; min-height: 84px; line-height: 1.5; }
+.review-card .photo-card__actions { padding: 0; }
+.review-card__vis { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; cursor: pointer; }
+.review-card__vis input { width: 20px; height: 20px; accent-color: var(--pr-gold-ink); }
+@media (max-width: 640px) { .review-new__row { grid-template-columns: 1fr 1fr; } .review-new__row label:first-child { grid-column: 1 / -1; } }

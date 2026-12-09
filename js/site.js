@@ -207,6 +207,46 @@
     syncPlay();
   }
 
+  // ---------- Recensioni: schede che scorrono con le frecce ----------
+  // Di solito le scrive gia' il server; se la lista arriva vuota le carica da /api/reviews.
+  var revTrack = document.getElementById('rev-track');
+  if (revTrack) {
+    var revSection = revTrack.closest('section');
+    var revBtns = revSection.querySelectorAll('.carousel__btn[data-dir]');
+    var escR = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var syncRev = function () {
+      var max = revTrack.scrollWidth - revTrack.clientWidth - 2;
+      var hide = max <= 0;
+      revBtns.forEach(function (b) {
+        b.hidden = hide;
+        b.disabled = Number(b.getAttribute('data-dir')) < 0 ? revTrack.scrollLeft <= 2 : revTrack.scrollLeft >= max;
+      });
+    };
+    revBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var card = revTrack.querySelector('.review');
+        var step = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(revTrack).columnGap || 0) : revTrack.clientWidth;
+        revTrack.scrollBy({ left: Number(b.getAttribute('data-dir')) * step, behavior: 'smooth' });
+      });
+    });
+    revTrack.addEventListener('scroll', syncRev, { passive: true });
+    window.addEventListener('resize', syncRev);
+    if (!revTrack.querySelector('.review')) {
+      fetch('/api/reviews')
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (data) {
+          revTrack.innerHTML = (data.data || []).map(function (r) {
+            var n = Math.min(5, Math.max(1, r.rating || 5));
+            return '<li class="review"><p class="review__stars" role="img" aria-label="' + n + ' ' + t('rev.stars', 'stelle su 5') + '">' +
+              new Array(n + 1).join('★') + '</p><blockquote class="review__text"><p>' + escR(r.text) + '</p></blockquote>' +
+              '<p class="review__by">' + escR(r.author) + ' <span>· ' + escR(r.source || 'Google') + '</span></p></li>';
+          }).join('');
+        })
+        .catch(function () {})
+        .then(syncRev);
+    } else { syncRev(); }
+  }
+
   // ---------- Animazioni (solo se GSAP e' caricato e l'utente non le ha disattivate) ----------
   // Se GSAP non arriva, la pagina resta semplicemente ferma e tutto visibile.
   // Su smartphone niente animazioni dei testi: devono comparire subito, anche con la rete lenta.
