@@ -73,6 +73,10 @@ const HOURS = [
   { days: ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '19:00', closes: '23:00' },
 ];
 
+// Chiusura per ferie (estremi compresi). Le stesse date sono in js/avviso.js. Dopo la fine non esce piu' niente.
+const CHIUSURA = { da: '2026-12-24', a: '2027-01-06', fine: '2027-01-07T00:00:00+01:00', testo: 'chiuso per ferie dal 24 dicembre 2026 al 6 gennaio 2027 compresi, riapre giovedì 7 gennaio 2027' };
+const inChiusura = () => Date.now() < Date.parse(CHIUSURA.fine);
+
 // ---------- Utilita' ----------
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const jsonLd = (obj) => '<script type="application/ld+json">' + JSON.stringify(obj).replace(/</g, '\\u003c') + '</script>';
@@ -145,6 +149,8 @@ function restaurantLd(lang) {
     acceptsReservations: 'True',
     hasMenu: SITE + '/menu.html',
     openingHoursSpecification: HOURS.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes })),
+    // aperto dalle 00:00 alle 00:00 = chiuso tutto il giorno
+    ...(inChiusura() && { specialOpeningHoursSpecification: [{ '@type': 'OpeningHoursSpecification', validFrom: CHIUSURA.da, validThrough: CHIUSURA.a, opens: '00:00', closes: '00:00' }] }),
     amenityFeature: [
       { '@type': 'LocationFeatureSpecification', name: 'Forno a legna', value: true },
       { '@type': 'LocationFeatureSpecification', name: 'Asporto', value: true },
@@ -373,6 +379,7 @@ async function llms(req, res) {
     '- Email: ' + R.email,
     '- Instagram: ' + R.instagram,
     '- Orari: lunedì 12:00–15:30; da martedì a domenica 12:00–15:30 e 19:00–23:00',
+    ...(inChiusura() ? ['- Attenzione: ' + CHIUSURA.testo] : []),
     '- Prenotazioni: dal sito (' + SITE + '/#prenota), per telefono o su WhatsApp. Per gruppi oltre 8 persone meglio telefonare.',
     '- Servizi: pizza dal forno a legna, carne alla brace, asporto, tavola calda dal lunedì al venerdì, feste ed eventi (matrimoni, comunioni, compleanni, diciottesimi, pizzate, cene aziendali) con sala privata, musica e dj',
     '- Lingue del sito: italiano, inglese, francese',

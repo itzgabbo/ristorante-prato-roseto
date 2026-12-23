@@ -425,3 +425,35 @@ main > section { padding-block: clamp(72px, 10vw, 128px); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
 }
+
+/* ---------- Avviso di chiusura per le feste (js/avviso.js) ---------- */
+.avviso-aperto { overflow: hidden; }
+.avviso {
+  width: min(420px, 100% - 32px); max-width: none; max-height: calc(100dvh - 32px);
+  margin: auto; padding: 0; border: 0; border-radius: 12px; overflow: auto;
+  background: var(--sage-deep); color: var(--bg);
+  box-shadow: 0 30px 70px -20px rgba(20, 14, 8, .7);
+}
+.avviso::backdrop { background: rgba(30, 22, 15, .72); }
+.avviso[open] { animation: avviso-su .35s var(--ease-out); }
+.avviso[open]::backdrop { animation: avviso-velo .25s ease; }
+@keyframes avviso-su { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+@keyframes avviso-velo { from { opacity: 0; } }
+.avviso__foglio {
+  position: relative; margin: 10px; padding: 22px 20px 26px; text-align: center;
+  border: 1px solid rgba(217, 164, 65, .65); border-radius: 6px;
+}
+.avviso__rami { display: block; width: min(300px, 74%); margin: 0 auto 14px; }
+.avviso__logo { width: 104px; margin: 0 auto 18px; border-radius: 6px; }
+.avviso h2 { font-size: clamp(36px, 10vw, 46px); color: #F0C979; margin-bottom: 14px; }
+.avviso__chiusi { font-size: 18px; }
+.avviso__date { font: 400 23px/1.25 var(--font-display); text-wrap: balance; margin: 4px 0 10px; }
+.avviso__firma { margin: 16px 0 20px; font-size: 15px; color: #D5DED9; }
+.avviso__x {
+  position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; display: grid; place-items: center;
+  background: none; border: 0; border-radius: 999px; color: var(--bg); cursor: pointer;
+}
+.avviso__x svg { width: 22px; height: 22px; }
+.avviso :focus-visible { outline-color: #F0C979; }
+@media (max-height: 640px) { .avviso__logo { width: 76px; margin-bottom: 12px; } }
+@media (prefers-reduced-motion: reduce) { .avviso[open], .avviso[open]::backdrop { animation: none; } }
