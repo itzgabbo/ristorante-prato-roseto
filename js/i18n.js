@@ -86,7 +86,7 @@
       'about.events.page': 'Parties and events (Italian page)', 'hero.f3': 'Hot food counter too, Monday to Friday',
       'hero.alt': 'The Prato Roseto sign: a white rose on an ochre background',
 
-      'book.h2': 'Book a table', 'book.lead': 'Pick a day and a time, and we will call you back to confirm. For groups over 8, please phone us.',
+      'book.h2': 'Book a table', 'book.lead': 'You will get updates on your booking on WhatsApp. For groups over 8, please phone us.',
       'f.name': 'Name and surname *', 'f.phone': 'Phone *', 'f.date': 'Date *', 'f.time': 'Time *', 'f.people': 'Number of people *',
       'f.notes': 'Notes (allergies, high chair, special occasions)', 'f.submit': 'Send the booking',
       'f.p1': '1 person', 'f.p2': '2 people', 'f.p3': '3 people', 'f.p4': '4 people', 'f.p5': '5 people', 'f.p6': '6 people', 'f.p7': '7 people', 'f.p8': '8 people', 'f.p9': 'More than 8 people',
@@ -217,7 +217,7 @@
       'about.events.page': 'Fêtes et événements (page en italien)', 'hero.f3': 'Et un comptoir de plats chauds du lundi au vendredi',
       'hero.alt': 'L’enseigne de Prato Roseto : une rose blanche sur fond ocre',
 
-      'book.h2': 'Réserver une table', 'book.lead': 'Choisissez le jour et l’heure : nous vous rappelons pour confirmer. Au-delà de 8 personnes, appelez-nous.',
+      'book.h2': 'Réserver une table', 'book.lead': 'Vous recevrez le suivi de votre réservation sur WhatsApp. Au-delà de 8 personnes, appelez-nous.',
       'f.name': 'Nom et prénom *', 'f.phone': 'Téléphone *', 'f.date': 'Date *', 'f.time': 'Heure *', 'f.people': 'Nombre de personnes *',
       'f.notes': 'Remarques (allergies, chaise haute, occasion spéciale)', 'f.submit': 'Envoyer la réservation',
       'f.p1': '1 personne', 'f.p2': '2 personnes', 'f.p3': '3 personnes', 'f.p4': '4 personnes', 'f.p5': '5 personnes', 'f.p6': '6 personnes', 'f.p7': '7 personnes', 'f.p8': '8 personnes', 'f.p9': 'Plus de 8 personnes',

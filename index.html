@@ -11,8 +11,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&display=swap">
-    <link rel="stylesheet" href="css/site.css?v=20261223a">
-    <script src="js/i18n.js?v=20261202e"></script>
+    <link rel="stylesheet" href="css/site.css?v=20261229c">
+    <script src="js/i18n.js?v=20261229c"></script>
 </head>
 <body>
     <a class="skip-link" href="#contenuto" data-i18n="skip">Vai al contenuto</a>
@@ -71,59 +71,30 @@
             </div>
         </section>
 
-        <!-- 2. Prenotazione: stessi campi e stesso invio di prima -->
+        <!-- 2. Prenotazione: modulo di Pienissimo dentro la pagina -->
         <section class="booking" id="prenota">
             <div class="wrap">
                 <div class="head-row" data-reveal-up>
                     <h2 data-i18n="book.h2">Prenota un tavolo</h2>
-                    <p data-i18n="book.lead">Scegli giorno e ora: ti richiamiamo noi per confermare. Se siete più di 8, meglio telefonare.</p>
+                    <p data-i18n="book.lead">Gli aggiornamenti sulla prenotazione ti arrivano su WhatsApp. Se siete più di 8, meglio telefonare.</p>
                 </div>
                 <div class="booking__grid">
-                    <form id="prenotazioneForm" action="https://formspree.io/f/xeorbenv" method="POST" class="reservation-form" data-reveal-up>
-                        <input type="hidden" name="_subject" value="Nuova prenotazione da Prato Roseto">
-
-                        <div class="form-group">
-                            <label for="nome" data-i18n="f.name">Nome e cognome *</label>
-                            <input type="text" id="nome" name="nome" autocomplete="name" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="telefono" data-i18n="f.phone">Telefono *</label>
-                            <input type="tel" id="telefono" name="telefono" autocomplete="tel" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="data" data-i18n="f.date">Data *</label>
-                            <input type="date" id="data" name="data" required min=""
-                                   onkeydown="return false" onpaste="return false" oncontextmenu="return false">
-                        </div>
-                        <div class="form-group">
-                            <label for="ora" data-i18n="f.time">Ora *</label>
-                            <select id="ora" name="ora" required>
-                                <option value="">Seleziona orario</option>
-                            </select>
-                        </div>
-                        <div class="form-group form-group--full">
-                            <label for="persone" data-i18n="f.people">Numero di persone *</label>
-                            <select id="persone" name="persone" required>
-                                <option value="1" data-i18n="f.p1">1 persona</option>
-                                <option value="2" data-i18n="f.p2" selected>2 persone</option>
-                                <option value="3" data-i18n="f.p3">3 persone</option>
-                                <option value="4" data-i18n="f.p4">4 persone</option>
-                                <option value="5" data-i18n="f.p5">5 persone</option>
-                                <option value="6" data-i18n="f.p6">6 persone</option>
-                                <option value="7" data-i18n="f.p7">7 persone</option>
-                                <option value="8" data-i18n="f.p8">8 persone</option>
-                                <option value="8+" data-i18n="f.p9">Più di 8 persone</option>
-                            </select>
-                        </div>
-                        <div class="form-group form-group--full">
-                            <label for="messaggio" data-i18n="f.notes">Note (allergie, seggiolone, occasioni speciali)</label>
-                            <textarea id="messaggio" name="messaggio" rows="3"></textarea>
-                        </div>
-                        <div class="form-submit">
-                            <button type="submit" class="btn btn--primary" data-i18n="f.submit">Invia la prenotazione</button>
-                        </div>
-                        <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
-                    </form>
+                    <!-- Codice embed di Pienissimo (Forms > Form di prenotazione Sito Web > Embed). Lo script adatta l'altezza al modulo. -->
+                    <div class="booking__form">
+                        <iframe id="pns-form" src="https://forms.pienissimo.pro/?hashform=vyeqngf8dqzu40pei8lsdqavdbvmvnv1&amp;id=Fl7E3J" title="Prenota un tavolo" data-i18n-title="book.h2" loading="lazy"></iframe>
+                        <script>
+                          (function () {
+                            var iframe = document.getElementById("pns-form");
+                            window.addEventListener("message", function (e) {
+                              if (e.source !== iframe.contentWindow) return;
+                              var data = e.data;
+                              if (!data || data.type !== "pns-iframe-height") return;
+                              var h = Math.ceil(Number(data.height) || 0);
+                              if (h > 0) iframe.style.height = h + "px";
+                            });
+                          })();
+                        </script>
+                    </div>
 
                     <aside class="booking__aside" data-reveal-up>
                         <div class="aside-block">
@@ -317,7 +288,5 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
     <script src="js/avviso.js?v=20261223a" defer></script>
     <script src="js/site.js?v=20261202d" defer></script>
-    <script src="js/prenotazione.js?v=20261201g"></script>
-    <script src="js/form-validation.js?v=20261201g"></script>
 </body>
 </html>
